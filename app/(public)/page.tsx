@@ -1,6 +1,4 @@
-import { BrandLogoInfinite } from "@/components/elements/brand-logo-infinite";
 import { CategoriesCarousel } from "@/components/elements/categories-carousel";
-import { PermotionBanner } from "@/components/elements/permotion-banner";
 import { ProductCarousel } from "@/components/elements/product-carousel";
 import ImageCarousel from "@/components/homepage/banner/image-carousel";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
@@ -21,6 +19,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import PromotionCarousel from "@/components/elements/promotionCarousel";
 import RecentlyViewedProducts from "@/components/elements/product/RecentView/RecentViewProduct";
+import { CategoryTiles } from "@/components/homepage/category-tiles";
 
 export default async function Home() {
   const homePageBanners = await fetchHandler<{
@@ -78,17 +77,19 @@ export default async function Home() {
   return (
     <>
       <ImageCarousel options={homePageBannerLists} />
-      <BrandLogoInfinite />
-      {
-        // Recently View products
-      }
-
+      <CategoryTiles categories={categoryResponse} />
+      
+      {/* Recently View products */}
       <RecentlyViewedProducts />
+
       {/* Product Carousel Section */}
       {data?.map((item, index) => (
-        <div key={index} className="grid grid-cols-12 gap-2 sm:gap-4 py-2 sm:py-8">
-          {
-            item?.banner ? <div className="col-span-12 sm:col-span-12">
+        <div
+          key={index}
+          className="grid grid-cols-12 gap-2 sm:gap-4 py-2 sm:pb-8"
+        >
+          {item?.banner ? (
+            <div className="col-span-12 sm:col-span-12">
               {/* Image Container */}
               <div className="relative bg-slate-50 h-auto rounded-sm md:rounded-xl flex items-center justify-center overflow-hidden">
                 <Image
@@ -104,8 +105,8 @@ export default async function Home() {
                   className="object-contain rounded-sm md:rounded-xl w-full h-full"
                 />
               </div>
-            </div> : null
-          }
+            </div>
+          ) : null}
 
           <ProductCarousel
             key={index}
@@ -119,10 +120,11 @@ export default async function Home() {
 
       {/* Permotions products */}
       <div className="flex flex-col gap-y-2 sm:gap-y-6 py-2 sm:py-6">
-        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-yellow-400">Permotions</h2>
+        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-yellow-400">
+          Permotions
+        </h2>
 
         <PromotionCarousel promotions={permotions} />
-
       </div>
 
       {/* Category sections */}

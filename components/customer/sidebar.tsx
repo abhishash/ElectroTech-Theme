@@ -28,12 +28,12 @@ export function Sidebar() {
         <div className="w-full">
             <aside className="hidden flex-col rounded-[24px] border border-gray-200 bg-white p-3 shadow-sm sm:p-6 lg:flex">
                 <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-gray-100">
+                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-linear-to-r from-green-700 to-primary font-medium text-white">
                         {session?.user?.image ? (
                             <img src={`${imageBaseUrl}${session?.user?.image}`} alt="preview" className="h-full w-full object-cover" />
                         ) : (
-                            <span className="text-lg font-medium text-gray-700">
-                                {session?.user?.name ? session?.user?.name.charAt(0).toUpperCase() : 'U'}
+                            <span className="text-2xl font-medium text-white">
+                                {session?.user?.name ? session?.user?.name.charAt(0).toUpperCase() + session?.user?.name.charAt(1).toUpperCase() : 'U'}
                             </span>
                         )}
                     </div>
@@ -41,20 +41,6 @@ export function Sidebar() {
                     <div>
                         <h2 className="text-lg font-semibold text-foreground">{session?.user?.name}</h2>
                         <p className="text-sm text-gray-500">{session?.user?.phone}</p>
-                    </div>
-                </div>
-
-                <div className="mb-4 rounded-2xl border border-gray-200 bg-linear-to-r from-green-700 to-primary p-4 sm:mb-8">
-                    <div className="mb-3 flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                            <WalletMinimal className="h-6 w-10 text-white" />
-                            <span className="font-semibold text-white">Heaven Kart Cash & Gift Card</span>
-                        </div>
-                        <span className="text-white">&gt;</span>
-                    </div>
-                    <div className="mb-4">
-                        <p className="mb-1 text-xs text-white">Available Coins</p>
-                        <p className="text-lg font-semibold text-white">₹0</p>
                     </div>
                 </div>
 

@@ -11,83 +11,7 @@ import { motion } from "framer-motion";
 import EmptyCategory from '@/components/elements/EmptyCategory'
 import { CatalogCarousel } from '@/components/elements/Catalog-carousel'
 
-export type SortOption = 'featured' | 'price-low' | 'price-high' | 'newest' | 'rating'
-
-export const staticCatalogData = [
-  {
-    url: 'men',
-    name: 'Men',
-    image: '',
-    products: 128,
-  },
-  {
-    url: 'women',
-    name: 'Women',
-    image: '',
-    products: 95,
-  },
-  {
-    url: 'footwear',
-    name: 'Footwear',
-    image: '',
-    products: 76,
-  },
-  {
-    url: 'innerwear',
-    name: 'Innerwear',
-    image: '',
-    products: 54,
-  },
-  {
-    url: 'accessories',
-    name: 'Accessories',
-    image: '',
-    products: 64,
-  },
-  {
-    url: 'sports',
-    name: 'Sports',
-    image: '',
-    products: 42,
-  },
-  {
-    url: 'men',
-    name: 'Men',
-    image: '',
-    products: 128,
-  },
-  {
-    url: 'women',
-    name: 'Women',
-    image: '',
-    products: 95,
-  },
-  {
-    url: 'footwear',
-    name: 'Footwear',
-    image: '',
-    products: 76,
-  },
-  {
-    url: 'innerwear',
-    name: 'Innerwear',
-    image: 'https://cdn.zeptonow.com/production/tr:w-160,ar-280-356,pr-true,f-auto,q-40/inventory/banner/f1733864-a53a-4bb0-980d-9beb855c9021.png',
-    products: 54,
-  },
-  {
-    url: 'accessories',
-    name: 'Accessories',
-    image: 'https://cdn.zeptonow.com/production/tr:w-160,ar-280-356,pr-true,f-auto,q-40/inventory/banner/f1733864-a53a-4bb0-980d-9beb855c9021.png',
-
-    products: 64,
-  },
-  {
-    url: 'sports',
-    name: 'Sports',
-    image: '',
-    products: 42,
-  },
-];
+export type SortOption = 'featured' | 'price-low' | 'price-high' | 'newest' | 'rating';
 
 export default async function CatalogPage({ params }: {
   params: Promise<{ urlkey: string }>;
@@ -105,7 +29,6 @@ export default async function CatalogPage({ params }: {
 
   return (!isArray(productList) ? <EmptyCategory /> :
     <>
-      <CatalogCarousel subCategories={staticCatalogData} />
       <div className="flex gap-8">
         {/* Desktop Category Sidebar */}
         <aside className="hidden lg:block w-64 shrink-0">
