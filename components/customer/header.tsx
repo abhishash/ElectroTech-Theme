@@ -44,7 +44,7 @@ export function Header() {
                 href="/"
                 className="text-xl font-semibold text-green-600 md:text-2xl"
               >
-                <Image src={"/logo.png"} alt="Heaven-logo" width={180} height={100} />
+                <Image src={"/logo.jpeg"} alt="Heaven-logo" width={180} height={100} />
               </Link>
             </div>
 

@@ -291,3 +291,16 @@ export interface CmsItem {
   name: string;
   url: string;
 }
+
+export interface WebsiteConfigTypes {
+  name: string;
+  slug: string;
+  image: string;
+  description: string;
+}
+
+export interface WebsiteConfigResponse {
+  status: boolean;
+  message: string;
+  data: WebsiteConfigTypes;
+}

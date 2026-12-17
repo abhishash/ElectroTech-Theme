@@ -207,7 +207,7 @@ md:px-6
 
           <Image
 
-            src="/logo.png"
+            src="/logo.jpeg"
 
             alt="Heaven Kart"
 

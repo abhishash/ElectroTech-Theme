@@ -12,6 +12,7 @@ import CartProvider from "./providers/CartProvider";
 import { NetworkProvider } from "./providers/NetworkProvider";
 import NetworkStatusBanner from "@/components/layout/network-status-banner";
 
+
 const manrope = Manrope({
   variable: "--font-display",
   subsets: ["latin"],

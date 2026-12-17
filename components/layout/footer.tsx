@@ -5,9 +5,9 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import HowToWorks from "../homepage/how-to-work";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
-import { CMS } from "@/lib/constants";
+import { CMS, imageBaseUrl } from "@/lib/constants";
 import { useQuery } from "@tanstack/react-query";
-import { CmsResponse } from "@/lib/types";
+import { CmsResponse, WebsiteConfigTypes } from "@/lib/types";
 import { isObject } from "@/lib/type-guards";
 import CmsSkeleton from "./placeholder/cms";
 import Image from "next/image";
@@ -92,7 +92,7 @@ const categories = [
   ],
 ];
 
-export function Footer() {
+export function Footer({websiteConfig}: {websiteConfig: WebsiteConfigTypes | null}) {
 
   const { data, isPending } = useQuery<CmsResponse>({
     queryKey: [`cms-page`],
@@ -114,7 +114,7 @@ export function Footer() {
             {/* Logo + Social */}
             <div>
               <div className="text-2xl font-bold text-green-600 mb-6">
-                <Image src={"/logo.png"} alt="Heaven-logo" width={200} height={100} />
+                <Image src={websiteConfig?.image ? `${imageBaseUrl}${websiteConfig.image}` : "/logo.jpeg"} alt="electrox-logo" width={200} height={100} />
               </div>
 
               <div className="flex gap-4 mb-6">

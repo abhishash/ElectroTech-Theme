@@ -6,6 +6,11 @@ export const HOMEPAGE_SLIDERS = {
     method: "GET",
 }
 
+export const WEB_NAME = {
+    endpoint: "setting/web_name",
+    method: "GET",
+};
+
 export const HOMEPAGE_PRODUCTS = {
     endpoint: "products",
     method: "GET",

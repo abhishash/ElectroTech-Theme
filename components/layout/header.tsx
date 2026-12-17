@@ -9,9 +9,12 @@ import { SearchBar } from "./Search-bar";
 import { Category } from "./types";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { WebsiteConfigTypes } from "@/lib/types";
+import { imageBaseUrl } from "@/lib/constants";
 
-export function Header({ categories }: {
-  categories: Category[]
+export function Header({ categories, websiteConfig  }: {
+  categories: Category[],
+  websiteConfig?: WebsiteConfigTypes | null
 }) {
   const [scrolled, setScrolled] = useState(false);
 
@@ -41,7 +44,7 @@ export function Header({ categories }: {
                   href="/"
                   className="text-xl md:text-2xl font-semibold text-green-600"
                 >
-                  <Image src={"/logo.png"} alt="Heaven-logo" width={180} height={100} />
+                  <Image src={websiteConfig?.image ? `${imageBaseUrl}${websiteConfig.image}` : "/logo.jpeg"} alt="Heaven-logo" width={180} height={100} />
                 </Link>
               </div>
 
