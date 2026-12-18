@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Bell, ChevronLeft, ChevronRight, Rocket } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { ProductCard } from "./product-card";
 import useEmblaCarousel from "embla-carousel-react";
@@ -8,6 +8,7 @@ import { ProductTypes, SubCategory } from "@/lib/types";
 import Link from "next/link";
 import Image from "next/image";
 import { imageNotFound } from "@/lib/constants";
+import { toast } from "sonner";
 
 export interface Product {
     id: string;
@@ -31,6 +32,16 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
     const [emblaRef, emblaApi] = useEmblaCarousel({ slidesToScroll: 4 });
     const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
     const [nextBtnDisabled, setNextBtnDisabled] = useState(true);
+    const [launchNotifications, setLaunchNotifications] = useState<string[]>([]);
+
+    useEffect(() => {
+        try {
+            const saved = JSON.parse(localStorage.getItem("heaven-kart-launch-notifications") ?? "[]");
+            if (Array.isArray(saved)) setLaunchNotifications(saved.filter((item): item is string => typeof item === "string"));
+        } catch {
+            localStorage.removeItem("heaven-kart-launch-notifications");
+        }
+    }, []);
 
     const scrollPrev = useCallback(() => {
         if (emblaApi) emblaApi.scrollPrev();
@@ -68,47 +79,73 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
             </h1>
 
             {/* Cards Row */}
-            <div className="grid grid-cols-3 sm:grid-cols-7 gap-2 overflow-x-auto px-0  pb-4 scrollbar-hide">
-                {subCategories?.map((product) => (
-                    <Link
-                        key={product.url}
-                        href={product?.products ? `/catalog/${product.url}` : "/"}
-                        className="flex-shrink-0"
-                    >
-                        <div className="relative flex flex-col items-center bg-white rounded-xl border border-slate-200 overflow-hidden hover:-translate-y-1 hover:shadow-lg transition-all duration-300 group">
-
-                            {/* Image */}
-                            <div className="relative w-32 h-24 sm:w-40 sm:h-32 overflow-hidden rounded-t-lg">
+            <div className="grid grid-cols-2 gap-3 pb-4 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 xl:grid-cols-7">
+                {subCategories?.map((product) => {
+                    const launchingSoon = product.products === 0;
+                    const isNotified = launchNotifications.includes(product.url);
+                    const card = (
+                        <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary-500/30 hover:shadow-md">
+                            <div className="relative aspect-[4/3] overflow-hidden bg-slate-50">
                                 <SafeImage
                                     src={product.image}
                                     alt={product.name}
-                                    width={160}
-                                    height={160}
-                                    className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105"
+                                    width={400}
+                                    height={300}
+                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
-
-                                {/* Status Badge */}
-                                {product?.products === 0 ? (
-                                    <span className="absolute top-2 right-3 bg-white/90 backdrop-blur-sm text-orange-600 text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full shadow-md border border-orange-200">
-                                        Coming Soon
-                                    </span>
+                                {launchingSoon ? (
+                                    <div className="absolute inset-x-0 bottom-0 rounded-t-sm flex items-center justify-center gap-2 bg-primary-900/95 px-2 py-2 text-xs font-bold text-white sm:py-2">
+                                        <Rocket aria-hidden="true" className="h-4 w-4" />
+                                        Launching Soon
+                                    </div>
                                 ) : (
-                                    <span className="absolute top-2 right-3 bg-primary-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md">
-                                        {product?.products}+
+                                    <span className="absolute right-2.5 top-2.5 rounded-full bg-primary-500 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm sm:text-xs">
+                                        {product.products}+
                                     </span>
                                 )}
                             </div>
 
-                            {/* Content */}
-                            <div className="py-2 sm:py-3 text-left px-2 sm:px-3 w-full">
-                                <h2 className="text-xs sm:text-sm line-clamp-1 font-semibold text-primary-900">
+                            <div className="flex flex-1 flex-col p-3 sm:p-4">
+                                <h2 className="truncate text-[10px] font-bold text-primary-900 sm:text-sm" title={product.name}>
                                     {product.name}
                                 </h2>
-                                <p className="text-[10px] sm:text-xs text-left text-primary-500 font-bold">View Store</p>
+                                {launchingSoon ? (
+                                    <button
+                                        type="button"
+                                        onClick={(event) => {
+                                            event.preventDefault();
+                                            event.stopPropagation();
+                                            if (isNotified) {
+                                                toast.info(`${product.name} is already saved on this device.`);
+                                                return;
+                                            }
+                                            const updated = [...launchNotifications, product.url];
+                                            setLaunchNotifications(updated);
+                                            localStorage.setItem("heaven-kart-launch-notifications", JSON.stringify(updated));
+                                            toast.success(`${product.name} saved to your launch list on this device.`);
+                                        }}
+                                        disabled={isNotified}
+                                        aria-pressed={isNotified}
+                                        className={`mt-1 disabled:cursor-not-allowed cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:py-2.5  ${isNotified ? "border-primary-500 bg-primary-500 text-white" : "border-primary-500 bg-white text-primary-500 hover:bg-primary-600 hover:text-white"}`}
+                                    >
+                                        <Bell aria-hidden="true" className="h-4 w-4" />
+                                        {isNotified ? "Notified You" : "Notify Me"}
+                                    </button>
+                                ) : (
+                                    <p className="mt-1.5 text-sm font-bold text-primary-500 sm:text-base">View Store <span aria-hidden="true">›</span></p>
+                                )}
                             </div>
                         </div>
-                    </Link>
-                ))}
+                    );
+
+                    return launchingSoon ? (
+                        <div key={product.url} className="h-full min-w-0">{card}</div>
+                    ) : (
+                        <Link key={product.url} href={`/catalog/${product.url}`} className="h-full min-w-0">
+                            {card}
+                        </Link>
+                    );
+                })}
             </div>
         </section>
     );
