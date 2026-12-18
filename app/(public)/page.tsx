@@ -120,7 +120,7 @@ export default async function Home() {
 
       {/* Permotions products */}
       <div className="flex flex-col gap-y-2 sm:gap-y-6 py-2 sm:py-6">
-        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-yellow-400">
+        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-primary-900">
           Permotions
         </h2>
 

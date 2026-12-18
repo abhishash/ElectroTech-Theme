@@ -63,7 +63,7 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
     return (
         <section className="space-y-3 sm:space-y-6">
             {/* Section Title */}
-            <h1 className="text-lg sm:text-xl font-bold text-yellow-400">
+            <h1 className="text-lg sm:text-xl font-bold text-primary-900">
                 {title}
             </h1>
 
@@ -93,7 +93,7 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
                                         Coming Soon
                                     </span>
                                 ) : (
-                                    <span className="absolute top-2 right-3 bg-green-600 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md">
+                                    <span className="absolute top-2 right-3 bg-primary-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md">
                                         {product?.products}+
                                     </span>
                                 )}
@@ -101,10 +101,10 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
 
                             {/* Content */}
                             <div className="py-2 sm:py-3 text-left px-2 sm:px-3 w-full">
-                                <h2 className="text-xs sm:text-base line-clamp-1 font-semibold text-gray-800">
+                                <h2 className="text-xs sm:text-sm line-clamp-1 font-semibold text-primary-900">
                                     {product.name}
                                 </h2>
-                                <p className="text-[10px] sm:text-xs text-left text-green-600 font-bold">View Store</p>
+                                <p className="text-[10px] sm:text-xs text-left text-primary-500 font-bold">View Store</p>
                             </div>
                         </div>
                     </Link>

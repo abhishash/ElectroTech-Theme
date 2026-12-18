@@ -79,10 +79,10 @@ export function ProductCarousel({ title, products, isBanner, url }: ProductCarou
     <section className={clsx(isBanner ? "col-span-12 sm:col-span-12" : "col-span-12")}>
       {/* Header */}
       <div className="flex items-center justify-between mb-2 md:mb-6 px-0">
-        <h2 className="text-lg sm:text-xl md:text-xl font-extrabold text-primary">{title}</h2>
+        <h2 className="text-lg sm:text-xl md:text-xl font-extrabold text-primary-900">{title}</h2>
         <Link
           href={`/catalog/${url || "/"}`}
-          className="text-green-600 hover:text-green-700 font-bold text-xs sm:text-sm flex items-center gap-1"
+          className="text-primary-900 font-bold text-xs sm:text-sm flex items-center gap-1"
         >
           See All
           <ChevronRight size={16} />

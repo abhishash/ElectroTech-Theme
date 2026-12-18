@@ -83,7 +83,7 @@ export function ProductCard({
 
         {/* Discount Badge */}
         {discountPercent > 0 && (
-          <div className="absolute left-2 top-2 rounded bg-green-600 px-1.5 py-1 text-[10px] font-bold text-white">
+          <div className="absolute left-2 top-2 rounded bg-primary-500 px-1.5 py-1 text-[10px] font-bold text-white">
             {discountPercent}% OFF
           </div>
         )}
@@ -122,7 +122,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col p-2">
         {/* Price */}
         <div className="my-1 flex flex-wrap items-center gap-1">
-          <span className="rounded bg-green-600 px-1.5 py-1 text-xs font-bold text-white">
+          <span className="rounded bg-primary-500 px-1.5 py-1 text-xs font-bold text-white">
             ₹{price}
           </span>
           <span className="text-xs text-slate-500 line-through">
@@ -136,14 +136,14 @@ export function ProductCard({
             {name}
           </h3>
           {
-            !isOutOfStock ? <p className="mb-2 text-[11px] font-semibold text-green-600">{stock ?? 0} <span className="text-black">Quantity</span> </p> : null
+            !isOutOfStock ? <p className="mb-2 text-[11px] font-semibold text-primary-500">{stock ?? 0} <span className="text-black">Quantity</span> </p> : null
           }
 
         </Link>
 
         {/* Rating */}
         <div className="mt-auto flex items-center gap-1">
-          <Star size={12} className="fill-green-600 text-green-600" />
+          <Star size={12} className="fill-primary-500 text-primary-500" />
           <span className="text-xs font-bold text-slate-900">
             {/* {rating} */} 4.5
             <span className="text-slate-600">

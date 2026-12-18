@@ -97,7 +97,7 @@ export function CatalogCarousel({ title, subCategories }: ProductCarouselProps) 
                                                 Coming Soon
                                             </span>
                                         ) : (
-                                            <span className="absolute top-2 right-3 bg-green-600 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md">
+                                            <span className="absolute top-2 right-3 bg-primary-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-md">
                                                 {product?.products}+
                                             </span>
                                         )}

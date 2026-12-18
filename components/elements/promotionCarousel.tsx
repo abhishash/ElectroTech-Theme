@@ -117,7 +117,7 @@ export default function PromotionCarousel({
                             aria-label={`Go to promotion ${index + 1}`}
                             onClick={() => emblaApi?.scrollTo(index)}
                             className={`h-2 rounded-full transition-all duration-300 ${selectedIndex === index
-                                    ? "w-8 bg-green-600"
+                                    ? "w-8 bg-primary-500"
                                     : "w-2 bg-slate-300 hover:bg-slate-400"
                                 }`}
                         />

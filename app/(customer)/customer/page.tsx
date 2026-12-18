@@ -17,7 +17,7 @@ export default function SidebarLinks() {
         <aside className="w-full bg-white border border-border rounded-2xl border-gray-200 flex flex-col p-3">
             {/* User Profile */}
             <div className="flex items-center gap-3 mb-6">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-700 to-primary flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-700 to-primary-500 flex items-center justify-center">
                     <span className="text-white text-xl font-bold">A</span>
                 </div>
                 <div>
