@@ -3,7 +3,6 @@
 import { Instagram, Twitter, Facebook, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import HowToWorks from "../homepage/how-to-work";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
 import { CMS, imageBaseUrl } from "@/lib/constants";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +10,7 @@ import { CmsResponse, WebsiteConfigTypes } from "@/lib/types";
 import { isObject } from "@/lib/type-guards";
 import CmsSkeleton from "./placeholder/cms";
 import Image from "next/image";
+import { StoreBenefits } from "../homepage/store-benefits";
 const popularSearches = {
   products: [
     "Avocado",
@@ -107,7 +107,7 @@ export function Footer({websiteConfig}: {websiteConfig: WebsiteConfigTypes | nul
 
   return (
     <>
-      <HowToWorks />
+      <StoreBenefits />
       <footer className="bg-white space-y-12">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 py-10">
