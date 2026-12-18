@@ -3,16 +3,29 @@ import { Category } from "@/lib/types";
 import { SafeImage } from "../elements/categories-carousel";
 
 export function CategoryTiles({ categories }: { categories: Category[] }) {
+  const isCarousel = categories?.length > 5;
+
   if (!categories?.length) return null;
 
   return (
     <nav aria-label="Shop by category" className="my-4 sm:my-6">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <div
+        className={isCarousel ? "overflow-x-auto scrollbar-hide" : undefined}
+      >
+        <div
+          className={
+            isCarousel
+              ? "flex gap-2"
+              : "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
+          }
+        >
         {categories.map((category) => (
           <Link
             key={category.url}
             href={`/catalog/${category.url}`}
-            className="group flex min-h-[76px] items-center gap-2 rounded-lg bg-[#f5f5f3] px-3 py-2 transition-colors hover:bg-[#ededeb] sm:gap-3 sm:px-4"
+            className={`group flex min-h-[76px] items-center gap-2 rounded-lg bg-[#f5f5f3] px-3 py-2 transition-colors hover:bg-[#ededeb] sm:gap-3 sm:px-4 ${
+              isCarousel ? "min-w-0 flex-[0_0_82%] sm:flex-[0_0_48%] lg:flex-[0_0_19%]" : ""
+            }`}
           >
             <div className="relative h-20 w-20 shrink-0 sm:h-18 sm:w-20">
               <SafeImage
@@ -33,6 +46,7 @@ export function CategoryTiles({ categories }: { categories: Category[] }) {
             </div>
           </Link>
         ))}
+        </div>
       </div>
     </nav>
   );

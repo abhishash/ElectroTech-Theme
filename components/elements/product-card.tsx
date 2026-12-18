@@ -66,46 +66,47 @@ export function ProductCard({
   };
   return (
     <div
-      className={`group shrink-0 w-24 md:w-56 bg-white rounded-lg overflow-hidden transition-all ${isOutOfStock
+      className={`group flex h-full w-36 shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow md:w-48 ${isOutOfStock
         ? "opacity-60 cursor-not-allowed pointer-events-none"
-        : "hover:shadow-none"
+        : "hover:shadow-md"
         }`}
     >
       {/* Image Container */}
-      <div className={`relative h-24 sm:h-60 flex items-center justify-center overflow-hidden ${imageClass}`}>
+      <div className={`relative flex h-32 items-center justify-center overflow-hidden sm:h-36 ${imageClass}`}>
         <Image
           src={`${process.env.ASSET_ENDPOINS}${image}` || "/placeholder.svg"}
           alt={name}
           width={160}
           height={160}
-          className="object-contain w-full h-full p-0 sm:p-2 transition-transform duration-500 ease-out group-hover:scale-110"
+          className="h-full w-full object-contain p-2 transition-transform duration-300 ease-out group-hover:scale-105"
         />
 
         {/* Discount Badge */}
         {discountPercent > 0 && (
-          <div className="absolute top-2 left-2 bg-green-600 text-white text-[9px] sm:text-xs font-bold px-1 py-0.5 sm:px-2 sm:py-1 rounded">
-            {discountPercent}% <span className="hidden sm:inline">OFF</span>
+          <div className="absolute left-2 top-2 rounded bg-green-600 px-1.5 py-1 text-[10px] font-bold text-white">
+            {discountPercent}% OFF
           </div>
         )}
 
         {/* Wishlist Button */}
         <button
           onClick={() => setIsWishlisted(!isWishlisted)}
-          className="absolute top-2 right-2 bg-white rounded-full p-0.5 sm:p-2 shadow-sm hover:shadow-md transition-shadow"
+          aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
+          className="absolute right-2 top-2 rounded-full bg-white p-1.5 shadow-sm transition-shadow hover:shadow-md"
         >
           <Heart
             className={
-              isWishlisted ? "fill-red-500 text-red-500 size-3 sm:size-4" : "text-slate-400 size-3 sm:size-4"
+              isWishlisted ? "size-4 fill-red-500 text-red-500" : "size-4 text-slate-400"
             }
           />
         </button>
 
         {isOutOfStock ? (
-          <div className="absolute bottom-2 right-2 bg-red-500/90 text-white rounded-full px-1 sm:px-3 py-0.5 sm:py-1 text-[9px] sm:text-xs font-bold">
+          <div className="absolute bottom-2 right-2 rounded-full bg-red-500/90 px-2 py-1 text-[10px] font-bold text-white">
             OUT OF STOCK
           </div>
         ) : (
-          <button disabled={isPending} onClick={() => handleAddToCart(id)} className="absolute bottom-1 sm:bottom-2 cursor-pointer right-2 bg-red-500 hover:bg-red-600 text-white rounded-full px-1.5 sm:px-3 py-0.5 sm:py-1 text-[9px] sm:text-xs font-bold transition-colors">
+          <button disabled={isPending} onClick={() => handleAddToCart(id)} className="absolute bottom-2 right-2 cursor-pointer rounded-full bg-red-500 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-red-600">
             {isPending ? <div className="py-1"><div className='flex space-x-0.5 justify-center items-center  h-fit'>
               <span className='sr-only'>Loading...</span>
               <div className={clsx('size-1.5 rounded-full animate-bounce [animation-delay:-0.3s]', "bg-white")}></div>
@@ -118,30 +119,30 @@ export function ProductCard({
       </div>
 
       {/* Content */}
-      <div className="py-0 px-2">
+      <div className="flex flex-1 flex-col p-2">
         {/* Price */}
-        <div className="flex items-center gap-0.5 sm:gap-2 my-2">
-          <span className="bg-green-600 text-white text-[9px] sm:text-xs font-bold px-1 sm:px-2 py-0.5 sm:py-1 rounded">
+        <div className="my-1 flex flex-wrap items-center gap-1">
+          <span className="rounded bg-green-600 px-1.5 py-1 text-xs font-bold text-white">
             ₹{price}
           </span>
-          <span className="text-[10px] sm:text-xs text-slate-500 line-through">
+          <span className="text-xs text-slate-500 line-through">
             ₹{ac_price}
           </span>
         </div>
 
         {/* Title */}
-        <Link href={`/product/${url}`} className="mb-2" >
-          <h3 className="text-[10px] h-8 sm:text-xs font-bold line-clamp-2 text-slate-900  mb-1">
+        <Link href={`/product/${url}`} className="mb-2">
+          <h3 className="mb-1 h-9 line-clamp-2 text-xs font-bold text-slate-900">
             {name}
           </h3>
           {
-            !isOutOfStock ? <p className="text-[9px] sm:text-xs font-semibold text-green-600 mb-0 sm:mb-2">{stock ?? 0} <span className="text-black">Quantity</span> </p> : null
+            !isOutOfStock ? <p className="mb-2 text-[11px] font-semibold text-green-600">{stock ?? 0} <span className="text-black">Quantity</span> </p> : null
           }
 
         </Link>
 
         {/* Rating */}
-        <div className="flex items-center gap-1">
+        <div className="mt-auto flex items-center gap-1">
           <Star size={12} className="fill-green-600 text-green-600" />
           <span className="text-xs font-bold text-slate-900">
             {/* {rating} */} 4.5

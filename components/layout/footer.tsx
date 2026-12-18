@@ -11,56 +11,6 @@ import { isObject } from "@/lib/type-guards";
 import CmsSkeleton from "./placeholder/cms";
 import Image from "next/image";
 import { StoreBenefits } from "../homepage/store-benefits";
-const popularSearches = {
-  products: [
-    "Avocado",
-    "Strawberry",
-    "Pomegranate",
-    "Beetroot",
-    "Ash gourd",
-    "Bottle gourd",
-    "Lady finger",
-    "Potato",
-    "Lemon",
-    "Dalchini",
-    "Fennel seeds",
-    "Blueberry",
-    "Papaya",
-    "Jeera",
-    "Mushroom",
-    "Lettuce",
-  ],
-  brands: [
-    "Yakult",
-    "My Muse",
-    "Aashirvaad Atta",
-    "Too Yumm",
-    "Lays",
-    "Figaro Olive Oil",
-    "Nandini Milk",
-    "Amul",
-    "Mother Dairy Near Me",
-    "Fortune Oil",
-    "Superyou",
-    "Durex Condoms",
-    "Ferns and Petals",
-  ],
-  categories: [
-    "Grocery",
-    "Cigarettes",
-    "Chips",
-    "Curd",
-    "Hukka flavour",
-    "Paan shop near me",
-    "Eggs price",
-    "Cheese slice",
-    "Fresh fruits",
-    "Fresh vegetables",
-    "Refined oil",
-    "Butter price",
-    "Paneer price",
-  ],
-};
 
 const categories = [
   [
