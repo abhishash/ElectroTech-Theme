@@ -3,18 +3,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { PermotionBanner } from "./permotion-banner";
+import { PermotionsTypes } from "@/lib/types";
 
 interface PromotionCarouselProps {
-    promotions: any[];
+    promotions: PermotionsTypes[];
 }
 
 export default function PromotionCarousel({
     promotions,
 }: PromotionCarouselProps) {
+    const isCarousel = promotions.length > 2;
     const [emblaRef, emblaApi] = useEmblaCarousel({
-        loop: true,
+        loop: promotions.length > 3,
         align: "start",
-        slidesToScroll: 3,
+        slidesToScroll: 1,
     });
 
     const [selectedIndex, setSelectedIndex] = useState(0);
@@ -32,14 +34,14 @@ export default function PromotionCarousel({
     }, []);
 
     const startAutoScroll = useCallback(() => {
-        if (!emblaApi || intervalRef.current) return;
+        if (!isCarousel || !emblaApi || intervalRef.current) return;
 
         intervalRef.current = setInterval(() => {
             if (!isPaused.current) {
                 emblaApi.scrollNext();
             }
         }, 3000);
-    }, [emblaApi]);
+    }, [emblaApi, isCarousel]);
 
     const resumeAutoScroll = useCallback(() => {
         isPaused.current = false;
@@ -47,7 +49,7 @@ export default function PromotionCarousel({
     }, [startAutoScroll]);
 
     useEffect(() => {
-        if (!emblaApi) return;
+        if (!emblaApi || !isCarousel) return;
 
         const onSelect = () => {
             setSelectedIndex(emblaApi.selectedScrollSnap());
@@ -66,7 +68,7 @@ export default function PromotionCarousel({
                 clearInterval(intervalRef.current);
             }
         };
-    }, [emblaApi, startAutoScroll]);
+    }, [emblaApi, isCarousel, startAutoScroll]);
 
     if (!promotions?.length) return null;
 
@@ -74,23 +76,26 @@ export default function PromotionCarousel({
         <div className="w-full">
             {/* Carousel */}
             <div
-                ref={emblaRef}
-                className="overflow-hidden"
-                onMouseEnter={stopAutoScroll}
-                onMouseLeave={resumeAutoScroll}
+                ref={isCarousel ? emblaRef : undefined}
+                className={isCarousel ? "overflow-hidden" : undefined}
+                onMouseEnter={isCarousel ? stopAutoScroll : undefined}
+                onMouseLeave={isCarousel ? resumeAutoScroll : undefined}
             >
-                <div className="flex gap-x-4">
+                <div
+                    className={
+                        isCarousel
+                            ? "flex gap-x-4"
+                            : "flex flex-wrap justify-center gap-4"
+                    }
+                >
                     {promotions.map((item, index) => (
                         <div
-                            key={index}
-                            className="
-                shrink-0
-                overflow-hidden
-                basis-full
-                rounded-xl
-                md:basis-1/2
-                lg:basis-[32.5%]
-              "
+                            key={`${item.image}-${index}`}
+                            className={`shrink-0 overflow-hidden rounded-xl ${
+                                isCarousel
+                                    ? "basis-full sm:basis-[calc(50%-0.5rem)] lg:basis-[calc(33.333%-0.667rem)]"
+                                    : "w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
+                            }`}
                         >
                             <PermotionBanner values={item} />
                         </div>
@@ -99,7 +104,8 @@ export default function PromotionCarousel({
             </div>
 
             {/* Pagination Dots */}
-            <div className="mt-5 flex justify-center gap-2">
+            {isCarousel && (
+                <div className="mt-5 flex justify-center gap-2">
                 {Array.from(
                     {
                         length: emblaApi?.scrollSnapList().length || 0,
@@ -107,6 +113,8 @@ export default function PromotionCarousel({
                     (_, index) => (
                         <button
                             key={index}
+                            type="button"
+                            aria-label={`Go to promotion ${index + 1}`}
                             onClick={() => emblaApi?.scrollTo(index)}
                             className={`h-2 rounded-full transition-all duration-300 ${selectedIndex === index
                                     ? "w-8 bg-green-600"
@@ -115,7 +123,8 @@ export default function PromotionCarousel({
                         />
                     )
                 )}
-            </div>
+                </div>
+            )}
         </div>
     );
 }
