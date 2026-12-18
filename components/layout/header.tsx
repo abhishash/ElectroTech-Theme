@@ -1,6 +1,6 @@
 "use client";
 
-import { User } from "lucide-react";
+import { Grid2X2, House, Shapes, User } from "lucide-react";
 import Link from "next/link";
 
 import Cart from "../elements/cart";
@@ -12,7 +12,7 @@ import { usePathname } from "next/navigation";
 import { WebsiteConfigTypes } from "@/lib/types";
 import { imageBaseUrl } from "@/lib/constants";
 
-export function Header({ categories, websiteConfig  }: {
+export function Header({ categories, websiteConfig }: {
   categories: Category[],
   websiteConfig?: WebsiteConfigTypes | null
 }) {
@@ -76,14 +76,13 @@ export function Header({ categories, websiteConfig  }: {
           <div className="container mx-auto px-4 sm:px-15">
             {/* Mobile */}
             <CategoryScroller className="md:hidden">
-              <CategoryItem item={{ name: "Home", url: "/", image: "" }} active={pathname === "/"} href="/" />
               {categories?.map((c) => (
                 <CategoryItem key={c.name} item={c} active={slug === c.url} />
               ))}
             </CategoryScroller>
 
             {/* Desktop */}
-            <CategoryScroller className="hidden md:block">
+            <CategoryScroller className="hidden md:block mt-4">
               <CategoryItem item={{ name: "Home", url: "/", image: "" }} active={pathname === "/"} href="/" />
               <CategoryItem item={{ name: "All", url: "/", image: "" }} active={(pathname.split("/")[1] === "catalog" && !pathname.split("/")[2])} href="/catalog" />
               {categories?.map((c) => (
@@ -135,7 +134,7 @@ function CategoryScroller({
     <div className={`relative min-w-0 ${className}`}>
       <div
         ref={scrollerRef}
-        className="flex w-full min-w-0 justify-start gap-6 overflow-x-auto no-scrollbar hide-scrollbar scrollbar-none md:gap-8"
+        className="flex w-full min-w-0 snap-x snap-mandatory justify-start gap-2 overflow-x-auto px-1 py-3 no-scrollbar hide-scrollbar scrollbar-none sm:gap-3 md:gap-4 md:py-4"
       >
         {children}
       </div>
@@ -159,19 +158,39 @@ function CategoryItem({
   active: boolean;
   href?: string;
 }) {
+  const isAll = item.name === "All";
+  const isHome = item.name === "Home";
+
   return (
-    <div className="flex shrink-0 flex-col">
+    <div className="flex shrink-0 snap-start flex-col">
       <Link
         href={href ?? `/catalog/${item.url}`}
-        className={`flex items-center gap-2 text-nowrap py-1.5 sm:py-3 text-sm font-semibold ${active ? "text-green-700" : "text-gray-700"}`}
-      >
-        {item.name}
-      </Link>
-
-      <div
-        className={`h-1 rounded-t-lg transition-all duration-300 ${active ? "bg-green-600" : "bg-transparent"
+        aria-current={active ? "page" : undefined}
+        className={`group flex min-w-[5rem] flex-col items-center gap-2 rounded-2xl px-2.5 py-2.5 text-nowrap text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:min-w-[5.75rem] sm:px-3 sm:py-3 sm:text-sm ${active
+          ? "bg-white text-primary-900 shadow-md shadow-primary-900/5 ring-1 ring-inset ring-primary-500/40"
+          : "text-gray-600 hover:bg-white hover:text-gray-900 hover:shadow-sm"
           }`}
-      />
+      >
+        <span className={`relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full transition-all duration-200 sm:h-14 sm:w-14 ${active ? "bg-primary-50 text-primary-600 ring-2 ring-primary-500 ring-offset-2 ring-offset-white" : "bg-gray-100 text-gray-500 group-hover:bg-primary-50 group-hover:text-primary-600 group-hover:ring-2 group-hover:ring-primary-200"}`}>
+          {item.image ? (
+            <Image
+              src={`${imageBaseUrl}${item.image}`}
+              className="h-full w-full object-cover p-2"
+              alt=""
+              width={100}
+              height={100}
+              sizes="56px"
+            />
+          ) : isAll ? (
+            <Grid2X2 aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+          ) : isHome ? (
+            <House aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+          ) : (
+            <Shapes aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+          )}
+        </span>
+        <span className="max-w-20 truncate sm:max-w-24">{item.name}</span>
+      </Link>
     </div>
   );
 }
