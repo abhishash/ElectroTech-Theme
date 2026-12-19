@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <linearGradient id="box" x1="72" y1="62" x2="168" y2="157" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFF6FF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="101" y1="80" x2="143" y2="125" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="165" rx="69" ry="10" fill="#0F172A" fill-opacity=".07"/>
+  <path d="m67 67 53-25 53 25v67l-53 26-53-26V67Z" fill="url(#box)" stroke="#93C5FD" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m67 67 53 27 53-27M120 94v66" stroke="#60A5FA" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="98" y="79" width="44" height="44" rx="12" fill="white" stroke="#BFDBFE" stroke-width="2"/>
+  <rect x="107" y="88" width="26" height="26" rx="7" fill="url(#chip)"/>
+  <path d="M120 94v14m-7-7h14" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <path d="M92 91h6m44 0h6M92 108h6m44 0h6m-42-35v6m14-6v6m14-6v6m-28 44v6m14-6v6m14-6v6" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M54 51v14m-7-7h14M184 105v12m-6-6h12" stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="75" cy="119" r="4" fill="#22D3EE"/>
+  <circle cx="168" cy="48" r="4" fill="#60A5FA"/>
+  <path d="m176 65 3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z" fill="#38BDF8"/>
+</svg>

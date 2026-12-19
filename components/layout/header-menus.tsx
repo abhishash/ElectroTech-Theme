@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { imageBaseUrl } from "@/lib/constants";
 import type { Category } from "./types";
 
-export function HeaderMenus({ categories = [] }: { categories?: Category[] }) {
+export function HeaderMenus({ categories = [], isProductPage = false }: { categories?: Category[], isProductPage?: boolean }) {
   const pathname = usePathname();
   const activeCategory = pathname.split("/")[2];
   const isAllProducts = pathname === "/catalog";
@@ -21,6 +21,7 @@ export function HeaderMenus({ categories = [] }: { categories?: Category[] }) {
             <CategoryItem
               key={category.url}
               item={category}
+              isProductPage={isProductPage}
               active={activeCategory === category.url}
             />
           ))}
@@ -31,15 +32,18 @@ export function HeaderMenus({ categories = [] }: { categories?: Category[] }) {
             item={{ name: "Home", url: "/", image: "" }}
             active={pathname === "/"}
             href="/"
+            isProductPage={isProductPage}
           />
           <CategoryItem
             item={{ name: "All", url: "/", image: "" }}
             active={isAllProducts}
+            isProductPage={isProductPage}
             href="/catalog"
           />
           {categories.map((category) => (
             <CategoryItem
               key={category.url}
+              isProductPage={isProductPage}
               item={category}
               active={activeCategory === category.url}
             />
@@ -83,28 +87,31 @@ function CategoryScroller({ children, className }: { children: React.ReactNode; 
   );
 }
 
-function CategoryItem({ item, active, href }: { item: Category; active: boolean; href?: string }) {
+function CategoryItem({ item, active, isProductPage = false, href }: { item: Category; active: boolean; isProductPage?: boolean, href?: string }) {
   const isAll = item.name === "All";
   const isHome = item.name === "Home";
   return (
-    <div className="flex shrink-0 snap-start flex-col">
+    <div className="flex shrink-0 snap-start flex-col mt-2">
       <Link
         href={href ?? `/catalog/${item.url}`}
         aria-current={active ? "page" : undefined}
         className={`group flex min-w-[5rem] flex-col items-center gap-2 rounded-2xl px-2.5 py-2.5 text-nowrap text-xs font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:min-w-[5.75rem] sm:px-3 sm:py-3 sm:text-sm ${active ? "bg-white text-primary-900 shadow-md shadow-primary-900/5 ring-1 ring-inset ring-primary-500/40" : "text-gray-600 hover:bg-white hover:text-gray-900 hover:shadow-sm"}`}
       >
-        <span className={`relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full transition-all duration-200 sm:h-14 sm:w-14 ${active ? "bg-primary-50 text-primary-600 ring-2 ring-primary-500 ring-offset-2 ring-offset-white" : "bg-gray-100 text-gray-500 group-hover:bg-primary-50 group-hover:text-primary-600 group-hover:ring-2 group-hover:ring-primary-200"}`}>
-          {item.image ? (
-            <Image src={`${imageBaseUrl}${item.image}`} className="h-full w-full object-cover p-2" alt="" width={100} height={100} sizes="56px" />
-          ) : isAll ? (
-            <Grid2X2 aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
-          ) : isHome ? (
-            <House aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
-          ) : (
-            <Shapes aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
-          )}
-        </span>
-        <span className="max-w-20 text-wrap text-center sm:max-w-24">{item.name}</span>
+        {
+          !isProductPage && <span className={`relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full transition-all duration-200 sm:h-14 sm:w-14 ${active ? "bg-primary-50 text-primary-600 ring-2 ring-primary-500 ring-offset-2 ring-offset-white" : "bg-gray-100 text-gray-500 group-hover:bg-primary-50 group-hover:text-primary-600 group-hover:ring-2 group-hover:ring-primary-200"}`}>
+            {item.image ? (
+              <Image src={`${imageBaseUrl}${item.image}`} className="h-full w-full object-cover p-2" alt="" width={100} height={100} sizes="56px" />
+            ) : isAll ? (
+              <Grid2X2 aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+            ) : isHome ? (
+              <House aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+            ) : (
+              <Shapes aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
+            )}
+          </span>
+        }
+
+        <span className={isProductPage ? "" : "max-w-20 text-wrap text-center sm:max-w-24"}>{item.name}</span>
       </Link>
     </div>
   );

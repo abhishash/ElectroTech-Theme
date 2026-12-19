@@ -75,8 +75,7 @@ export default async function Home() {
   });
 
   const { data: categoryResponse }: CategoryResponse = categoriesResponse;
-
-
+  
   const categoryHomeResponse = await fetchHandler<CategoryResponse>({
     ...CATEGORIES as {
       endpoint: string,
