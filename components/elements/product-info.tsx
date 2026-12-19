@@ -186,7 +186,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
             onClick={() => setIsFavorite(!isFavorite)}
           >
             <Heart
-              className={`h-5 w-5 ${isFavorite ? "fill-green-600 stroke-green-600" : ""}`}
+              className={`h-5 w-5 ${isFavorite ? "fill-primary-500 stroke-primary-500" : ""}`}
             />
           </Button>
         </div>
@@ -195,7 +195,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
           {/* Rating */}
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1">
-              <Star className="h-4 w-4 fill-green-500 text-green-400" />
+              <Star className="h-4 w-4 fill-primary-500 text-primary-500" />
               <span className="font-semibold text-foreground">
                 {product?.rating ?? 0}
               </span>
@@ -234,10 +234,10 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
       {/* Stock Status */}
       <div className="flex items-center gap-2">
         <div
-          className={`h-3 w-3 rounded-full ${parseInt(product?.in_stock) ? "bg-green-500" : "bg-red-500"}`}
+          className={`h-3 w-3 rounded-full ${parseInt(product?.in_stock) ? "bg-primary-500" : "bg-red-500"}`}
         />
         <span
-          className={`font-medium ${parseInt(product?.in_stock) ? "text-green-600" : "text-red-600"}`}
+          className={`font-semibold ${parseInt(product?.in_stock) ? "text-primary-500" : "text-red-600"}`}
         >
           {parseInt(product?.in_stock) ? "In Stock" : "Out of Stock"}
         </span>
@@ -247,7 +247,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
         <div className="flex items-center justify-between">
           <p className="text-sm font-medium text-gray-600">
             Available:
-            <span className="ml-2 text-green-700 font-semibold">
+            <span className="ml-2 text-primary-500 font-bold">
               {product?.stock} in stock
             </span>
           </p>
@@ -259,7 +259,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
           className="flex flex-row gap-4"
         >
           {/* Quantity Selector */}
-          <div className="flex items-center border border-green-500 rounded-xl overflow-hidden shadow-sm">
+          <div className="flex items-center border border-primary-500 rounded-xl overflow-hidden shadow-sm">
             <button
               type="button"
               onClick={() => setValue("qty", Math.max(1, Number(watch("qty")) - 1))}
@@ -341,7 +341,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
             size="lg"
             type="submit"
             disabled={isPending}
-            className="flex items-center !cursor-pointer justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold !px-12 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
+            className="flex items-center !cursor-pointer justify-center gap-2 bg-primary-500 hover:bg-primary-500/90 text-white font-semibold px-12! rounded-xl shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
           >
             <ShoppingCart className="h-5 w-5" />
             Add to Cart

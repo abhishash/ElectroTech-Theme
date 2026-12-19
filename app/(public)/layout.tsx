@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { CATEGORIES } from "@/lib/constants";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
-import { CategoryResponse } from "@/lib/types";
 import { WebsiteConfigResponse } from "@/lib/types";
 import { WEB_NAME } from "@/lib/constants";
 export const metadata: Metadata = {
@@ -22,12 +20,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  const categoryResponse = await fetchHandler<CategoryResponse>({
-    ...CATEGORIES as {
-      endpoint: string,
-      method: methods,
-    }
-  });
+ 
 
   let websiteConfig: WebsiteConfigResponse["data"] | null = null;
 
@@ -49,8 +42,8 @@ export default async function RootLayout({
 
   return (
     <div >
-      <Header categories={categoryResponse?.data} websiteConfig={websiteConfig} />
-      <div className="container mx-auto px-4 lg:px-12 py-2 sm:py-4" >
+      <Header websiteConfig={websiteConfig} />
+      <div className="container mx-auto px-4 lg:px-12 py-2 sm:py-8" >
         {children}
       </div>
       <Footer websiteConfig={websiteConfig} />

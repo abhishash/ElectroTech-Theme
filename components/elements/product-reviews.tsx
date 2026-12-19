@@ -41,15 +41,15 @@ export default function ProductReviews({
         {
           isPending ? <Reviews /> : <div className="flex gap-8 flex-col">
             {/* Overall Rating */}
-            <div className="flex flex-col py-3 bg-green-50 rounded-sm items-center justify-center">
+            <div className="flex flex-col py-3 bg-primary-500/10 rounded-sm items-center justify-center">
               <div className="text-4xl font-bold text-foreground">{startRating?.toFixed(1)}</div>
               <div className="mt-2 flex gap-1">
                 {[...Array(5)].map((_, i) => (
                   <Star
                     key={i}
                     className={`h-6 w-6 ${i < Math.floor(startRating)
-                      ? 'fill-green-700 text-green-700'
-                      : 'fill-muted text-gray-200'
+                      ? 'fill-primary-500 text-primary-500'
+                      : 'fill-muted text-primary-500'
                       }`}
                   />
                 ))}
@@ -129,7 +129,7 @@ export default function ProductReviews({
                 </div>
               </div>
             ))}
-          </div> : <div className='flex items-center p-4 sm:p-0 h-full justify-center rounded-lg border border-border flex-col'> <Image src="/icon/customer-satisfaction.png" alt="no-review-found" width={120} height={120} />  <p className='text-green-700'>You can first review still not review found.</p></div>
+          </div> : <div className='flex items-center p-4 sm:p-0 h-full justify-center rounded-lg border border-border flex-col'> <Image src="/icon/customer-satisfaction.png" alt="no-review-found" width={120} height={120} />  <p className='text-primary-500 font-bold'>You can first review still not review found.</p></div>
         }
 
         {

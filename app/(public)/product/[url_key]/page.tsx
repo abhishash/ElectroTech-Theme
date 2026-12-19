@@ -38,8 +38,7 @@ export default async function ProductPage({
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="border-b border-border bg-card pb-4 sm:px-6 lg:px-8">
-        {/* <div className="mx-auto container px-0 py-4 sm:px-6 lg:px-8"> */}
+      <nav className="border-y border-border mt-12 bg-card py-2">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Link href="/" className="hover:text-foreground">
             Home
@@ -51,9 +50,8 @@ export default async function ProductPage({
             </Link>
             <span>/</span>
           </>}
-          <span className="text-foreground text-green-700 line-clamp-1 text-wrap">{productInformation?.name}</span>
+          <span className="text-primary-500 font-bold line-clamp-1 text-wrap">{productInformation?.name}</span>
         </div>
-        {/* </div> */}
       </nav>
 
       {/* Main Product Section */}
@@ -70,7 +68,7 @@ export default async function ProductPage({
         <div className="flex flex-col w-full sm:w-1/2 gap-6">
           <ProductInfo product={productInformation} productUrl={url_key} />
           {/* Trust Badges */}
-          <div className="grid grid-cols-2 gap-4 rounded-lg bg-green-50 border border-border p-2">
+          <div className="grid grid-cols-2 gap-4 rounded-lg bg-primary-500/10 border border-primary-500/50 p-2">
             <div className="flex items-center gap-3">
               <Image
                 src="/icon/free.png"

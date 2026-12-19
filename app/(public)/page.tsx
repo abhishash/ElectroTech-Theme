@@ -3,6 +3,7 @@ import { ProductCarousel } from "@/components/elements/product-carousel";
 import ImageCarousel from "@/components/homepage/banner/image-carousel";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
 import {
+  CATEGORIES,
   HOME_CATEGORIES,
   HOMEPAGE_PRODUCTS,
   HOMEPAGE_SLIDERS,
@@ -15,12 +16,12 @@ import {
   PermotionsTypes,
   ProductsDataTypes,
 } from "@/lib/types";
-import clsx from "clsx";
 import Image from "next/image";
 import PromotionCarousel from "@/components/elements/promotionCarousel";
 import RecentlyViewedProducts from "@/components/elements/product/RecentView/RecentViewProduct";
 import { CategoryTiles } from "@/components/homepage/category-tiles";
 import { BrandLogoInfinite } from "@/components/elements/brand-logo-infinite";
+import { HeaderMenus } from "@/components/layout/header-menus";
 
 export default async function Home() {
   const homePageBanners = await fetchHandler<{
@@ -75,14 +76,24 @@ export default async function Home() {
 
   const { data: categoryResponse }: CategoryResponse = categoriesResponse;
 
+
+  const categoryHomeResponse = await fetchHandler<CategoryResponse>({
+    ...CATEGORIES as {
+      endpoint: string,
+      method: methods,
+    }
+  });
+
+
   return (
     <>
+      <HeaderMenus categories={categoryHomeResponse?.data ?? []} />
       <ImageCarousel options={homePageBannerLists} />
 
       <CategoryTiles categories={categoryResponse} />
-      
+
       <BrandLogoInfinite />
-      
+
       {/* Recently View products */}
       <RecentlyViewedProducts />
 
