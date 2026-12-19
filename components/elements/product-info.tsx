@@ -364,7 +364,7 @@ export default function ProductInfo({ product, productUrl, }: ProductInfoProps) 
                 navigator.clipboard.writeText(window.location.href);
               }
             }}
-            className="flex items-center w-full max-w-86 !bg-white gap-2 border-2 border-green-600  hover:bg-green-50 rounded-xl px-12 font-medium transition"
+            className="flex items-center w-full max-w-86 !bg-white gap-2 border-2 border-primar-500  hover:bg-green-50 rounded-xl px-12 font-medium transition"
           >
             <Share2 className="h-4 w-4" />
             Share this Product

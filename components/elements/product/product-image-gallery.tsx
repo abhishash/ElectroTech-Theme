@@ -32,14 +32,14 @@ export default function ProductImageGallery({
                 <div className="flex flex-col gap-2 sm:flex-row-reverse">
                     {/* Main Image */}
                     <div className="relative w-full overflow-hidden rounded-2xl border bg-background shadow-sm">
-                        <div className="relative aspect-square md:aspect-[1/1]">
+                        <div className="relative aspect-square md:aspect-[450/450]">
                             <Image
                                 src={`${imageBaseUrl}${activeImage}`}
                                 alt="Product image"
                                 fill
                                 priority
                                 onLoad={() => setLoading(false)}
-                                sizes="(max-width:768px)100vw,50vw"
+                                sizes="(max-width:768px) 100vw, 50vw"
                                 className="object-contain transition-transform duration-500 hover:scale-110"
                             />
 
@@ -49,8 +49,8 @@ export default function ProductImageGallery({
 
                             {/* Discount Badge */}
                             {discountPercent > 0 && (
-                                <div className="absolute top-4 right-4 rounded-full bg-primary px-4 py-2 shadow-lg">
-                                    <span className="text-xs font-bold text-primary-foreground">
+                                <div className="absolute top-4 right-4 rounded-full bg-primary-500 px-4 py-2 shadow-lg">
+                                    <span className="text-xs font-bold text-white">
                                         {discountPercent}% OFF
                                     </span>
                                 </div>
@@ -97,8 +97,8 @@ export default function ProductImageGallery({
   border-2
   transition-all duration-300
   ${selectedImage === idx
-                                            ? "border-primary shadow-lg ring-2 ring-primary/20"
-                                            : "border-border hover:border-primary/50"
+                                            ? "border-primary-500 shadow-lg ring-2 ring-primary-500/20"
+                                            : "border-border hover:border-primary-500/50"
                                         }
 `}
                                 >
@@ -107,12 +107,11 @@ export default function ProductImageGallery({
                                         alt={`Thumbnail ${idx + 1}`}
                                         fill
                                         sizes="80px"
-                                        className={`object-cover transition-transform duration-300 group-hover:scale-110 ${selectedImage === idx ? "scale-105" : ""
-                                            }`}
+                                        className={`object-cover transition-transform duration-300 group-hover:scale-110 ${selectedImage === idx ? "scale-105" : ""}`}
                                     />
 
                                     {selectedImage === idx && (
-                                        <div className="absolute inset-0 bg-primary/10" />
+                                        <div className="absolute inset-0 bg-primary-500/10" />
                                     )}
                                 </button>
                             ))}
