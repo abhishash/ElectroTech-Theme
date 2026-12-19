@@ -9,7 +9,7 @@ export function FAQsContent() {
     return (
         <div className="flex-1 bg-gray-50 flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center gap-4">
+            <div className=" text-primary border-b bg-primary-500 border-gray-200 px-6 py-4 flex items-center gap-4">
 
                 <h1 className="text-xl font-semibold text-foreground">FAQS</h1>
             </div>

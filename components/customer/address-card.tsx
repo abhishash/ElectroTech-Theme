@@ -62,18 +62,7 @@ export function AddressCard({ address, refetch, isBorder }: AddressCardProps) {
     });
   }
 
-  const getAddressTypeLabel = (type: string) => {
-    switch (type) {
-      case "Home":
-        return "🏠";
-      case "Work":
-        return "💼";
-      case "Other":
-        return "📍";
-      default:
-        return type || "Other";
-    }
-  }
+  const getAddressTypeLabel = (type: string) => type || "Other";
 
   return (
     <>

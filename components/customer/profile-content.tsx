@@ -107,19 +107,18 @@ export function ProfileContent() {
   }
 
   return (
-    <div className="flex-1 overflow-y-auto bg-slate-50">
+    <div className="flex-1 bg-slate-50">
       {/* Header */}
-      <div className="bg-white sticky top-0 border-b border-slate-200 px-4 py-4 shadow-sm z-10">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-4">
+      <div className="bg-primary-500 sticky top-0 px-8 border-b border-primary-500 py-4 shadow-sm z-10">
+        <div className="mx-auto flex max items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Account</p>
-            <h1 className="text-2xl font-semibold text-slate-900">Profile</h1>
+            <h1 className="text-2xl font-semibold text-white">Profile</h1>
           </div>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="mx-auto w-full max-w-2xl px-4 py-5 sm:px-6 sm:py-6">
+      <div className="mx-auto overflow-y-auto max-h-[67dvh] w-full  px-4 py-5 sm:px-6 sm:py-6">
         <div className="space-y-6">
           <section className=" border border-slate-200 bg-white p-5 shadow-sm rounded-[28px] sm:p-6">
             <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
