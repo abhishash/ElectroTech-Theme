@@ -106,7 +106,7 @@ export function ProductCard({
             OUT OF STOCK
           </div>
         ) : (
-          <button disabled={isPending} onClick={() => handleAddToCart(id)} className="absolute bottom-2 right-2 cursor-pointer rounded-full bg-red-500 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-red-600">
+          <button disabled={isPending} onClick={() => handleAddToCart(id)} className="absolute bottom-2 right-2 cursor-pointer rounded-full bg-primary-900 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-primary-900/80">
             {isPending ? <div className="py-1"><div className='flex space-x-0.5 justify-center items-center  h-fit'>
               <span className='sr-only'>Loading...</span>
               <div className={clsx('size-1.5 rounded-full animate-bounce [animation-delay:-0.3s]', "bg-white")}></div>

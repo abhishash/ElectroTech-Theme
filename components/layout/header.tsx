@@ -189,7 +189,7 @@ function CategoryItem({
             <Shapes aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.8} />
           )}
         </span>
-        <span className="max-w-20 truncate sm:max-w-24">{item.name}</span>
+        <span className="max-w-20 text-wrap text-center sm:max-w-24">{item.name}</span>
       </Link>
     </div>
   );

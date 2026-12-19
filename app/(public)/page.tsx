@@ -20,6 +20,7 @@ import Image from "next/image";
 import PromotionCarousel from "@/components/elements/promotionCarousel";
 import RecentlyViewedProducts from "@/components/elements/product/RecentView/RecentViewProduct";
 import { CategoryTiles } from "@/components/homepage/category-tiles";
+import { BrandLogoInfinite } from "@/components/elements/brand-logo-infinite";
 
 export default async function Home() {
   const homePageBanners = await fetchHandler<{
@@ -77,7 +78,10 @@ export default async function Home() {
   return (
     <>
       <ImageCarousel options={homePageBannerLists} />
+
       <CategoryTiles categories={categoryResponse} />
+      
+      <BrandLogoInfinite />
       
       {/* Recently View products */}
       <RecentlyViewedProducts />

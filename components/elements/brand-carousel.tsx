@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { imageBaseUrl } from "@/lib/constants";
-import Link from "next/link";
 
 interface Brand {
   id: number;
@@ -18,100 +18,99 @@ interface BrandCarouselProps {
   brands: Brand[];
 }
 
-export function BrandCarousel({
-  title = "Our Brands",
-  brands,
-}: BrandCarouselProps) {
-
+export function BrandCarousel({ title = "Brands you love", brands }: BrandCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    dragFree: true,
     align: "start",
-    loop: true,
+    containScroll: "trimSnaps",
+    dragFree: true,
+    loop: brands.length > 4,
   });
-
   const animationRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
 
-  const AUTO_SCROLL_SPEED = 0.6;
-
   const stopAutoScroll = useCallback(() => {
     pausedRef.current = true;
-
-    if (animationRef.current) {
+    if (animationRef.current !== null) {
       cancelAnimationFrame(animationRef.current);
       animationRef.current = null;
     }
   }, []);
 
   const startAutoScroll = useCallback(() => {
-    if (!emblaApi || pausedRef.current || animationRef.current) return;
-
+    if (!emblaApi || pausedRef.current || animationRef.current !== null) return;
     const engine = emblaApi.internalEngine();
-
     const animate = () => {
       if (pausedRef.current) return;
-
-      engine.location.add(-AUTO_SCROLL_SPEED);
+      engine.location.add(-0.35);
       engine.translate.to(engine.location.get());
-
       animationRef.current = requestAnimationFrame(animate);
     };
-
     animationRef.current = requestAnimationFrame(animate);
   }, [emblaApi]);
 
-  const resumeAutoScroll = useCallback(() => {
-    pausedRef.current = false;
-    startAutoScroll();
-  }, [startAutoScroll]);
-
   useEffect(() => {
-    if (!emblaApi || brands.length < 10) return;
-
-    startAutoScroll();
-
+    if (!emblaApi || brands.length < 5) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      if (reducedMotion.matches) stopAutoScroll();
+      else {
+        pausedRef.current = false;
+        startAutoScroll();
+      }
+    };
+    syncMotion();
+    reducedMotion.addEventListener("change", syncMotion);
     return () => {
+      reducedMotion.removeEventListener("change", syncMotion);
       stopAutoScroll();
     };
   }, [emblaApi, brands.length, startAutoScroll, stopAutoScroll]);
 
+  const resumeAutoScroll = () => {
+    pausedRef.current = false;
+    startAutoScroll();
+  };
+
   return (
-    <section className="w-full bg-white py-4 sm:py-6">
-      <h2 className="mb-4 px-0  text-lg font-bold text-yellow-400 sm:px-0 sm:text-2xl">
-        {title}
-      </h2>
+    <section className="w-full px-4 py-8 sm:py-6" aria-label="Featured brands">
+      <div className="mb-5 flex items-end justify-between gap-4 sm:mb-7">
+        <div>
+          <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-primary-500">Shop with confidence</p>
+          <h2 className="text-xl font-bold tracking-tight text-primary-900 sm:text-2xl">{title}</h2>
+        </div>
+        <span className="hidden text-sm text-slate-500 sm:block">{brands.length} trusted names</span>
+      </div>
 
       <div
         ref={emblaRef}
         className="overflow-hidden"
-      // onMouseEnter={stopAutoScroll}
-      // onMouseLeave={resumeAutoScroll}
+        onMouseEnter={stopAutoScroll}
+        onMouseLeave={resumeAutoScroll}
+        onFocusCapture={stopAutoScroll}
+        onBlurCapture={resumeAutoScroll}
+        onTouchStart={stopAutoScroll}
+        onTouchEnd={resumeAutoScroll}
       >
-        <div className="flex items-center gap-6 sm:gap-10">
-          {brands?.map((brand, index) => (
+        <div className="flex touch-pan-y gap-3 sm:gap-4 [&>*:last-child]:mr-4">
+          {brands.map((brand, index) => (
             <Link
-              key={index}
-              href={brand?.url ? `/catalog/${brand.url}` : "/"}
-              className="
-    group
-    w-36 sm:w-40
-    overflow-hidden
-    rounded-xl
-    bg-white
-    border border-slate-200
-    shadow-sm
-    hover:shadow-2xl
-    transition-all duration-300
-  "
+              key={brand.id ?? `${brand.name}-${index}`}
+              href={brand.url ? `/catalog/${brand.url}` : "/"}
+              aria-label={`Shop ${brand.name}`}
+              className="group flex min-w-0 basis-36 shrink-0 flex-col items-center justify-center gap-2 rounded-2xl border border-primary-500/80 bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary-500/30 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 sm:basis-48 sm:gap-1 sm:p-4"
             >
-              <div className="relative h-36 sm:h-48 bg-gradient-to-b from-green-700 to-green-200">
+              <span className="relative flex h-16 w-full items-center justify-center sm:h-20">
                 <Image
-                  src={`${imageBaseUrl}${brand.image}`}
+                  src={`${imageBaseUrl ?? ""}${brand.image}`}
                   alt={brand.name}
                   fill
-                  className="object-contain rounded-xl px-3 py-3 transition-transform duration-500"
+                  sizes="(max-width: 640px) 144px, 192px"
+                  className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
                 />
-              </div>
+              </span>
+              <span className="max-w-full truncate text-xs font-semibold text-primary-900 transition-colors group-hover:text-primary-700 sm:text-sm">
+                {brand.name}
+              </span>
             </Link>
           ))}
         </div>

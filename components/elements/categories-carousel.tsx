@@ -94,7 +94,7 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
                                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                 />
                                 {launchingSoon ? (
-                                    <div className="absolute inset-x-0 bottom-0 rounded-t-sm flex items-center justify-center gap-2 bg-primary-900/95 px-2 py-2 text-xs font-bold text-white sm:py-2">
+                                    <div className="absolute inset-x-0 bottom-0 rounded-t-sm flex items-center justify-center gap-2 bg-primary-900/95 px-2 py-2 text-xs font-bold text-white sm:py-2 opacity-95">
                                         <Rocket aria-hidden="true" className="h-4 w-4" />
                                         Launching Soon
                                     </div>
@@ -105,7 +105,7 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
                                 )}
                             </div>
 
-                            <div className="flex flex-1 flex-col p-3 sm:p-4">
+                            <div className="flex flex-1 flex-col p-3 sm:px-2 sm:py-3">
                                 <h2 className="truncate text-[10px] font-bold text-primary-900 sm:text-sm" title={product.name}>
                                     {product.name}
                                 </h2>
@@ -126,10 +126,10 @@ export function CategoriesCarousel({ title, subCategories }: ProductCarouselProp
                                         }}
                                         disabled={isNotified}
                                         aria-pressed={isNotified}
-                                        className={`mt-1 disabled:cursor-not-allowed cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:py-2.5  ${isNotified ? "border-primary-500 bg-primary-500 text-white" : "border-primary-500 bg-white text-primary-500 hover:bg-primary-600 hover:text-white"}`}
+                                        className={`mt-1 text-nowrap disabled:cursor-not-allowed cursor-pointer inline-flex w-full items-center justify-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 sm:py-2.5  ${isNotified ? "border-primary-500 bg-primary-500 text-white" : "border-primary-500 bg-white text-primary-500 hover:bg-primary-600 hover:text-white"}`}
                                     >
                                         <Bell aria-hidden="true" className="h-4 w-4" />
-                                        {isNotified ? "Notified You" : "Notify Me"}
+                                        {isNotified ? "You're on the list!" : "Notify Me"}
                                     </button>
                                 ) : (
                                     <p className="mt-1.5 text-sm font-bold text-primary-500 sm:text-base">View Store <span aria-hidden="true">›</span></p>
