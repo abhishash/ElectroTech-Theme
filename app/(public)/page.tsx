@@ -22,8 +22,13 @@ import RecentlyViewedProducts from "@/components/elements/product/RecentView/Rec
 import { CategoryTiles } from "@/components/homepage/category-tiles";
 import { BrandLogoInfinite } from "@/components/elements/brand-logo-infinite";
 import { HeaderMenus } from "@/components/layout/header-menus";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
 
 export default async function Home() {
+  const session = await getServerSession(authOptions);
+  const token = session?.user?.accessToken;
+
   const homePageBanners = await fetchHandler<{
     data: HomePageDataTypes[];
   }>({
@@ -31,6 +36,7 @@ export default async function Home() {
       endpoint: string;
       method: methods;
     }),
+    token,
   });
 
   const {
@@ -46,6 +52,7 @@ export default async function Home() {
       endpoint: string;
       method: methods;
     }),
+    token,
   });
 
   const { data }: { data: ProductsDataTypes[] } = res;
@@ -57,6 +64,7 @@ export default async function Home() {
       endpoint: string;
       method: methods;
     }),
+    token,
   });
 
   const {
@@ -72,15 +80,17 @@ export default async function Home() {
       endpoint: string;
       method: methods;
     }),
+    token,
   });
 
   const { data: categoryResponse }: CategoryResponse = categoriesResponse;
-  
+
   const categoryHomeResponse = await fetchHandler<CategoryResponse>({
     ...CATEGORIES as {
       endpoint: string,
       method: methods,
-    }
+    },
+    token,
   });
 
 

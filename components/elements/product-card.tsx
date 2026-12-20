@@ -8,9 +8,14 @@ import { ProductTypes } from "@/lib/types";
 import { useSession } from "next-auth/react";
 import { useMutation } from "@tanstack/react-query";
 import { fetchHandler } from "@/lib/fetch-handler";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import clsx from "clsx";
 import { addToCart } from "@/redux/slices/cartSlice";
+import type { RootState } from "@/redux/store";
+import LoginModal from "../customer/modal/LoginModal";
+import { signIn } from "next-auth/react";
+import { FieldValues } from "react-hook-form";
+import { toast } from "sonner";
 
 export function ProductCard({
   url,
@@ -26,15 +31,29 @@ export function ProductCard({
   discount,
   brand,
   id,
-  imageClass
+  imageClass,
+  cart_qty,
+  is_in_cart,
+  is_in_wishlist,
+  rating,
+  review_count,
+  rating_users_count,
 }: ProductTypes) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(Boolean(is_in_wishlist));
+  const [openLogin, setOpenLogin] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const discountPercent = Math.round(
     ((parseFloat(ac_price) - parseFloat(price)) / parseFloat(ac_price)) * 100,
   );
-  const isOutOfStock = in_stock ? Number(in_stock) === 0 : true;;
+  const maxQuantity = stock == null ? Number.POSITIVE_INFINITY : Math.max(0, Number(stock));
+  const isOutOfStock = in_stock ? Number(in_stock) === 0 || maxQuantity === 0 : true;
   const { data: session } = useSession();
   const dispatch = useDispatch();
+  const cartQty = useSelector((state: RootState) => {
+    const cartItem = state.cart.items.find((item) => Number(item.product_id) === id);
+    if (cartItem) return Number(cartItem.qty);
+    return state.cart.initialized ? 0 : is_in_cart ? Number(cart_qty ?? 0) : 0;
+  });
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (payload: {
       product_id: number;
@@ -49,6 +68,16 @@ export function ProductCard({
       }),
   });
   const handleAddToCart = async (product_id: number) => {
+    if (cartQty >= maxQuantity) {
+      toast.info("Maximum available quantity is already in your cart.");
+      return;
+    }
+
+    if (!session?.user?.accessToken) {
+      setOpenLogin(true);
+      return;
+    }
+
     try {
       await mutateAsync({
         product_id: product_id,
@@ -62,6 +91,60 @@ export function ProductCard({
     } catch (error) {
       console.error(error);
       alert("Error adding to cart");
+    }
+  };
+
+  const handleCartQuantity = async (type: "add" | "remove") => {
+    if (type === "add" && cartQty >= maxQuantity) {
+      toast.info("Maximum available quantity is already in your cart.");
+      return;
+    }
+
+    if (!session?.user?.accessToken) {
+      setOpenLogin(true);
+      return;
+    }
+
+    try {
+      const response = await mutateAsync({ product_id: id, qty: 1, type });
+      if (response?.status) {
+        dispatch(addToCart({ ...response.data }));
+      }
+    } catch (error) {
+      console.error(error);
+      alert("Error updating cart");
+    }
+  };
+
+  const handleWishlistClick = () => {
+    if (!session?.user?.accessToken) {
+      setOpenLogin(true);
+      return;
+    }
+
+    setIsWishlisted((current) => !current);
+  };
+
+  const handleLogin = async (data: FieldValues) => {
+    setIsLoggingIn(true);
+    try {
+      const response = await signIn("credentials", {
+        username: data.email,
+        password: data.password,
+        redirect: false,
+        callbackUrl: window.location.href,
+      });
+
+      if (response?.ok) {
+        toast.success("Login successful. You can now continue shopping.");
+        setOpenLogin(false);
+      } else {
+        toast.warning(response?.error || "Invalid email or password");
+      }
+    } catch {
+      toast.warning("Something went wrong");
+    } finally {
+      setIsLoggingIn(false);
     }
   };
   return (
@@ -90,7 +173,7 @@ export function ProductCard({
 
         {/* Wishlist Button */}
         <button
-          onClick={() => setIsWishlisted(!isWishlisted)}
+          onClick={handleWishlistClick}
           aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
           className="absolute right-2 top-2 rounded-full bg-white p-1.5 shadow-sm transition-shadow hover:shadow-md"
         >
@@ -104,6 +187,28 @@ export function ProductCard({
         {isOutOfStock ? (
           <div className="absolute bottom-2 right-2 rounded-full bg-red-500/90 px-2 py-1 text-[10px] font-bold text-white">
             OUT OF STOCK
+          </div>
+        ) : cartQty > 0 ? (
+          <div className="absolute bottom-2 right-2 flex items-center gap-2 rounded-full bg-primary-900 px-2 py-1 text-xs font-bold text-white">
+            <button
+              type="button"
+              aria-label={`Remove one ${name} from cart`}
+              disabled={isPending}
+              onClick={() => handleCartQuantity("remove")}
+              className="size-5 rounded-full hover:bg-white/20 disabled:opacity-50"
+            >
+              −
+            </button>
+            <span aria-live="polite">{cartQty}</span>
+            <button
+              type="button"
+              aria-label={`Add one ${name} to cart`}
+              disabled={isPending || cartQty >= maxQuantity}
+              onClick={() => handleCartQuantity("add")}
+              className="size-5 rounded-full hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              +
+            </button>
           </div>
         ) : (
           <button disabled={isPending} onClick={() => handleAddToCart(id)} className="absolute bottom-2 right-2 cursor-pointer rounded-full bg-primary-900 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-primary-900/80">
@@ -142,17 +247,25 @@ export function ProductCard({
         </Link>
 
         {/* Rating */}
-        <div className="mt-auto flex items-center gap-1">
+        <div
+          className="mt-auto flex items-center gap-1"
+          aria-label={`${Number(rating ?? 0).toFixed(1)} out of 5, ${Number(rating_users_count ?? 0)} ratings, ${Number(review_count ?? 0)} reviews`}
+        >
           <Star size={12} className="fill-primary-500 text-primary-500" />
           <span className="text-xs font-bold text-slate-900">
-            {/* {rating} */} 4.5
-            <span className="text-slate-600">
-              {" "} (46)
-              {/* ({reviewCount.toLocaleString()}) */}
+            {Number(rating ?? 0).toFixed(1)}
+            <span className="font-normal text-slate-600">
+              {` · ${Number(rating_users_count ?? 0)} ratings · ${Number(review_count ?? 0)} reviews`}
             </span>
           </span>
         </div>
       </div>
+      <LoginModal
+        open={openLogin}
+        setOpen={setOpenLogin}
+        onLogin={handleLogin}
+        isLoading={isLoggingIn}
+      />
     </div>
   );
 }

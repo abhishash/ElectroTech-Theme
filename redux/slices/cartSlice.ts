@@ -17,9 +17,42 @@ const initialState: CartState = {
   items: [],
   totalAmount: 0,
   totalPrice: 0,
+  totalOriginalPrice: 0,
   delhiveryCharge: "0",
   loading: false,
   initialized: false,
+};
+
+const toAmount = (...values: Array<string | number | null | undefined>) => {
+  const value = values.find((candidate) => candidate !== undefined && candidate !== null && candidate !== "");
+  const amount = Number(value ?? 0);
+  return Number.isFinite(amount) ? amount : 0;
+};
+
+const normalizeCartItem = (item: CartItem | CartItemPayload): CartItem => {
+  const qty = toAmount(item.qty);
+  const unitPrice = item.product_price !== undefined && item.product_price !== null && item.product_price !== ""
+    ? toAmount(item.product_price)
+    : toAmount(item.price) / Math.max(qty, 1);
+
+  return {
+    ...item,
+    qty,
+    price: unitPrice,
+    ac_price: toAmount(item.ac_price, item.product_price, item.price),
+  };
+};
+
+const recalculateCartTotals = (state: CartState) => {
+  state.totalAmount = state.items.reduce((total, item) => total + Number(item.qty || 0), 0);
+  state.totalPrice = state.items.reduce(
+    (total, item) => total + toAmount(item.price, item.product_price) * Number(item.qty || 0),
+    0,
+  );
+  state.totalOriginalPrice = state.items.reduce(
+    (total, item) => total + toAmount(item.ac_price, item.product_price, item.price) * Number(item.qty || 0),
+    0,
+  );
 };
 
 // 🔥 Fetch cart only once
@@ -50,32 +83,24 @@ const cartSlice = createSlice({
 
     addToCart: (state, action: PayloadAction<CartItemPayload>) => {
       const existIndex = state.items.findIndex(
-        (item) => item.cart_id === action.payload.cart_id
+        (item) =>
+          item.cart_id === action.payload.cart_id ||
+          Number(item.product_id) === Number(action.payload.product_id)
       );
 
       if (existIndex !== -1) {
-        state.items[existIndex] = {
+        state.items[existIndex] = normalizeCartItem({
+          ...state.items[existIndex],
           ...action.payload,
-          qty: Number(action.payload.qty),
-        };
-      } else {
-        state.items.push({
-          ...action.payload,
-          qty: Number(action.payload.qty),
         });
+      } else {
+        state.items.push(normalizeCartItem(action.payload));
       }
 
       // ✅ Recalculate total qty
-      state.totalAmount = state.items.reduce(
-        (acc, item) => acc + Number(item.qty),
-        0
-      );
+      recalculateCartTotals(state);
 
       // ✅ Recalculate Subtotal total Price
-      state.totalPrice = state.items.reduce(
-        (acc, item) => acc + Number(item.price),
-        0
-      );
     },
 
     removeFromCart: (state, action: PayloadAction<number>) => {
@@ -86,24 +111,17 @@ const cartSlice = createSlice({
 
 
       // ✅ Recalculate total qty
-      state.totalAmount = state.items.reduce(
-        (acc, item) => acc + Number(item.qty),
-        0
-      );
+      recalculateCartTotals(state);
 
       // ✅ Recalculate Subtotal total Price
-      state.totalPrice = state.items.reduce(
-        (acc, item) => acc + Number(item.price),
-        0
-      );
     },
 
     setCart(
       state,
       action: PayloadAction<{ total: number; data: CartItem[] }>
     ) {
-      state.items = action.payload.data;
-      state.totalAmount = action.payload.total;
+      state.items = action.payload.data.map(normalizeCartItem);
+      recalculateCartTotals(state);
     },
 
     updateQty: (
@@ -120,22 +138,16 @@ const cartSlice = createSlice({
         item.qty = qty;
       }
 
-      state.totalAmount = state.items.reduce(
-        (acc, item) => acc + Number(item.qty),
-        0
-      );
+      recalculateCartTotals(state);
 
       // ✅ Recalculate Subtotal total Price
-      state.totalPrice = state.items.reduce(
-        (acc, item) => acc + Number(item.price),
-        0
-      );
     },
 
     clearCart: (state) => {
       state.items = [];
       state.totalAmount = 0;
       state.totalPrice = 0;
+      state.totalOriginalPrice = 0;
       state.loading = false;
       state.initialized = false;
     },
@@ -152,9 +164,8 @@ const cartSlice = createSlice({
         console.log(res);
 
         // 🔥 adjust based on your API response
-        state.items = res?.data || [];
-        state.totalAmount = res?.total_qty
-        state.totalPrice = res?.totalPrice || 0;
+        state.items = (Array.isArray(res?.data) ? res.data : []).map(normalizeCartItem);
+        recalculateCartTotals(state);
         state.delhiveryCharge = res?.delhivery_charge || 0;
         state.loading = false;
         state.initialized = true;

@@ -1,5 +1,5 @@
 export const imageBaseUrl = process.env.ASSET_ENDPOINS;
-export const imageNotFound = '/icon/placeholder.png';
+export const imageNotFound = '/icon/placeholder.jpeg';
 export const BRAND_NAME = 'ElectroxTech';
 
 export const HOMEPAGE_SLIDERS = {

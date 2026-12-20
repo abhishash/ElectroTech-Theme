@@ -9,7 +9,7 @@ export const store = configureStore({
         cart: cartReducer,
         [recentlyViewApi.reducerPath]: recentlyViewApi.reducer,
         [ordersApi.reducerPath]: ordersApi.reducer,
-        [customerApi.reducerPath]:customerApi.reducer,
+        [customerApi.reducerPath]: customerApi.reducer,
     },
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware().concat(recentlyViewApi.middleware).concat(ordersApi.middleware).concat(customerApi.middleware)

@@ -34,6 +34,7 @@ const steps: Step[] = [
 ]
 
 import { ShippingAddress } from "@/components/checkout/shipping-address"
+import { PaymentMethod } from "@/lib/types"
 import { fetchHandler } from "@/lib/fetch-handler"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useSession } from "next-auth/react"

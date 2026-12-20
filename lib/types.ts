@@ -36,6 +36,12 @@ export interface ProductTypes {
   id: number;
   short_description: string;
   imageClass?: string;
+  cart_qty?: number;
+  is_in_cart?: boolean;
+  is_in_wishlist?: boolean;
+  rating?: number | string;
+  review_count?: number | string;
+  rating_users_count?: number | string;
 }
 
 
@@ -168,7 +174,13 @@ export interface CartItem {
   price: number;
   image?: string;
   qty: number;
-  product_id: string;
+  product_id: string | number;
+  ac_price?: string | number;
+  product_price?: string | number;
+  discount?: string | number;
+  stock?: string | number;
+  in_stock?: string;
+  url?: string;
 }
 
 export interface CartItemPayload {
@@ -177,8 +189,14 @@ export interface CartItemPayload {
   name: string;
   price: number;
   image?: string;
-  qty: string;
-  product_id: string;
+  qty: string | number;
+  product_id: string | number;
+  ac_price?: string | number;
+  product_price?: string | number;
+  discount?: string | number;
+  stock?: string | number;
+  in_stock?: string;
+  url?: string;
 }
 
 export interface CartState {
@@ -186,6 +204,7 @@ export interface CartState {
   loading: boolean;
   totalAmount: number;
   totalPrice: number;
+  totalOriginalPrice: number;
   initialized: boolean;
   delhiveryCharge: string;
 }

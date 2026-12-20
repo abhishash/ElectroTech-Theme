@@ -32,7 +32,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                             height={70}
                             priority
                         />
-                        <h2 className="text-xl font-semibold text-yellow-400">Login to Account</h2>
+                        <h2 className="text-xl font-semibold text-primary-900">Login to Account</h2>
                     </DialogTitle>
                 </DialogHeader>
 
@@ -43,7 +43,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                         className="space-y-6">
                         {/* Email Field */}
                         <div className="space-y-2">
-                            <Label htmlFor="email" className="text-yellow-400 font-semibold">
+                            <Label htmlFor="email" className="text-primary-900 font-semibold">
                                 Email Address
                             </Label>
                             <div className="relative">
@@ -61,7 +61,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
 
                         {/* Password Field */}
                         <div className="space-y-2">
-                            <Label htmlFor="password" className="text-yellow-400 font-semibold">
+                            <Label htmlFor="password" className="text-primary-900 font-semibold">
                                 Password
                             </Label>
                             <div className="relative">
@@ -98,7 +98,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                             </label>
                             <Link
                                 href="/forget-password"
-                                className="text-sm text-yellow-400 hover:text-yellow-300 transition-colors font-medium"
+                                className="text-sm text-primary-900 hover:text-primary-900 transition-colors font-medium"
                             >
                                 Forgot password?
                             </Link>
@@ -108,7 +108,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                         <Button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full h-12 cursor-pointer bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-base transition-all duration-200"
+                            className="w-full h-12 cursor-pointer bg-primary-900 hover:bg-primary-900/90 text-primary-foreground font-semibold text-base transition-all duration-200"
                         >
                             {isLoading ? 'Signing in...' : 'Sign In'}
                         </Button>

@@ -37,10 +37,13 @@ export default function Cart() {
   const [isOpen, setIsOpen] = useState(false);
   useCartDetail()
 
-  const { totalAmount, loading } = useSelector(
-    (state: RootState) => state.cart
-  );
-  const cart = useSelector((state: RootState) => state.cart.items);
+  const {
+    totalAmount,
+    totalOriginalPrice,
+    totalPrice,
+    loading,
+    items: cart,
+  } = useSelector((state: RootState) => state.cart);
 
   return (
     <Drawer direction="right" open={isOpen} onOpenChange={setIsOpen}>
@@ -126,11 +129,13 @@ export default function Cart() {
                 <div className="flex justify-between text-xs">
                   <p className="text-gray-600">Item Total</p>
                   <div className="text-right">
-                    <p className="text-gray-400 line-through text-xs">
-                      ₹{(1716).toLocaleString("en-IN")}
-                    </p>
+                    {totalOriginalPrice > totalPrice && (
+                      <p className="text-gray-400 line-through text-xs">
+                        ₹{totalOriginalPrice.toLocaleString("en-IN")}
+                      </p>
+                    )}
                     <p className="font-semibold text-gray-900">
-                      ₹{(1310).toLocaleString("en-IN")}
+                      ₹{totalPrice.toLocaleString("en-IN")}
                     </p>
                   </div>
                 </div>
@@ -149,11 +154,13 @@ export default function Cart() {
               <div className="border-t pt-2 flex justify-between items-center">
                 <p className="font-semibold text-gray-900">To Pay</p>
                 <div className="text-right">
-                  <p className="text-gray-400 line-through text-sm">
-                    ₹{(1747).toLocaleString("en-IN")}
-                  </p>
+                  {totalOriginalPrice > totalPrice && (
+                    <p className="text-gray-400 line-through text-sm">
+                      ₹{totalOriginalPrice.toLocaleString("en-IN")}
+                    </p>
+                  )}
                   <p className="text-xl font-bold text-gray-900">
-                    ₹{(1310).toLocaleString("en-IN")}
+                    ₹{totalPrice.toLocaleString("en-IN")}
                   </p>
                 </div>
               </div>
@@ -225,7 +232,7 @@ export const CartItemList = ({ item }: { item: CartItem }) => {
   const { data: session } = useSession();
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (payload: {
-      product_id: string;
+      product_id: string | number;
       qty: number;
       price: number;
       type: "custom" | "remove" | "add";
@@ -251,7 +258,7 @@ export const CartItemList = ({ item }: { item: CartItem }) => {
   });
   const dispatch = useDispatch();
 
-  const setQuantity = async (type: "add" | "remove", id: string) => {
+  const setQuantity = async (type: "add" | "remove", id: string | number) => {
     try {
       await mutateAsync({
         product_id: id,
@@ -328,12 +335,14 @@ export const CartItemList = ({ item }: { item: CartItem }) => {
             </button>
           </div>
 
-          <div className="text-right flex items-end gap-x-1.5">
+          <div className="text-right">
+            {Number(item?.ac_price ?? item?.product_price ?? item?.price) > Number(item?.price) && (
+              <p className="text-xs text-gray-400 line-through">
+                ₹{(Number(item?.ac_price ?? item?.product_price) * item.qty).toLocaleString("en-IN")}
+              </p>
+            )}
             <p className="font-bold text-gray-900 text-xs">
-              ₹{(item?.price).toLocaleString("en-IN")}
-            </p>
-            <p className="text-xs text-gray-400 line-through">
-              ₹{(1716).toLocaleString("en-IN")}
+              ₹{(Number(item?.price ?? item?.product_price) * item.qty).toLocaleString("en-IN")}
             </p>
           </div>
         </div>
