@@ -13,18 +13,59 @@ import { isArray } from "@/lib/type-guards";
 import Link from "next/link";
 import SaveRecentlyViewProduct from "@/components/elements/product/SaveRecentlyView";
 import RecentlyViewedProducts from "@/components/elements/product/RecentView/RecentViewProduct";
+import type { Metadata } from "next";
+import { BRAND_NAME, imageBaseUrl } from "@/lib/constants";
+
+type ProductPageProps = {
+  params: Promise<{ url_key: string }>;
+};
+
+const getProduct = async (urlKey: string) =>
+  fetchHandler<ProductResponse>({
+    endpoint: `${PRODUCTS_DETAIL.endpoint}/${urlKey}`,
+    method: PRODUCTS_DETAIL.method as methods,
+  });
+
+const plainText = (value?: string) =>
+  value?.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() ?? "";
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { url_key } = await params;
+  const response = await getProduct(url_key);
+  const product = response?.data;
+  const title = product?.name || BRAND_NAME;
+  const description = plainText(product?.short_description) || plainText(product?.description);
+  const siteUrl = process.env.NEXTAUTH_URL;
+  const image = product?.image && siteUrl
+    ? new URL(`${imageBaseUrl ?? ""}${product.image}`, siteUrl).toString()
+    : undefined;
+  const productUrl = siteUrl ? new URL(`/product/${url_key}`, siteUrl).toString() : undefined;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      ...(productUrl && { url: productUrl }),
+      ...(image && { images: [{ url: image, alt: title }] }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      ...(image && { images: [image] }),
+    },
+  };
+}
 
 export default async function ProductPage({
   params,
-}: {
-  params: Promise<{ url_key: string }>;
-}) {
+}: ProductPageProps) {
   const { url_key } = await params;
 
-  const productResponse = await fetchHandler<ProductResponse>({
-    endpoint: `${PRODUCTS_DETAIL.endpoint}/${url_key}`,
-    method: PRODUCTS_DETAIL?.method as methods,
-  });
+  const productResponse = await getProduct(url_key);
 
   const productInformation: Product = productResponse?.data;
   const relatedProducts = productResponse?.similar_products;
