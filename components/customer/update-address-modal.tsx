@@ -52,14 +52,25 @@ type AddressFormValues = {
   is_default?: boolean
 }
 
+export const isLocationValid = (latitude: number, longitude: number) => {
+  return (
+    Number.isFinite(latitude) &&
+    Number.isFinite(longitude) &&
+    latitude >= -90 &&
+    latitude <= 90 &&
+    longitude >= -180 &&
+    longitude <= 180 &&
+    !(latitude === 0 && longitude === 0)
+  );
+};
+
 export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
   const [open, setOpen] = useState(false)
 
-  const { register, control, reset, handleSubmit, setValue } =
+  const { register, control, watch, reset, handleSubmit, setValue } =
     useForm<AddressFormValues>({
       defaultValues: {
         id: undefined,
-        name: "",
         address: "",
         landmark: "",
         receiverPerson: "",
@@ -70,6 +81,15 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
         is_default: false,
       },
     });
+
+
+  const latitude = watch("latitude");
+  const longitude = watch("longitude");
+
+  const isLocationValidValue = isLocationValid(
+    Number(latitude),
+    Number(longitude)
+  );
 
   const parseCoord = (value: any) => {
     const parsed = Number(value);
@@ -88,7 +108,6 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
     if (open && address) {
       reset({
         id: address.id,
-        name: address.person ?? "",
         address: address.address ?? "",
         landmark: address.landmark ?? "",
         receiverPerson: address.person ?? "",
@@ -132,6 +151,8 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
     });
   }
 
+  const previousAds = address?.address;
+
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild >
@@ -154,36 +175,19 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
             initialLongitude={initialLongitude}
             initialAddress={initialAddress}
             onLocationChange={(lat, lng, address) => {
-              setValue("address", address ?? address?.address);
+              setValue("address", address ?? previousAds);
               setValue("latitude", lat);
               setValue("longitude", lng);
             }}
           />
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="space-y-4 px-6 pb-6 overflow-auto"
+            className="space-y-4 px-6 pb-6 overflow-y-scroll"
           >
 
             <input type="hidden" {...register("id")} />
             <input type="hidden" {...register("latitude")} />
             <input type="hidden" {...register("longitude")} />
-
-            {/* Full Name */}
-
-            <Field className="flex flex-col gap-y-1">
-
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Full Name
-              </FieldLabel>
-
-              <Input
-                placeholder="John Doe"
-                {...register("name", {
-                  required: true,
-                })}
-              />
-
-            </Field>
 
             {/* Address */}
 
@@ -326,6 +330,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
                 <Checkbox
                   id="is-default"
                   {...register("is_default")}
+                  checked={address?.is_default ? true : false}
                   className="
                   cursor-pointer
                   border-gray-300
@@ -364,7 +369,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Button
               onClick={handleSubmit(onSubmit)}
-              disabled={isPending}
+              disabled={isPending || !isLocationValidValue}
               className="cursor-pointer text-white bg-primary-500"
             >
               {/* Save Address */}

@@ -29,6 +29,7 @@ import { useSession } from 'next-auth/react'
 import { toast } from 'sonner'
 import { ScrollArea } from '../ui/scroll-area'
 import LocationPicker from '../map/LocationPicker'
+import { isLocationValid } from './update-address-modal'
 
 interface AddAddressModalProps {
   refetch: () => void
@@ -36,7 +37,6 @@ interface AddAddressModalProps {
 }
 
 type AddressFormValues = {
-  name: string
   address: string
   landmark: string
   receiverPerson: string
@@ -49,10 +49,9 @@ type AddressFormValues = {
 
 export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModalProps) {
   const [open, setOpen] = useState(false)
-  const { register, control, handleSubmit, setValue } =
+  const { register, control, watch, handleSubmit, setValue } =
     useForm<AddressFormValues>({
       defaultValues: {
-        name: "",
         address: "",
         landmark: "",
         receiverPerson: "",
@@ -63,6 +62,14 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
         is_default: false,
       },
     });
+
+  const latitude = watch("latitude");
+  const longitude = watch("longitude");
+
+  const isLocationValidValue = isLocationValid(
+    Number(latitude),
+    Number(longitude)
+  );
 
   const { data: session } = useSession()
   const { mutateAsync, isPending: isLoading } = useMutation({
@@ -150,23 +157,6 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <input type="hidden" {...register("latitude")} />
             <input type="hidden" {...register("longitude")} />
-
-            {/* Full Name */}
-
-            <Field className="flex flex-col gap-y-1">
-
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Full Name
-              </FieldLabel>
-
-              <Input
-                placeholder="John Doe"
-                {...register("name", {
-                  required: true,
-                })}
-              />
-
-            </Field>
 
             {/* Address */}
 

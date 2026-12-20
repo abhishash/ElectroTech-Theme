@@ -1,6 +1,6 @@
 import clsx from "clsx"
 
-const Spinner = ({ color = "bg-green-400" }) => {
+const Spinner = ({ color = "bg-primary-500" }) => {
 	
 	return (
 		<div className='flex space-x-0.5 justify-center items-center  h-fit'>
