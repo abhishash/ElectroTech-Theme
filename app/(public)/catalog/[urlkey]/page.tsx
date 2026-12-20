@@ -55,7 +55,7 @@ export default async function CatalogPage({ params }: {
                 {productList.length !== 1 ? 's' : ''}
               </p>
 
-              <div className="grid gap-4 grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+              <div className="grid gap-4 grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
                 {productList.map((product, index) => (
                   <ProductCard key={product.url + index} {...product} />
                 ))}
