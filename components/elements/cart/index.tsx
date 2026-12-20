@@ -56,25 +56,23 @@ export default function Cart() {
       </DrawerTrigger>
       {
         isArray(cart) ? <DrawerContent className="w-[420px] sm:w-[500px] md:min-w-[400px]">
-        <DrawerHeader className="shadow-xl py-0 px-0">
-          <DrawerTitle
-            onClick={() => setIsOpen(false)}
-            className="flex gap-x-1 cursor-pointer group px-3 !py-2"
-          >
-            <ArrowLeft className="group-hover:stroke-green-400 transition-all duration-300" />
-            Cart
-          </DrawerTitle>
-          <DrawerDescription className="bg-green-50 tracking-wide text-green-500  py-3 px-3">
-            Set your <strong>daily activity</strong> goal.
-          </DrawerDescription>
-        </DrawerHeader>
-      
-        <ScrollArea className="no-scrollbar overflow-y-auto bg-gray-50/20 px-3">
-         
+          <DrawerHeader className="shadow-xl py-0 px-0">
+            <DrawerTitle
+              onClick={() => setIsOpen(false)}
+              className="flex gap-x-1 cursor-pointer group px-3 py-2!"
+            >
+              <ArrowLeft className="group-hover:stroke-primary-900 transition-all duration-300" />
+              Cart
+            </DrawerTitle>
+            <DrawerDescription className="bg-primary-500/10 tracking-wide text-primary-500 py-3 px-3">
+              Set your <strong>daily activity</strong> goal.
+            </DrawerDescription>
+          </DrawerHeader>
 
+          <ScrollArea className="no-scrollbar overflow-y-auto bg-gray-50/20 px-3">
 
-          {/* Promo Code Section */}
-          <div className="bg-green-50 p-2 mt-2 rounded-lg mb-4 flex items-center justify-between">
+            {/* Promo Code Section */}
+            {/* <div className="bg-green-50 p-2 mt-2 rounded-lg mb-4 flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <BadgePercent size={40} className="fill-green-500 text-white" />
@@ -93,129 +91,129 @@ export default function Cart() {
             >
               Apply
             </Button>
-          </div>
+          </div> */}
 
-          {/* View all coupons */}
-          <button className="text-sm ml-auto text-gray-700 cursor-pointer hover:text-gray-900 font-medium flex items-center gap-1 mb-4">
+            {/* View all coupons */}
+            {/* <button className="text-sm ml-auto text-gray-700 cursor-pointer hover:text-gray-900 font-medium flex items-center gap-1 mb-4">
             View all coupons <ChevronRightIcon size={20} />
-          </button>
+          </button> */}
 
-          {/* Delivery Time */}
-          <div className="flex items-center bg-white rounded-sm shadow-xs gap-3 py-4 px-2 mb-4">
+            {/* Delivery Time */}
+            {/* <div className="flex items-center bg-white rounded-sm shadow-xs gap-3 py-4 px-2 mb-4">
             <Zap size={20} className="text-gray-800" />
             <p className="font-semibold text-gray-900">Delivery in 6 mins</p>
-          </div>
+          </div> */}
 
-          {/* Product Card */}
-          <ScrollArea className="h-[50vh] pr-3">
-            <div className="flex flex-col gap-y-2">
-              {cart?.map((item) => (
-                <CartItemList key={item.cart_id} item={item} />
-              ))}
-            </div>
-          </ScrollArea>
-
-          {/* Bill Summary */}
-          <div className="mt-4 rounded-md p-2 border border-gray-300/20 shadow-xs">
-            <div className="flex items-center gap-2 mb-4 pb-4 border-b">
-              <div className="w-5 h-5 border border-green-300/20 rounded flex items-center justify-center">
-                📋
+            {/* Product Card */}
+            <ScrollArea className="h-[50vh] pr-3">
+              <div className="flex flex-col gap-y-2">
+                {cart?.map((item) => (
+                  <CartItemList key={item.cart_id} item={item} />
+                ))}
               </div>
-              <h3 className="font-bold text-gray-900">Bill summary</h3>
-            </div>
+            </ScrollArea>
 
-            <div className="space-y-1 mb-4">
-              <div className="flex justify-between text-xs">
-                <p className="text-gray-600">Item Total</p>
+            {/* Bill Summary */}
+            <div className="mt-4 rounded-md p-2 border border-gray-300/20 shadow-xs">
+              <div className="flex items-center gap-2 mb-4 pb-4 border-b">
+                <div className="w-5 h-5 border border-green-300/20 rounded flex items-center justify-center">
+                  📋
+                </div>
+                <h3 className="font-bold text-gray-900">Bill summary</h3>
+              </div>
+
+              <div className="space-y-1 mb-4">
+                <div className="flex justify-between text-xs">
+                  <p className="text-gray-600">Item Total</p>
+                  <div className="text-right">
+                    <p className="text-gray-400 line-through text-xs">
+                      ₹{(1716).toLocaleString("en-IN")}
+                    </p>
+                    <p className="font-semibold text-gray-900">
+                      ₹{(1310).toLocaleString("en-IN")}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex justify-between text-xs">
+                  <p className="text-gray-600">Handling Fee</p>
+                  <p className="text-primary-500 font-medium">FREE</p>
+                </div>
+
+                <div className="flex justify-between text-xs">
+                  <p className="text-gray-600">Delivery Fee</p>
+                  <p className="text-primary-500 font-medium">FREE</p>
+                </div>
+              </div>
+
+              <div className="border-t pt-2 flex justify-between items-center">
+                <p className="font-semibold text-gray-900">To Pay</p>
                 <div className="text-right">
-                  <p className="text-gray-400 line-through text-xs">
-                    ₹{(1716).toLocaleString("en-IN")}
+                  <p className="text-gray-400 line-through text-sm">
+                    ₹{(1747).toLocaleString("en-IN")}
                   </p>
-                  <p className="font-semibold text-gray-900">
+                  <p className="text-xl font-bold text-gray-900">
                     ₹{(1310).toLocaleString("en-IN")}
                   </p>
                 </div>
               </div>
-
-              <div className="flex justify-between text-xs">
-                <p className="text-gray-600">Handling Fee</p>
-                <p className="text-green-600 font-medium">FREE</p>
-              </div>
-
-              <div className="flex justify-between text-xs">
-                <p className="text-gray-600">Delivery Fee</p>
-                <p className="text-green-600 font-medium">FREE</p>
-              </div>
             </div>
 
-            <div className="border-t pt-2 flex justify-between items-center">
-              <p className="font-semibold text-gray-900">To Pay</p>
-              <div className="text-right">
-                <p className="text-gray-400 line-through text-sm">
-                  ₹{(1747).toLocaleString("en-IN")}
-                </p>
-                <p className="text-xl font-bold text-gray-900">
-                  ₹{(1310).toLocaleString("en-IN")}
-                </p>
-              </div>
+            {/* </div> */}
+          </ScrollArea>
+          <DrawerFooter>
+            {/* Missed Something */}
+            <div className="flex items-center justify-between mb-1 px-4 py-2 bg-gray-50 rounded-lg">
+              <p className="font-medium text-gray-900">Missed something?</p>
+              <Button
+                variant="outline"
+                color="primary"
+                className="border-primary-500 cursor-pointer text-primary-500 hover:text-primary-500/90 hover:bg-green-50 font-semibold px-6 bg-transparent"
+              >
+                <Plus size={18} />
+                Add More Items
+              </Button>
             </div>
-          </div>
-
-          {/* </div> */}
-        </ScrollArea>
-        <DrawerFooter>
-          {/* Missed Something */}
-          <div className="flex items-center justify-between mb-1 px-4 py-2 bg-gray-50 rounded-lg">
-            <p className="font-medium text-gray-900">Missed something?</p>
-            <Button
-              variant="outline"
-              color="primary"
-              className="border-green-300 cursor-pointer text-green-600 hover:text-green-700 hover:bg-green-50 font-semibold px-6 bg-transparent"
+            <Link
+              href={"/checkout"}
+              className="cursor-pointer rounded-lg py-2 bg-primary-500 text-center text-white text-lg font-semibold"
             >
-              <Plus size={18} />
-              Add More Items
-            </Button>
+              Checkout
+            </Link>
+          </DrawerFooter>
+        </DrawerContent> : <DrawerContent className="w-[420px] sm:w-[500px] md:min-w-[400px]">
+          <DrawerHeader className="shadow-xl py-0 px-0">
+            <DrawerTitle
+              onClick={() => setIsOpen(false)}
+              className="flex gap-x-1 cursor-pointer group px-3 py-2!"
+            >
+              <ArrowLeft className="group-hover:stroke-primary-500 transition-all duration-300" />
+              Cart
+            </DrawerTitle>
+            <DrawerDescription className="bg-primary-50/10 tracking-wide text-primary-500  py-3 px-3">
+              Set your <strong>daily activity</strong> goal.
+            </DrawerDescription>
+          </DrawerHeader>
+
+          <div className=" flex items-center justify-center h-full overflow-y-auto bg-gray-50/20 px-3">
+            <div className="h-fit flex items-center flex-col justify-center">
+              <Image src="/image.png" alt="procust-cart image" height={120} width={120} />
+
+              <p className="text-slate-700 text-center font-semibold">There are no products in your cart at the moment.</p>
+            </div>
           </div>
-          <Link
-            href={"/checkout"}
-            className="cursor-pointer rounded-lg py-2 bg-primary text-center text-white text-lg font-semibold"
-          >
-            Checkout
-          </Link>
-        </DrawerFooter>
-      </DrawerContent> : <DrawerContent className="w-[420px] sm:w-[500px] md:min-w-[400px]">
-        <DrawerHeader className="shadow-xl py-0 px-0">
-          <DrawerTitle
-            onClick={() => setIsOpen(false)}
-            className="flex gap-x-1 cursor-pointer group px-3 !py-2"
-          >
-            <ArrowLeft className="group-hover:stroke-green-400 transition-all duration-300" />
-            Cart
-          </DrawerTitle>
-          <DrawerDescription className="bg-green-50 tracking-wide text-green-500  py-3 px-3">
-            Set your <strong>daily activity</strong> goal.
-          </DrawerDescription>
-        </DrawerHeader>
-      
-        <div className=" flex items-center justify-center h-full overflow-y-auto bg-gray-50/20 px-3">  
-         <div className="h-fit flex items-center flex-col justify-center">
-<Image src="/image.png" alt="procust-cart image" height={120} width={120} />
-   
-          <p className="text-slate-700 text-center font-semibold">There are no products in your cart at the moment.</p>
-         </div>
-        </div>
-        <DrawerFooter>
-          <Link
-            href={"/"}
-            onClick={() => setIsOpen(false)}
-            className="cursor-pointer bg-gradient-to-r from-green-700 to-primary cursor-pointer rounded-lg py-2 bg-primary text-center text-white text-lg font-semibold"
-          >
-            Browser Your products
-          </Link>
-        </DrawerFooter>
-      </DrawerContent>
+          <DrawerFooter>
+            <Link
+              href={"/"}
+              onClick={() => setIsOpen(false)}
+              className="cursor-pointer bg-gradient-to-r from-primary-500 to-primary-900 rounded-lg py-2 bg-primary text-center text-white text-lg font-semibold"
+            >
+              Browser Your products
+            </Link>
+          </DrawerFooter>
+        </DrawerContent>
       }
-      
+
     </Drawer>
   );
 }
@@ -285,7 +283,7 @@ export const CartItemList = ({ item }: { item: CartItem }) => {
     }
   }
   return (
-    <div key={item?.id} className="p-4 bg-green-50 shadow-none">
+    <div key={item?.id} className="p-4 bg-primary-500/10 shadow-none">
       <div className="flex gap-4">
         <div className="w-12 h-12 relative bg-gray-400/20 rounded flex items-center justify-center flex-shrink-0">
           <button className="border cursor-pointer bg-red-500 rounded-full border-red-500 absolute -top-2 left-0" onClick={() => removeItem(item?.cart_id)} >
