@@ -41,7 +41,7 @@ export default async function RootLayout({
   return (
     <div >
       <Header websiteConfig={websiteConfig} />
-      <div className="container mx-auto px-4 lg:px-12 py-2 sm:py-8" >
+      <div className="container mx-auto px-4 pt-16 pb-24 lg:px-12 sm:py-8 md:pt-8 md:pb-8" >
         {children}
       </div>
       <Footer websiteConfig={websiteConfig} />
