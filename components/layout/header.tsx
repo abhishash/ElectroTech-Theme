@@ -39,7 +39,7 @@ export function Header({ websiteConfig }: {
                   href="/"
                   className="text-xl md:text-2xl font-semibold text-green-600"
                 >
-                  <Image src={websiteConfig?.image ? `${imageBaseUrl}${websiteConfig.image}` : "/logo.jpeg"} alt="Heaven-logo" width={180} height={100} className="h-auto w-[130px] md:w-[180px]" />
+                  <Image src={websiteConfig?.image ? `${imageBaseUrl}${websiteConfig.image}` : "/logo.jpeg"} alt="electroxtech-logo" width={180} height={100} className="h-auto w-[130px] md:w-[180px]" />
                 </Link>
               </div>
 

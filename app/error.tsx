@@ -29,12 +29,10 @@ export default function GlobalError({
                 </div>
 
                 <span className="text-green-600">
-                  Heaven
+                  Electoxtech
                 </span>
 
-                <span className="text-gray-900">
-                  Kart
-                </span>
+
 
               </div>
             </div>

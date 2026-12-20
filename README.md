@@ -1,12 +1,12 @@
-# Heaven Kart
+# Electroxtech theme
 
-Heaven Kart is an online shopping storefront built with Next.js. It includes product and category browsing, search, a shopping cart, customer accounts, checkout, and order pages. Product, account, and order data are supplied by a configurable backend API.
+Electroxtech theme is an online shopping storefront built with Next.js. It includes product and category browsing, search, a shopping cart, customer accounts, checkout, and order pages. Product, account, and order data are supplied by a configurable backend API.
 
 ## Requirements
 
 - Node.js (use an active LTS release)
 - npm
-- Access to the Heaven Kart backend API and its asset host
+- Access to the electoxtech backend API and its asset host
 
 ## Setup
 
