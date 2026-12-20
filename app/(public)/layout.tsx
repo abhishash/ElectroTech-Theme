@@ -7,7 +7,7 @@ import { BRAND_NAME, WEB_NAME } from "@/lib/constants";
 export const metadata: Metadata = {
   title: `${BRAND_NAME} - Your One-Stop Online Shopping Destination`,
   description:
-    `Shop the latest fashion, electronics, home essentials, beauty products, and more at ${BRAND_NAME}. Enjoy great deals, secure payments, and fast delivery.`,
+    `Shop the latest fashion, electronics, home essentials, and more at ${BRAND_NAME}. Enjoy great deals, secure payments, and fast delivery.`,
   icons: {
     icon: "/favicon.png",
   },
