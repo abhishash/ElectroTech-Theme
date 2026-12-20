@@ -8,6 +8,7 @@ import {
     PackageCheck,
     Star,
 } from "lucide-react";
+import { BRAND_NAME } from "@/lib/constants";
 
 
 export default function HeavenKartCustomerPanel() {
@@ -112,7 +113,7 @@ export default function HeavenKartCustomerPanel() {
           bg-clip-text
           text-transparent
         ">
-                    Delivered by HeavenKart
+                    Delivered by {BRAND_NAME}
                 </h2>
 
 
@@ -157,7 +158,7 @@ export default function HeavenKartCustomerPanel() {
             font-bold
             text-lg
           ">
-                        Why Customers Love HeavenKart
+                        Why Customers Love {BRAND_NAME}
                     </h3>
 
 
@@ -177,7 +178,7 @@ export default function HeavenKartCustomerPanel() {
             text-green-700
             font-bold
           ">
-                        HeavenKart
+                        {BRAND_NAME}
                     </span>
 
 

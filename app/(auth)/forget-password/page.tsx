@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { BRAND_NAME } from "@/lib/constants";
 import { ArrowLeft, ArrowRight, CircuitBoard, KeyRound, Mail, ShieldCheck, Zap } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -53,7 +54,7 @@ export default function ForgetPassword() {
             <Image
               src="/logo.jpeg"
 
-              alt="Heaven Kart"
+              alt={BRAND_NAME}
 
               width={120}
 

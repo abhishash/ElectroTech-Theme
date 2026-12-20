@@ -4,7 +4,7 @@ import { Instagram, Twitter, Facebook, Linkedin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
-import { CMS, imageBaseUrl } from "@/lib/constants";
+import { BRAND_NAME, CMS, imageBaseUrl } from "@/lib/constants";
 import { useQuery } from "@tanstack/react-query";
 import { CmsResponse, WebsiteConfigTypes } from "@/lib/types";
 import { isObject } from "@/lib/type-guards";
@@ -99,7 +99,7 @@ export function Footer({websiteConfig}: {websiteConfig: WebsiteConfigTypes | nul
               </div>
 
               <div className="text-xs text-gray-500 space-y-1">
-                <p>© HeavenKart Shop Marketplace Private Limited</p>
+                <p>© {BRAND_NAME} Shop Marketplace Private Limited</p>
                 <p>GST no : XXXXXXXXXX</p>
               </div>
             </div>

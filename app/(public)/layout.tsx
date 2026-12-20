@@ -3,11 +3,11 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
 import { WebsiteConfigResponse } from "@/lib/types";
-import { WEB_NAME } from "@/lib/constants";
+import { BRAND_NAME, WEB_NAME } from "@/lib/constants";
 export const metadata: Metadata = {
-  title: "Heaven Kart - Your One-Stop Online Shopping Destination",
+  title: `${BRAND_NAME} - Your One-Stop Online Shopping Destination`,
   description:
-    "Shop the latest fashion, electronics, home essentials, beauty products, and more at Heaven Kart. Enjoy great deals, secure payments, and fast delivery.",
+    `Shop the latest fashion, electronics, home essentials, beauty products, and more at ${BRAND_NAME}. Enjoy great deals, secure payments, and fast delivery.`,
   icons: {
     icon: "/favicon.png",
   },

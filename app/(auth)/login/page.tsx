@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { BRAND_NAME } from "@/lib/constants";
 import { ArrowRight, CircuitBoard, Eye, EyeOff, LockKeyhole, Mail, ShieldCheck, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ export default function LoginPage() {
 
               src="/logo.jpeg"
 
-              alt="Heaven Kart"
+              alt={BRAND_NAME}
 
               width={120}
 

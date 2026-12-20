@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { useGetInvoiceDetailsQuery } from "@/redux/services/order-api";
+import { BRAND_NAME } from "@/lib/constants";
 
 type Props = {
   orderId: string;
@@ -78,7 +79,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
 
     pdf.setTextColor(226, 232, 240);
     pdf.setFontSize(42);
-    pdf.text("HeavenKart", pageWidth / 2, pageHeight / 2, {
+    pdf.text(BRAND_NAME, pageWidth / 2, pageHeight / 2, {
       align: "center",
       angle: 32,
     });
@@ -181,7 +182,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
                 >
                   <div className="absolute left-1/2 top-1/2 flex w-[140%] -translate-x-1/2 -translate-y-1/2 rotate-[-32deg] flex-wrap justify-center gap-x-12 gap-y-6 text-[clamp(2rem,6vw,5rem)] font-black uppercase tracking-[0.35em] text-slate-300/20">
                     {Array.from({ length: 14 }).map((_, index) => (
-                      <span key={index}>HeavenKart</span>
+                      <span key={index}>{BRAND_NAME}</span>
                     ))}
                   </div>
                 </div>
@@ -379,7 +380,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
                         Notes
                       </h3>
                       <p className="mt-3 text-sm leading-6 text-slate-600">
-                        Thank you for shopping with HeavenKart. If you need help with your order,
+                        Thank you for shopping with {BRAND_NAME}. If you need help with your order,
                         keep this invoice handy for support, returns, or delivery follow-up.
                       </p>
                     </div>
@@ -418,7 +419,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
 
                   <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
                     <div className="text-sm text-slate-500">
-                      <p className="font-semibold text-slate-900">HeavenKart</p>
+                      <p className="font-semibold text-slate-900">{BRAND_NAME}</p>
                       <p>Watermark and invoice branding applied automatically.</p>
                     </div>
 

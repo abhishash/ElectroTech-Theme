@@ -2,6 +2,7 @@
 
 import { ShoppingCart, RefreshCcw, Home } from "lucide-react";
 import Link from "next/link";
+import { BRAND_NAME } from "@/lib/constants";
 
 export default function GlobalError({
   error,
@@ -58,7 +59,7 @@ export default function GlobalError({
 
 
               <p className="mt-4 text-gray-500 leading-relaxed">
-                We are unable to load Heaven Kart right now.
+                We are unable to load {BRAND_NAME} right now.
                 Please try again or return to shopping.
               </p>
 
@@ -130,7 +131,7 @@ export default function GlobalError({
 
 
             <p className="mt-6 text-sm text-gray-400">
-              © {new Date().getFullYear()} Heaven Kart. Happy Shopping 🛒
+              © {new Date().getFullYear()} {BRAND_NAME}. Happy Shopping 🛒
             </p>
 
 

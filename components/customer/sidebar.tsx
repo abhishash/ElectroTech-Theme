@@ -6,7 +6,7 @@ import { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut, useSession } from 'next-auth/react'
-import { imageBaseUrl } from '@/lib/constants'
+import { BRAND_NAME, imageBaseUrl } from '@/lib/constants'
 
 const navItems = [
     { href: '/customer/profile', label: 'Profile', icon: <Settings size={20} /> },
@@ -64,7 +64,7 @@ export function Sidebar() {
                     >
                         Log Out
                     </Button>
-                    <div className="text-center text-lg font-light text-gray-400">HeavenKart</div>
+                    <div className="text-center text-lg font-light text-gray-400">{BRAND_NAME}</div>
                 </div>
             </aside>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { Wifi, WifiOff } from "lucide-react";
+import { BRAND_NAME } from "@/lib/constants";
 import { useNetwork } from "@/app/providers/NetworkProvider";
 
 export default function NetworkStatusBanner() {
@@ -38,7 +39,7 @@ export default function NetworkStatusBanner() {
         {/* Message */}
         <p className="mt-4 text-sm leading-6 text-slate-600">
           {!isOnline
-            ? "We can't connect to Heaven Kart right now. Please check your internet connection. We'll automatically reconnect as soon as you're back online."
+            ? `We can't connect to ${BRAND_NAME} right now. Please check your internet connection. We'll automatically reconnect as soon as you're back online.`
             : "Your internet connection appears to be slow. Some pages and images may take a little longer to load."}
         </p>
 

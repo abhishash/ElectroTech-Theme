@@ -7,6 +7,7 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
+import { BRAND_NAME } from "@/lib/constants";
 import { ArrowRight, CircuitBoard, Eye, EyeOff, LockKeyhole, Mail, Phone, ShieldCheck, UserRound, Zap } from "lucide-react";
 
 import { fetchHandler } from "@/lib/fetch-handler";
@@ -83,7 +84,7 @@ export default function SignupPage() {
             <Image
               src="/logo.jpeg"
 
-              alt="Heaven Kart"
+              alt={BRAND_NAME}
 
               width={120}
 

@@ -6,6 +6,7 @@ import { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { signOut } from 'next-auth/react'
+import { BRAND_NAME } from '@/lib/constants'
 
 export default function SidebarLinks() {
     const pathname = usePathname()
@@ -58,7 +59,7 @@ export default function SidebarLinks() {
                 >
                     Log Out
                 </Button>
-                <div className="text-center text-gray-400 text-lg font-light">HeavenKart</div>
+                <div className="text-center text-gray-400 text-lg font-light">{BRAND_NAME}</div>
             </div>
         </aside>
 

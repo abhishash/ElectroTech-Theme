@@ -11,6 +11,7 @@ import { authOptions } from "@/auth";
 import CartProvider from "./providers/CartProvider";
 import { NetworkProvider } from "./providers/NetworkProvider";
 import NetworkStatusBanner from "@/components/layout/network-status-banner";
+import { BRAND_NAME } from "@/lib/constants";
 
 
 const manrope = Manrope({
@@ -20,8 +21,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Heaven Kart",
-  description: "Heaven Kart E-Commerce Product",
+  title: BRAND_NAME,
+  description: `${BRAND_NAME} E-Commerce Product`,
   icons: {
     icon: "/favicon.png",
   },
