@@ -9,13 +9,12 @@ export function FAQsContent() {
     return (
         <div className="flex-1 bg-gray-50 flex flex-col overflow-hidden">
             {/* Header */}
-            <div className=" text-primary border-b bg-primary-500 border-gray-200 px-6 py-4 flex items-center gap-4">
-
-                <h1 className="text-xl font-semibold text-foreground">FAQS</h1>
+            <div className="bg-primary-500 sticky top-0 px-4 py-3 border-b border-primary-500 shadow-sm z-10">
+                <h1 className="text-xl text-white font-semibold">FAQS</h1>
             </div>
 
             {/* FAQs Accordion */}
-            <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4 ">
+            <div className="mx-auto overflow-y-auto h-[70dvh] w-full px-4 py-5 sm:px-6 sm:py-6">
                 <Accordion type="single" className=" px-0" collapsible >
                     {faqItems?.map((item, index) => (
                         <div key={index} className="">

@@ -109,16 +109,14 @@ export function ProfileContent() {
   return (
     <div className="flex-1 bg-slate-50">
       {/* Header */}
-      <div className="bg-primary-500 sticky top-0 px-8 border-b border-primary-500 py-4 shadow-sm z-10">
-        <div className="mx-auto flex max items-center justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-semibold text-white">Profile</h1>
-          </div>
+      <div className="bg-primary-500 sticky top-0 px-4 py-3 border-b border-primary-500 shadow-sm z-10">
+        <div className="w-full bg-primary-500 flex items-center justify-between text-white font-semibold">
+            <h1 className="text-xl font-semibold text-white">Profile</h1>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="mx-auto overflow-y-auto max-h-[67dvh] w-full  px-4 py-5 sm:px-6 sm:py-6">
+      <div className="mx-auto overflow-y-auto max-h-[70dvh] w-full  px-4 py-5 sm:px-6 sm:py-6">
         <div className="space-y-6">
           <section className=" border border-slate-200 bg-white p-5 shadow-sm rounded-[28px] sm:p-6">
             <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
@@ -233,7 +231,7 @@ export function ProfileContent() {
               <Button variant="outline" className="w-full sm:w-auto" type="button" onClick={() => setConfirmOpen(false)}>
                 Cancel
               </Button>
-              <Button className="w-full sm:w-auto" type="submit" disabled={isLoading || isSubmitting}>
+              <Button className="w-full sm:w-auto bg-primary-500 text-white" type="submit" disabled={isLoading || isSubmitting}>
                 Save profile
               </Button>
             </div>
@@ -243,7 +241,7 @@ export function ProfileContent() {
         <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Confirm changes</DialogTitle>
+              <DialogTitle className="text-primary-900">Confirm changes</DialogTitle>
               <DialogDescription>
                 Are you sure you want to save changes to your profile?
               </DialogDescription>
@@ -262,7 +260,7 @@ export function ProfileContent() {
               <Button variant="outline" onClick={() => setConfirmOpen(false)}>
                 Cancel
               </Button>
-              <Button onClick={handleConfirm} disabled={isSubmitting}>
+              <Button onClick={handleConfirm} className="bg-primary-500 text-white" disabled={isSubmitting}>
                 Save
               </Button>
             </DialogFooter>

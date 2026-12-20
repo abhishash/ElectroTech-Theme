@@ -20,8 +20,6 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
 
- 
-
   let websiteConfig: WebsiteConfigResponse["data"] | null = null;
 
   try {

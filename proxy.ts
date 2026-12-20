@@ -2,10 +2,17 @@ import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function proxy(req: NextRequest) {
+  const secureCookieName = "__Secure-next-auth.session-token";
+  const cookieName = req.cookies.has(secureCookieName)
+    ? secureCookieName
+    : "next-auth.session-token";
   const token = await getToken({
     req,
     secret: process.env.NEXTAUTH_SECRET,
+    secureCookie: cookieName.startsWith("__Secure-"),
+    cookieName,
   });
+  const isAuthenticated = Boolean(token?.accessToken);
 
   const { pathname } = req.nextUrl;
 
@@ -22,12 +29,12 @@ export async function proxy(req: NextRequest) {
 
 
   // If NOT logged in and trying to access protected page
-  if (!token && !isPublic) {
+  if (!isAuthenticated && !isPublic) {
     return NextResponse.redirect(new URL("/login", req.url));
   }
 
   // If logged in and trying to access login/register
-  if (token && isPublic) {
+  if (isAuthenticated && isPublic) {
     return NextResponse.redirect(new URL("/", req.url));
   }
 

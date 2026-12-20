@@ -26,9 +26,9 @@ export function Sidebar() {
 
     return (
         <div className="w-full">
-            <aside className="hidden flex-col rounded-[24px] border border-gray-200 bg-white p-3 shadow-sm sm:p-6 lg:flex">
+            <aside className="hidden flex-col rounded-[24px] border border-primary-500 bg-white p-3 shadow-sm sm:p-6 lg:flex">
                 <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-linear-to-r from-primary-500 to-primary font-medium text-white">
+                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-primary-500 to-primary font-medium text-white">
                         {session?.user?.image ? (
                             <img src={`${imageBaseUrl}${session?.user?.image}`} alt="preview" className="h-full w-full object-cover" />
                         ) : (
@@ -95,7 +95,7 @@ function NavItem({ icon, label, href, active = false }: {
         <Link
             href={href}
             className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-4 py-3 transition-colors ${active
-                ? 'bg-linear-to-r from-primary-500 to-primary font-medium text-white'
+                ? 'bg-primary-500 font-medium text-white'
                 : 'text-gray-600 hover:bg-green-50'
                 }`}
         >

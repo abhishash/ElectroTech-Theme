@@ -117,11 +117,11 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
         ) : (
           <DialogTrigger
             asChild
-            className="!bg-white hover:!bg-white sticky top-0 z-10 rounded-lg border border-gray-200 py-4 px-0 mb-2 cursor-pointer hover:shadow-sm transition-shadow"
+            className="bg-primary-500 sticky top-0 px-2 rounded-none border-b border-primary-500 py-2 shadow-sm z-10"
           >
             <Button
               variant="default"
-              className="w-full !py-6 flex items-center justify-between text-green-500 font-semibold"
+              className="w-full !py-6 flex items-center justify-between text-white font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />

@@ -48,7 +48,7 @@ export default function Cart() {
         <button disabled={loading} className="text-gray-900 bg-transparent relative text-sm cursor-pointer font-normal flex gap-x-1">
           <ShoppingCart className="h-5 w-5 text-gray-500" />
           {totalAmount > 0 && (
-            <span className="absolute -top-2 -right-4 bg-green-400 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
+            <span className="absolute -top-2 -right-4 bg-primary-500 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
               {totalAmount}
             </span>
           )}
