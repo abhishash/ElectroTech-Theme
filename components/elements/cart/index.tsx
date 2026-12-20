@@ -18,24 +18,41 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
-import { ChevronRightIcon } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { imageBaseUrl } from "@/lib/constants";
 import Image from "next/image";
-import { useCartDetail } from "@/components/hooks/useCartDetails";
 import { CartItem } from "@/lib/types";
 import { useMutation } from "@tanstack/react-query";
 import { fetchHandler } from "@/lib/fetch-handler";
 import { useSession } from "next-auth/react";
 import { isArray } from "@/lib/type-guards";
 import { RootState } from "@/redux/store";
-import { addToCart, removeFromCart } from "@/redux/slices/cartSlice";
+import { addToCart, clearCart, removeFromCart } from "@/redux/slices/cartSlice";
 
 export default function Cart() {
   const [isOpen, setIsOpen] = useState(false);
-  useCartDetail()
+  const dispatch = useDispatch();
+  const { data: session } = useSession();
+  const { mutateAsync: clearCartRequest, isPending: isClearing } = useMutation({
+    mutationFn: () => fetchHandler({
+      endpoint: "cart/clear",
+      method: "DELETE",
+      token: session?.user?.accessToken,
+    }),
+  });
+
+  const handleClearCart = async () => {
+    try {
+      const response = await clearCartRequest();
+      if (response?.status) {
+        dispatch(clearCart());
+      }
+    } catch (error) {
+      console.error("Failed to clear cart", error);
+    }
+  };
 
   const {
     totalAmount,
@@ -58,15 +75,28 @@ export default function Cart() {
         </button >
       </DrawerTrigger>
       {
-        isArray(cart) ? <DrawerContent className="w-[420px] sm:w-[500px] md:min-w-[400px]">
+        isArray(cart) ? <DrawerContent className="h-dvh w-full max-w-none rounded-none sm:h-auto sm:w-[500px] sm:max-w-sm sm:rounded-l-lg">
           <DrawerHeader className="shadow-xl py-0 px-0">
-            <DrawerTitle
-              onClick={() => setIsOpen(false)}
-              className="flex gap-x-1 cursor-pointer group px-3 py-2!"
-            >
-              <ArrowLeft className="group-hover:stroke-primary-900 transition-all duration-300" />
-              Cart
-            </DrawerTitle>
+            <div className="flex items-center justify-between px-3 py-2">
+              <DrawerTitle
+                onClick={() => setIsOpen(false)}
+                className="flex gap-x-1 cursor-pointer group"
+              >
+                <ArrowLeft className="group-hover:stroke-primary-900 transition-all duration-300" />
+                Cart
+              </DrawerTitle>
+              <button
+                type="button"
+                disabled={isClearing || cart.length === 0}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  void handleClearCart();
+                }}
+                className="text-sm font-medium text-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isClearing ? "Clearing…" : "Clear cart"}
+              </button>
+            </div>
             <DrawerDescription className="bg-primary-500/10 tracking-wide text-primary-500 py-3 px-3">
               Set your <strong>daily activity</strong> goal.
             </DrawerDescription>
@@ -189,7 +219,7 @@ export default function Cart() {
               Checkout
             </Link>
           </DrawerFooter>
-        </DrawerContent> : <DrawerContent className="w-[420px] sm:w-[500px] md:min-w-[400px]">
+        </DrawerContent> : <DrawerContent className="h-dvh w-full max-w-none rounded-none sm:h-auto sm:w-[500px] sm:max-w-sm sm:rounded-l-lg">
           <DrawerHeader className="shadow-xl py-0 px-0">
             <DrawerTitle
               onClick={() => setIsOpen(false)}
