@@ -46,8 +46,8 @@ type AddressFormValues = {
   landmark: string
   receiverPerson: string
   receiverContact: string
-  latitude: string
-  longitude: string
+  latitude: number
+  longitude: number
   address_type: string
   is_default?: boolean
 }
@@ -64,8 +64,8 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
         landmark: "",
         receiverPerson: "",
         receiverContact: "",
-        latitude: "",
-        longitude: "",
+        latitude: 0,
+        longitude: 0,
         address_type: "Home",
         is_default: false,
       },
@@ -94,9 +94,9 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
         receiverPerson: address.person ?? "",
         receiverContact: address.contact ?? "",
         latitude:
-          String(parseCoord((address as any).latitude) ?? parseCoord((address as any).lat) ?? ""),
+          (parseCoord((address as any).latitude) ?? parseCoord((address as any).lat) ?? 0),
         longitude:
-          String(parseCoord((address as any).longitude) ?? parseCoord((address as any).lng) ?? ""),
+          (parseCoord((address as any).longitude) ?? parseCoord((address as any).lng) ?? 0),
         address_type: address.address_type ?? "Home",
         is_default: address.is_default === "1",
       });
@@ -155,8 +155,8 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
             initialAddress={initialAddress}
             onLocationChange={(lat, lng, address) => {
               setValue("address", address ?? "");
-              setValue("latitude", String(lat));
-              setValue("longitude", String(lng));
+              setValue("latitude", lat);
+              setValue("longitude", lng);
             }}
           />
           <form
@@ -317,7 +317,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             {/* Default Address */}
 
-            <div className="rounded-md border bg-green-50 px-2 py-2">
+            <div className="rounded-md border border-primary-500/50 bg-primary-500/10 px-2 py-2">
 
               <Field
                 orientation="horizontal"
@@ -326,7 +326,14 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
                 <Checkbox
                   id="is-default"
                   {...register("is_default")}
-                  className='cursor-pointer'
+                  className="
+                  cursor-pointer
+                  border-gray-300
+                  data-[state=checked]:bg-primary-500
+                  data-[state=checked]:border-primary-500
+                  data-[state=checked]:text-primary-500
+                  data-[state=unchecked]:bg-white
+                "
                 />
 
                 <FieldLabel

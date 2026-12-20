@@ -41,8 +41,8 @@ type AddressFormValues = {
   landmark: string
   receiverPerson: string
   receiverContact: string
-  latitude: string
-  longitude: string
+  latitude: number
+  longitude: number
   address_type: string
   is_default?: boolean
 }
@@ -57,8 +57,8 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
         landmark: "",
         receiverPerson: "",
         receiverContact: "",
-        latitude: "",
-        longitude: "",
+        latitude: 0,
+        longitude: 0,
         address_type: "Home",
         is_default: false,
       },
@@ -80,6 +80,8 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
       const payload = {
         ...data,
       }
+
+      console.log(payload, data)
 
       const res = await mutateAsync(payload)
 
@@ -106,7 +108,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           >
             <Button
               variant="default"
-              className="w-full py-6 border text-white border-primary-500 flex items-center justify-center  font-semibold"
+              className="w-full py-6 border text-primary-500 border-primary-500 flex items-center justify-center  font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />
@@ -138,9 +140,10 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           <LocationPicker
             height="40vh"
             onLocationChange={(lat, lng, address) => {
+              console.log(lat, lng);
               setValue("address", address ?? "");
-              setValue("latitude", String(lat));
-              setValue("longitude", String(lng));
+              setValue("latitude", lat);
+              setValue("longitude", lng);
             }}
           />
           <form
@@ -300,7 +303,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             {/* Default Address */}
 
-            <div className="rounded-md border bg-primary-500/10 px-2 py-2">
+            <div className="rounded-md border bg-primary-500/10 border-primary-500/50 px-2 py-2">
 
               <Field
                 orientation="horizontal"
@@ -309,7 +312,14 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
                 <Checkbox
                   id="is-default"
                   {...register("is_default")}
-                  className='cursor-pointer'
+                  className="
+                  cursor-pointer
+                  border-gray-300
+                  data-[state=checked]:bg-primary-500
+                  data-[state=checked]:border-primary-500
+                  data-[state=checked]:text-primary-500
+                  data-[state=unchecked]:bg-white
+                "
                 />
 
                 <FieldLabel
