@@ -1,13 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { CheckCircle, DollarSign, CreditCard, IndianRupee } from 'lucide-react';
-import { fetchHandler } from '@/lib/fetch-handler';
-import { useQuery } from '@tanstack/react-query';
-import { PaymentMethod, PaymentMethodsResponse } from '@/types/order';
-import { LucideIcon } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
+import { PaymentMethod } from '@/types/order';
 import { isArray } from '@/lib/type-guards';
 import PaymentMethodsSkeleton from './placehoder/PaymentMethodsSkeleton';
 
@@ -44,7 +40,6 @@ export default function PaymentMethodSelector({
 
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-bold text-foreground">Select Payment Method</h2>
       {
         isLoading ? (
           <PaymentMethodsSkeleton />
@@ -59,7 +54,7 @@ export default function PaymentMethodSelector({
                   key={method.id}
                   className={`p-4 transition-all border-2 ${isActive
                     ? isSelected
-                      ? "border-primary bg-primary/5 cursor-pointer"
+                      ? "border-primary-500 bg-primary-500/5 cursor-pointer"
                       : "border-border hover:border-primary/50 cursor-pointer"
                     : "border-border bg-gray-100 opacity-60 cursor-not-allowed"
                     }`}
@@ -70,7 +65,7 @@ export default function PaymentMethodSelector({
                   <div className="flex items-start justify-between">
                     <div className="flex items-start gap-4 flex-1">
                       <div className="flex-1">
-                        <h3 className="font-semibold text-foreground text-lg">
+                        <h3 className="font-semibold text-primary-900 text-lg">
                           {method.label}
                         </h3>
 

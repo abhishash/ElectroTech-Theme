@@ -18,8 +18,11 @@ const navItems = [
 export function Sidebar() {
     const pathname = usePathname()
     const handleLogout = async () => {
-        await fetch('/api/logout', { method: 'POST' })
-        await signOut({ callbackUrl: '/login' })
+        try {
+            await fetch('/api/logout', { method: 'POST' });
+        } finally {
+            await signOut({ callbackUrl: '/login' });
+        }
     }
 
     const { data: session } = useSession()
@@ -28,7 +31,7 @@ export function Sidebar() {
         <div className="w-full">
             <aside className="hidden flex-col rounded-[24px] border border-primary-500 bg-white p-3 shadow-sm sm:p-6 lg:flex">
                 <div className="mb-6 flex items-center gap-3">
-                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-primary-500 to-primary font-medium text-white">
+                    <div className={`flex h-24 w-24 items-center justify-center overflow-hidden rounded-full ${session?.user?.image ? "" : "bg-primary-500 to-primary font-medium"}`}>
                         {session?.user?.image ? (
                             <img src={`${imageBaseUrl}${session?.user?.image}`} alt="preview" className="h-full w-full object-cover" />
                         ) : (

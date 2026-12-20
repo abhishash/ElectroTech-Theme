@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   const session = await getServerSession(authOptions);
+  
 
   if (isObject(session?.user)) {
     // Call PHP API logout endpoint

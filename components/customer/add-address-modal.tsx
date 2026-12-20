@@ -106,7 +106,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           >
             <Button
               variant="default"
-              className="w-full py-6 border border-primary-500 flex items-center justify-center text-primary-500 font-semibold"
+              className="w-full py-6 border text-white border-primary-500 flex items-center justify-center  font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />
@@ -121,7 +121,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           >
             <Button
               variant="default"
-              className="w-full py-6! text-primary-500!  flex items-center justify-between font-semibold"
+              className="w-full py-6! text-white cursor-pointer  flex items-center justify-between font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />

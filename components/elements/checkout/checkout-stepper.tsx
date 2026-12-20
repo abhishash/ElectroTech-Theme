@@ -1,41 +1,15 @@
-'use client'
+'use client';
 
 import React from "react"
 import { useState } from 'react'
-import { Check, MapPin, CreditCard, Package, AlertCircle, Eye, EyeOff, Smartphone, Wallet, ArrowRight, DivideCircle, DivideCircleIcon, ArrowLeft } from 'lucide-react'
+import { Check, MapPin, CreditCard, Package, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 
 interface Step {
     id: number
     title: string
     description: string
     icon: React.ReactNode
-}
-
-interface FormErrors {
-    [key: string]: string
-}
-
-interface ShippingData {
-    firstName: string
-    lastName: string
-    email: string
-    phone: string
-    street: string
-    city: string
-    state: string
-    zipCode: string
-    country: string
-}
-
-interface PaymentData {
-    cardNumber: string
-    cardHolder: string
-    expiryDate: string
-    cvv: string
-    saveCard: boolean
 }
 
 const steps: Step[] = [
@@ -59,41 +33,7 @@ const steps: Step[] = [
     },
 ]
 
-interface CartItem {
-    id: string
-    name: string
-    price: number
-    quantity: number
-    image: string
-}
-
-const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    return emailRegex.test(email)
-}
-
-const validatePhone = (phone: string): boolean => {
-    const phoneRegex = /^\+?[\d\s\-()]{10,}$/
-    return phoneRegex.test(phone)
-}
-
-const validateCardNumber = (cardNumber: string): boolean => {
-    const cleaned = cardNumber.replace(/\s/g, '')
-    return cleaned.length === 16 && /^\d+$/.test(cleaned)
-}
-
-const validateCVV = (cvv: string): boolean => {
-    return /^\d{3,4}$/.test(cvv)
-}
-
-const validateExpiryDate = (date: string): boolean => {
-    const regex = /^(0[1-9]|1[0-2])\/\d{2}$/
-    return regex.test(date)
-}
-
-import { useForm } from "react-hook-form";
 import { ShippingAddress } from "@/components/checkout/shipping-address"
-import { PaymentMethod } from "@/lib/types"
 import { fetchHandler } from "@/lib/fetch-handler"
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { useSession } from "next-auth/react"
@@ -109,41 +49,20 @@ import PaymentMethodSelector from "./PaymentMethodSelector"
 import { RootState } from "@/redux/store"
 import { toast } from "sonner"
 
-type ShippingFormValues = {
-    firstName: string;
-    email: string;
-    phone: string;
-    street: string;
-    zipCode: string;
-    state: string;
-};
-
 export function CheckoutStepper() {
     const [currentStep, setCurrentStep] = useState(1);
     const [completedSteps, setCompletedSteps] = useState<number[]>([]);
     const [paymentMethod, setPaymentMethod] = useState<string>("");
     const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
-    const [selectedMethod, setSelectedMethod] = useState<PaymentMethod>('card');
-
     const { items: cartItems = [],
         totalPrice, delhiveryCharge
     } = useSelector((state: RootState) => state.cart);
-
-
 
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
     const shipping = subtotal > 50 ? 0 : 9.99
     const tax = subtotal * 0.08
     const total = subtotal + shipping + tax
-
-    const {
-        register,
-        handleSubmit,
-        formState: { errors },
-    } = useForm<ShippingFormValues>({
-        mode: "onBlur",
-    });
 
     const { data: session } = useSession();
 
