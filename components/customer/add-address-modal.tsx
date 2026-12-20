@@ -80,9 +80,6 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
       const payload = {
         ...data,
       }
-
-      console.log(payload, data)
-
       const res = await mutateAsync(payload)
 
       if (res?.status) {

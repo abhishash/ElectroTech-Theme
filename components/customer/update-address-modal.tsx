@@ -154,7 +154,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
             initialLongitude={initialLongitude}
             initialAddress={initialAddress}
             onLocationChange={(lat, lng, address) => {
-              setValue("address", address ?? "");
+              setValue("address", address ?? address?.address);
               setValue("latitude", lat);
               setValue("longitude", lng);
             }}
