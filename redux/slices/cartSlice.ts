@@ -16,6 +16,7 @@ import {
 const initialState: CartState = {
   items: [],
   totalAmount: 0,
+  handlingFees: 0,
   totalPrice: 0,
   totalOriginalPrice: 0,
   delhiveryCharge: "0",
@@ -167,6 +168,7 @@ const cartSlice = createSlice({
         state.items = (Array.isArray(res?.data) ? res.data : []).map(normalizeCartItem);
         recalculateCartTotals(state);
         state.delhiveryCharge = res?.delhivery_charge || 0;
+        state.handlingFees = res?.handling_fee || 0;
         state.loading = false;
         state.initialized = true;
       })

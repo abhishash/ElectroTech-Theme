@@ -57,13 +57,13 @@ export function CheckoutStepper() {
     const [isPlacingOrder, setIsPlacingOrder] = useState(false);
 
     const { items: cartItems = [],
-        totalPrice, delhiveryCharge
+        totalPrice, delhiveryCharge, handlingFees
     } = useSelector((state: RootState) => state.cart);
 
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const shipping = subtotal > 50 ? 0 : 9.99
-    const tax = subtotal * 0.08
-    const total = subtotal + shipping + tax
+    const shipping = Number(delhiveryCharge);
+    const handling_fee = handlingFees;
+    const total = subtotal + shipping + handling_fee;
 
     const { data: session } = useSession();
 
@@ -329,8 +329,9 @@ export function CheckoutStepper() {
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center text-sm">
-                                        <span className="text-gray-600">Tax</span>
-                                        <span className="text-gray-900 font-semibold">₹{tax.toFixed(2)}</span>
+                                        <span className="text-gray-600">Handling Charge</span>
+                                        <span className="text-gray-900 font-semibold"> ₹{handlingFees.toFixed(2)}
+                                        </span>
                                     </div>
 
                                     <div className="flex justify-between items-center pt-3 border-t border-gray-200">
@@ -339,7 +340,7 @@ export function CheckoutStepper() {
                                     </div>
                                 </div>
 
-                                {shipping === 0 && (
+                                {shipping == 0 && (
                                     <div className="bg-primary-500/10 border border-primary-500/50 rounded-lg p-3 mt-4">
                                         <p className="text-xs text-primary-500">Free shipping - Order qualifies!</p>
                                     </div>

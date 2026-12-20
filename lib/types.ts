@@ -207,6 +207,7 @@ export interface CartState {
   totalOriginalPrice: number;
   initialized: boolean;
   delhiveryCharge: string;
+  handlingFees: number;
 }
 
 export interface UserAddress {

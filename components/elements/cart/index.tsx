@@ -58,6 +58,7 @@ export default function Cart() {
     totalAmount,
     totalOriginalPrice,
     totalPrice,
+    handlingFees,
     loading,
     items: cart,
   } = useSelector((state: RootState) => state.cart);
@@ -172,12 +173,12 @@ export default function Cart() {
 
                 <div className="flex justify-between text-xs">
                   <p className="text-gray-600">Handling Fee</p>
-                  <p className="text-primary-500 font-medium">FREE</p>
+                  <p className="text-primary-500 font-medium">₹{handlingFees.toLocaleString("en-IN")}</p>
                 </div>
 
                 <div className="flex justify-between text-xs">
                   <p className="text-gray-600">Delivery Fee</p>
-                  <p className="text-primary-500 font-medium">FREE</p>
+                  <p className="text-primary-500 font-medium">Calculate In Checkout</p>
                 </div>
               </div>
 
