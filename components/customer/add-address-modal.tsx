@@ -65,7 +65,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
     });
 
   const { data: session } = useSession()
-  const { mutateAsync } = useMutation({
+  const { mutateAsync, isPending: isLoading } = useMutation({
     mutationFn: (payload: AddressFormValues) =>
       fetchHandler({
         endpoint: "add-new-address",
@@ -106,7 +106,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           >
             <Button
               variant="default"
-              className="w-full !py-6 flex items-center justify-center text-green-500 font-semibold"
+              className="w-full py-6 border border-primary-500 flex items-center justify-center text-primary-500 font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />
@@ -121,13 +121,12 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
           >
             <Button
               variant="default"
-              className="w-full !py-6 flex items-center justify-between text-white font-semibold"
+              className="w-full py-6! text-primary-500!  flex items-center justify-between font-semibold"
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />
                 Add New Address
               </span>
-
               <ChevronRight size={20} />
             </Button>
           </DialogTrigger>
@@ -156,7 +155,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Full Name
               </FieldLabel>
 
@@ -173,7 +172,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Address
               </FieldLabel>
 
@@ -191,7 +190,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Landmark
               </FieldLabel>
 
@@ -212,7 +211,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
               render={({ field }) => (
                 <Field className="space-y-1">
 
-                  <FieldLabel className="text-xs font-semibold text-green-700">
+                  <FieldLabel className="text-xs font-semibold text-primary-500">
                     Address Type
                   </FieldLabel>
 
@@ -243,8 +242,8 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
                           type="button"
                           onClick={() => field.onChange(item.value)}
                           className={`rounded-xl border p-3 transition-all ${field.value === item.value
-                            ? "border-green-600 bg-green-50 text-green-600 shadow"
-                            : "border-gray-200 hover:border-green-300"
+                            ? "border-primary-500 bg-primary-500/10 text-primary-500 shadow"
+                            : "border-gray-200 hover:border-primary-500"
                             }`}
                         >
                           <div className="flex justify-center items-center gap-2">
@@ -269,7 +268,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Field className="flex flex-col gap-y-2">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Receiver's Name
               </FieldLabel>
 
@@ -286,7 +285,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Field className="flex flex-col gap-y-2">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Mobile Number
               </FieldLabel>
 
@@ -301,7 +300,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             {/* Default Address */}
 
-            <div className="rounded-md border bg-green-50 px-2 py-2">
+            <div className="rounded-md border bg-primary-500/10 px-2 py-2">
 
               <Field
                 orientation="horizontal"
@@ -332,7 +331,7 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
             <Button
               type="button"
               variant="outline"
-              // disabled={isLoading}
+              disabled={isLoading}
               onClick={() => setOpen(false)}
               className="cursor-pointer"
             >
@@ -341,11 +340,10 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
 
             <Button
               onClick={handleSubmit(onSubmit)}
-              // disabled={isLoading}
-              className="cursor-pointer"
+              disabled={isLoading}
+              className="cursor-pointer text-white bg-primary-500"
             >
-              Save Address
-              {/* {isLoading ? "Saving..." : "Save Address"} */}
+              {isLoading ? "Saving..." : "Save Address"}
             </Button>
 
           </div>

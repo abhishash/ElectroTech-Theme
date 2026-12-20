@@ -105,7 +105,7 @@ export default function Cart() {
           </div> */}
 
             {/* Product Card */}
-            <ScrollArea className="h-[50vh] pr-3">
+            <ScrollArea className="h-[50vh] mt-3 pr-3">
               <div className="flex flex-col gap-y-2">
                 {cart?.map((item) => (
                   <CartItemList key={item.cart_id} item={item} />
@@ -168,6 +168,7 @@ export default function Cart() {
               <Button
                 variant="outline"
                 color="primary"
+                onClick={() => setIsOpen(false)}
                 className="border-primary-500 cursor-pointer text-primary-500 hover:text-primary-500/90 hover:bg-green-50 font-semibold px-6 bg-transparent"
               >
                 <Plus size={18} />
@@ -294,6 +295,7 @@ export const CartItemList = ({ item }: { item: CartItem }) => {
             alt={item?.name}
             height={80}
             width={80}
+            className="max-h-18"
           />
         </div>
 

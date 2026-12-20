@@ -250,7 +250,7 @@ export function CheckoutStepper() {
             <div className="container mx-auto px-4 lg:px-12 py-2 sm:py-4">
                 <Link
                     href="/"
-                    className="text-xl flex items-center gap-2 md:text-2xl font-semibold text-green-600"
+                    className="text-xl flex items-center gap-2 md:text-xl font-semibold text-primary-500"
                 > <ArrowLeft /> Back to Shopping
                 </Link>
 
@@ -269,9 +269,9 @@ export function CheckoutStepper() {
                                         >
                                             <div
                                                 className={`w-8 h-8 rounded-full flex items-center justify-center font-semibold transition-all duration-300 ${isStepCompleted(step.id)
-                                                    ? 'bg-green-700 text-white'
+                                                    ? 'bg-primary-900 text-white'
                                                     : isStepCurrent(step.id)
-                                                        ? 'bg-green-100 text-green-700 ring-2 ring-green-700'
+                                                        ? 'bg-primary-500/20 text-primary-500 ring-2 ring-primary-500'
                                                         : isStepAccessible(step.id)
                                                             ? 'bg-gray-200 text-gray-600'
                                                             : 'bg-gray-100 text-gray-400'
@@ -288,7 +288,7 @@ export function CheckoutStepper() {
                                         {index < steps.length - 1 && (
                                             <div className="flex-1 h-1 mx-2">
                                                 <div
-                                                    className={`h-full transition-all duration-300 ${isStepCompleted(step.id) ? 'bg-green-700' : 'bg-gray-200'}`}
+                                                    className={`h-full transition-all duration-300 ${isStepCompleted(step.id) ? 'bg-primary-500' : 'bg-gray-200'}`}
                                                 ></div>
                                             </div>
                                         )}
@@ -310,9 +310,9 @@ export function CheckoutStepper() {
                         <div className="border rounded-lg p-4 bg-white border-gray-200">
                             <div className="border-b-2 border-gray-100 pb-2">
                                 <div className="flex items-base gap-1.5">
-                                    <div className="text-green-700 mt-1.5">{steps[currentStep - 1].icon}</div>
+                                    <div className="text-primary-500 mt-1.5">{steps[currentStep - 1].icon}</div>
                                     <div>
-                                        <h2 className="text-lg font-semibold bg-clip-text text-transparent bg-gradient-to-r from-green-700 from-[7.58%] to-primary to-[98.88%]">
+                                        <h2 className="text-lg font-semibold bg-clip-text text-transparent bg-gradient-to-r from-primary-500 from-[7.58%] to-primary to-[98.88%]">
                                             {steps[currentStep - 1].title}
                                         </h2>
                                         <p className="text-gray-500 text-sm mt-1">
@@ -354,7 +354,7 @@ export function CheckoutStepper() {
 
                                     <Button
                                         onClick={() => handleNext(currentStep)}
-                                        className="min-w-32 bg-green-600 cursor-pointer hover:bg-green-700 text-white"
+                                        className="min-w-32 bg-primary-500 cursor-pointer hover:bg-primary-500/90 text-white"
                                     >
                                         {currentStep === steps.length - 1 ? 'Place Order' : 'Next'}
                                     </Button>
@@ -367,7 +367,7 @@ export function CheckoutStepper() {
 
                     {/* Right Column - Cart Summary */}
                     <div className="lg:col-span-2">
-                        <div className="border rounded-xl border-primary p-4 sticky top-6">
+                        <div className="border rounded-xl border-gray-200 p-4 sticky top-6">
                             <div className="border-b-2 border-gray-100 pb-4">
                                 <h2 className="text-xl font-bold text-gray-900">Order Summary</h2>
                             </div>
@@ -420,8 +420,8 @@ export function CheckoutStepper() {
                                 </div>
 
                                 {shipping === 0 && (
-                                    <div className="bg-green-50 border border-green-200 rounded-lg p-3 mt-4">
-                                        <p className="text-xs text-green-800">Free shipping - Order qualifies!</p>
+                                    <div className="bg-primary-500/10 border border-primary-500/50 rounded-lg p-3 mt-4">
+                                        <p className="text-xs text-primary-500">Free shipping - Order qualifies!</p>
                                     </div>
                                 )}
                             </div>

@@ -115,18 +115,18 @@ function AddressCard({ address, refetch, isBorder }: AddressCardProps) {
 
   return (
     <>
-    <div  className={clsx(" px-4 rounded-lg cursor-pointer p-2 space-y-2 relative ", address.is_default == "1" ? "bg-gray-100" :  " bg-white hover:bg-green-50 transition-all duration-300")}>
+    <div  className={clsx(" px-4 rounded-lg cursor-pointer p-2 space-y-2 relative ", address.is_default == "1" ? "bg-gray-100" :  " bg-white hover:bg-primary-500/10 transition-all duration-300")}>
       <div className='flex justify-between'>
         <div className="text-lg font-semibold">{address.person}</div>
         <div className="flex items-center gap-2">
           {
-            address.is_default == "1" ? <span className='text-xs text-green-700 mt-1'>Default Address</span> :  <button
+            address.is_default == "1" ? <span className='text-xs text-primary-500 mt-1'>Default Address</span> :  <button
           onClick={() => handleChangeDefaultAddress(address.id)}
           disabled={isSetDefaultAddress}
             className="text-sm rounded mt-0.5 cursor-pointer hover:bg-gray-100"
           >
             {
-              isSetDefaultAddress ? <Spinner /> :  <MapPinCheck className='size-4 text-green-700' />
+              isSetDefaultAddress ? <Spinner /> :  <MapPinCheck className='size-4 text-primary-500' />
             }
             
           </button>

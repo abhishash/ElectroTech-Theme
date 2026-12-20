@@ -141,7 +141,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
           }}
           className="text-sm rounded mt-0.5 cursor-pointer hover:bg-gray-100"
         >
-          <Edit className='size-4 text-green-700' />
+          <Edit className='size-4 text-primary-500' />
         </button>
       </DialogTrigger>
       <DialogContent className='max-h-[90vh]'>
@@ -172,7 +172,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Full Name
               </FieldLabel>
 
@@ -189,7 +189,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Address
               </FieldLabel>
 
@@ -207,7 +207,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Landmark
               </FieldLabel>
 
@@ -228,7 +228,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
               render={({ field }) => (
                 <Field className="space-y-1">
 
-                  <FieldLabel className="text-xs font-semibold text-green-700">
+                  <FieldLabel className="text-xs font-semibold text-primary-500">
                     Address Type
                   </FieldLabel>
 
@@ -259,8 +259,8 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
                           type="button"
                           onClick={() => field.onChange(item.value)}
                           className={`rounded-xl border p-3 transition-all ${field.value === item.value
-                            ? "border-green-600 bg-green-50 text-green-600 shadow"
-                            : "border-gray-200 hover:border-green-300"
+                            ? "border-primary-500 bg-primary-500/10 text-primary-500 shadow"
+                            : "border-primary-500/50 hover:border-primary-300"
                             }`}
                         >
                           <div className="flex justify-center items-center gap-2">
@@ -285,7 +285,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Field className="flex flex-col gap-y-2">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Receiver's Name
               </FieldLabel>
 
@@ -302,7 +302,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Field className="flex flex-col gap-y-2">
 
-              <FieldLabel className="text-xs font-semibold text-green-700">
+              <FieldLabel className="text-xs font-semibold text-primary-500">
                 Mobile Number
               </FieldLabel>
 
@@ -348,7 +348,7 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
             <Button
               type="button"
               variant="outline"
-              // disabled={isLoading}
+              disabled={isPending}
               onClick={() => setOpen(false)}
               className="cursor-pointer"
             >
@@ -357,11 +357,11 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
 
             <Button
               onClick={handleSubmit(onSubmit)}
-              // disabled={isLoading}
-              className="cursor-pointer"
+              disabled={isPending}
+              className="cursor-pointer text-white bg-primary-500"
             >
-              Save Address
-              {/* {isLoading ? "Saving..." : "Save Address"} */}
+              {/* Save Address */}
+              {isPending ? "Saving..." : "Save Address"}
             </Button>
 
           </div>

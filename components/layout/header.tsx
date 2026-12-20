@@ -45,7 +45,7 @@ export function Header({ websiteConfig }: {
               {/* RIGHT */}
               <div className="flex items-center gap-4">
                 {/* Desktop Search */}
-                <div className="hidden md:block w-[400px]">
+                <div className="hidden md:block w-100">
                   <SearchBar placeholder="Search products..." />
                 </div>
                 <Link href="/customer/profile">

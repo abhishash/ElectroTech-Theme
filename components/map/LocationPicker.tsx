@@ -5,6 +5,7 @@ import Map, { Marker } from "react-map-gl/maplibre";
 import { MapPin, LocateFixed } from "lucide-react";
 // @ts-ignore
 import "maplibre-gl/dist/maplibre-gl.css";
+import { BRAND_NAME } from "@/lib/constants";
 
 const osmStyle = {
   version: 8,
@@ -171,12 +172,7 @@ export default function LocationPicker({
 
   return (
     <div className="space-y-4">
-
-
-
       <div className="overflow-hidden relative rounded-t-2xl border shadow-sm">
-
-        
         {/* Current Location Button */}
         <button
           type="button"
@@ -188,7 +184,7 @@ export default function LocationPicker({
                disabled:opacity-60"
         >
           <LocateFixed
-            className={`h-5 w-5 text-green-600 ${loading ? "animate-spin" : ""}`}
+            className={`h-5 w-5 text-primary-500 ${loading ? "animate-spin" : ""}`}
           />
         </button>
         <Map
@@ -226,20 +222,15 @@ export default function LocationPicker({
             <div className="flex flex-col items-center cursor-grab active:cursor-grabbing select-none">
 
               {/* Brand Badge */}
-              <div className="mb-2 rounded-full bg-white px-4 py-2 shadow-xl border border-green-100">
+              <div className="mb-2 rounded-full bg-white px-4 py-2 shadow-xl border border-primary-100">
                 <span className="text-sm font-bold tracking-wide">
-                  <span className="text-slate-800">Heaven</span>
-                  <span className="text-green-600">Kart</span>
+                  {BRAND_NAME}
                 </span>
               </div>
-              <MapPin className="h-12 w-12 text-white fill-green-500" />
-
-
+              <MapPin className="h-12 w-12 text-white fill-primary-500" />
             </div>
           </Marker>
-
         </Map>
-
       </div>
 
     </div>
