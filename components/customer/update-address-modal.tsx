@@ -165,173 +165,172 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
           <Edit className='size-4 text-primary-500' />
         </button>
       </DialogTrigger>
-      <DialogContent className='max-h-[90vh]'>
-        <DialogContent className="rounded-2xl overflow-hidden max-h-[90vh] w-full h-full max-w-none m-0  p-0">
+      <DialogContent className="rounded-2xl overflow-hidden max-h-[90vh] w-full h-full max-w-none m-0  p-0">
 
-          {/* Fixed Map */}
-          <LocationPicker
-            height="40vh"
-            initialLatitude={initialLatitude}
-            initialLongitude={initialLongitude}
-            initialAddress={initialAddress}
-            onLocationChange={(lat, lng, address) => {
-              setValue("address", address ?? previousAds);
-              setValue("latitude", lat);
-              setValue("longitude", lng);
-            }}
-          />
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="space-y-4 px-6 pb-6 overflow-y-scroll"
-          >
+        {/* Fixed Map */}
+        <LocationPicker
+          height="40vh"
+          initialLatitude={initialLatitude}
+          initialLongitude={initialLongitude}
+          initialAddress={initialAddress}
+          onLocationChange={(lat, lng, address) => {
+            setValue("address", address ?? previousAds);
+            setValue("latitude", lat);
+            setValue("longitude", lng);
+          }}
+        />
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="space-y-4 px-6 pb-6 overflow-y-scroll"
+        >
 
-            <input type="hidden" {...register("id")} />
-            <input type="hidden" {...register("latitude")} />
-            <input type="hidden" {...register("longitude")} />
+          <input type="hidden" {...register("id")} />
+          <input type="hidden" {...register("latitude")} />
+          <input type="hidden" {...register("longitude")} />
 
-            {/* Address */}
+          {/* Address */}
 
-            <Field className="flex flex-col gap-y-1">
+          <Field className="flex flex-col gap-y-1">
 
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Address
-              </FieldLabel>
+            <FieldLabel className="text-xs font-semibold text-primary-500">
+              Address
+            </FieldLabel>
 
-              <Textarea
-                rows={2}
-                placeholder="Enter complete address"
-                {...register("address", {
-                  required: true,
-                })}
-              />
-
-            </Field>
-
-            {/* Landmark */}
-
-            <Field className="flex flex-col gap-y-1">
-
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Landmark
-              </FieldLabel>
-
-              <Input
-                placeholder="Temple, School, etc."
-                {...register("landmark", {
-                  required: true,
-                })}
-              />
-
-            </Field>
-
-            {/* Address Type */}
-
-            <Controller
-              name="address_type"
-              control={control}
-              render={({ field }) => (
-                <Field className="space-y-1">
-
-                  <FieldLabel className="text-xs font-semibold text-primary-500">
-                    Address Type
-                  </FieldLabel>
-
-                  <div className="grid grid-cols-3 gap-3">
-
-                    {[
-                      {
-                        value: "Home",
-                        label: "Home",
-                        icon: Home,
-                      },
-                      {
-                        value: "Work",
-                        label: "Office",
-                        icon: Building2,
-                      },
-                      {
-                        value: "Other",
-                        label: "Other",
-                        icon: MapPinned,
-                      },
-                    ].map((item) => {
-                      const Icon = item.icon;
-
-                      return (
-                        <button
-                          key={item.value}
-                          type="button"
-                          onClick={() => field.onChange(item.value)}
-                          className={`rounded-xl border p-3 transition-all ${field.value === item.value
-                            ? "border-primary-500 bg-primary-500/10 text-primary-500 shadow"
-                            : "border-primary-500/50 hover:border-primary-300"
-                            }`}
-                        >
-                          <div className="flex justify-center items-center gap-2">
-
-                            <Icon className="h-5 w-5" />
-
-                            <span className="text-xs font-semibold">
-                              {item.label}
-                            </span>
-
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                </Field>
-              )}
+            <Textarea
+              rows={2}
+              placeholder="Enter complete address"
+              {...register("address", {
+                required: true,
+              })}
             />
 
-            {/* Receiver */}
+          </Field>
 
-            <Field className="flex flex-col gap-y-2">
+          {/* Landmark */}
 
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Receiver's Name
-              </FieldLabel>
+          <Field className="flex flex-col gap-y-1">
 
-              <Input
-                placeholder="Abhishek Kumar"
-                {...register("receiverPerson", {
-                  required: true,
-                })}
-              />
+            <FieldLabel className="text-xs font-semibold text-primary-500">
+              Landmark
+            </FieldLabel>
 
-            </Field>
+            <Input
+              placeholder="Temple, School, etc."
+              {...register("landmark", {
+                required: true,
+              })}
+            />
 
-            {/* Mobile */}
+          </Field>
 
-            <Field className="flex flex-col gap-y-2">
+          {/* Address Type */}
 
-              <FieldLabel className="text-xs font-semibold text-primary-500">
-                Mobile Number
-              </FieldLabel>
+          <Controller
+            name="address_type"
+            control={control}
+            render={({ field }) => (
+              <Field className="space-y-1">
 
-              <Input
-                placeholder="7906XXXXXX"
-                {...register("receiverContact", {
-                  required: true,
-                })}
-              />
+                <FieldLabel className="text-xs font-semibold text-primary-500">
+                  Address Type
+                </FieldLabel>
 
-            </Field>
+                <div className="grid grid-cols-3 gap-3">
 
-            {/* Default Address */}
+                  {[
+                    {
+                      value: "Home",
+                      label: "Home",
+                      icon: Home,
+                    },
+                    {
+                      value: "Work",
+                      label: "Office",
+                      icon: Building2,
+                    },
+                    {
+                      value: "Other",
+                      label: "Other",
+                      icon: MapPinned,
+                    },
+                  ].map((item) => {
+                    const Icon = item.icon;
 
-            <div className="rounded-md border border-primary-500/50 bg-primary-500/10 px-2 py-2">
+                    return (
+                      <button
+                        key={item.value}
+                        type="button"
+                        onClick={() => field.onChange(item.value)}
+                        className={`rounded-xl border p-3 transition-all ${field.value === item.value
+                          ? "border-primary-500 bg-primary-500/10 text-primary-500 shadow"
+                          : "border-primary-500/50 hover:border-primary-300"
+                          }`}
+                      >
+                        <div className="flex justify-center items-center gap-2">
 
-              <Field
-                orientation="horizontal"
-                className="items-center"
-              >
-                <Checkbox
-                  id="is-default"
-                  {...register("is_default")}
-                  checked={address?.is_default ? true : false}
-                  className="
+                          <Icon className="h-5 w-5" />
+
+                          <span className="text-xs font-semibold">
+                            {item.label}
+                          </span>
+
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+              </Field>
+            )}
+          />
+
+          {/* Receiver */}
+
+          <Field className="flex flex-col gap-y-2">
+
+            <FieldLabel className="text-xs font-semibold text-primary-500">
+              Receiver's Name
+            </FieldLabel>
+
+            <Input
+              placeholder="Abhishek Kumar"
+              {...register("receiverPerson", {
+                required: true,
+              })}
+            />
+
+          </Field>
+
+          {/* Mobile */}
+
+          <Field className="flex flex-col gap-y-2">
+
+            <FieldLabel className="text-xs font-semibold text-primary-500">
+              Mobile Number
+            </FieldLabel>
+
+            <Input
+              placeholder="7906XXXXXX"
+              {...register("receiverContact", {
+                required: true,
+              })}
+            />
+
+          </Field>
+
+          {/* Default Address */}
+
+          <div className="rounded-md border border-primary-500/50 bg-primary-500/10 px-2 py-2">
+
+            <Field
+              orientation="horizontal"
+              className="items-center"
+            >
+              <Checkbox
+                id="is-default"
+                {...register("is_default")}
+                checked={address?.is_default ? true : false}
+                className="
                   cursor-pointer
                   border-gray-300
                   data-[state=checked]:bg-primary-500
@@ -339,45 +338,44 @@ export function UpdateAddressModal({ refetch, address }: AddAddressModalProps) {
                   data-[state=checked]:text-primary-500
                   data-[state=unchecked]:bg-white
                 "
-                />
+              />
 
-                <FieldLabel
-                  htmlFor="is-default"
-                  className="text-sm font-medium"
-                >
-                  Make this my default delivery address
-                </FieldLabel>
+              <FieldLabel
+                htmlFor="is-default"
+                className="text-sm font-medium"
+              >
+                Make this my default delivery address
+              </FieldLabel>
 
-              </Field>
-
-            </div>
-
-          </form>
-          {/* Sticky Footer */}
-
-          <div className="flex justify-end gap-3 border-t bg-white px-6 py-4">
-
-            <Button
-              type="button"
-              variant="outline"
-              disabled={isPending}
-              onClick={() => setOpen(false)}
-              className="cursor-pointer"
-            >
-              Cancel
-            </Button>
-
-            <Button
-              onClick={handleSubmit(onSubmit)}
-              disabled={isPending || !isLocationValidValue}
-              className="cursor-pointer text-white bg-primary-500"
-            >
-              {/* Save Address */}
-              {isPending ? "Saving..." : "Save Address"}
-            </Button>
+            </Field>
 
           </div>
-        </DialogContent>
+
+        </form>
+        {/* Sticky Footer */}
+
+        <div className="flex justify-end gap-3 border-t bg-white px-6 py-4">
+
+          <Button
+            type="button"
+            variant="outline"
+            disabled={isPending}
+            onClick={() => setOpen(false)}
+            className="cursor-pointer"
+          >
+            Cancel
+          </Button>
+
+          <Button
+            onClick={handleSubmit(onSubmit)}
+            disabled={isPending || !isLocationValidValue}
+            className="cursor-pointer text-white bg-primary-500"
+          >
+            {/* Save Address */}
+            {isPending ? "Saving..." : "Save Address"}
+          </Button>
+
+        </div>
       </DialogContent>
 
     </Dialog>
