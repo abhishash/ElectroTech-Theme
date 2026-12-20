@@ -149,7 +149,7 @@ export function ProductCard({
   };
   return (
     <div
-      className={`group flex h-full w-36 shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow md:w-48 ${isOutOfStock
+      className={`group flex h-full w-42 shrink-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow md:w-48 ${isOutOfStock
         ? "opacity-60 cursor-not-allowed pointer-events-none"
         : "hover:shadow-md"
         }`}
