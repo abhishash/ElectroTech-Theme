@@ -24,7 +24,7 @@ export function OrdersContent() {
         token: session?.user?.accessToken
       }),
   });
-  const orders = data?.data;
+  const orders = data?.data ?? [];
   return (
     <div className="w-full mx-auto">
       {/* Header */}
