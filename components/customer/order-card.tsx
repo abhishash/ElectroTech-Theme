@@ -1,118 +1,73 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { ChevronRight, Check, Star, DownloadIcon } from 'lucide-react'
-import Image from 'next/image'
-import { OrderProducts } from '@/lib/types'
-import { encodeId, formatIndianDateTime, formatPrice } from '@/lib/utils'
-import { isArray } from '@/lib/type-guards'
-import { imageBaseUrl } from '@/lib/constants'
-import ReviewModal from '../orders/pop-up/review-modal'
-import Link from 'next/link'
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Check, Download, Package, Star } from "lucide-react";
 
-export function OrderCard({ order, refetch }: { order: OrderProducts, refetch: () => void }) {
-  const [imageError, setImageError] = useState<{ [key: number]: boolean }>({})
-  const [open, setOpen] = useState(false);
-  const [orderId, setOrderId] = useState<number | null>(null);
+import { Button } from "@/components/ui/button";
+import { OrderProducts } from "@/lib/types";
+import { encodeId, formatIndianDateTime, formatPrice } from "@/lib/utils";
+import { isArray } from "@/lib/type-guards";
+import ReviewModal from "@/components/orders/pop-up/review-modal";
+import InvoiceModal from "@/components/orders/pop-up/invoice-modal";
 
-  const handleImageError = (itemId: number) => {
-    setImageError((prev) => ({ ...prev, [itemId]: true }))
-  }
+export function OrderCard({ order, refetch }: { order: OrderProducts; refetch: () => void }) {
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
+  const products = isArray(order.products) ? order.products : [];
+  const status = order.status || "Order placed";
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
-      {
-        isArray(order.products) ? <div className="px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2 overflow-x-auto pb-2">
-            {order.products.slice(0, 12).map((item) => (
-              <div
-                key={item.id}
-                className="flex-shrink-0 w-20 h-20 rounded-lg bg-gray-100 overflow-hidden"
-              >
-                {!imageError[item.id] ? (
-                  <Image
-                    src={`${imageBaseUrl}${item?.image}`}
-                    alt={item?.name}
-                    height={120}
-                    width={120}
-                    className="w-full h-full object-cover"
-                    onError={() => handleImageError(item.id)}
-                    crossOrigin="anonymous"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                    <span className="text-xs text-gray-400">No image</span>
-                  </div>
-                )}
-              </div>
-            ))}
-            {order?.products?.length > 12 && (
-              <div className="flex-shrink-0 w-20 h-20 rounded-lg bg-gray-200 flex items-center justify-center">
-                <span className="text-xs font-medium text-gray-600">+{order.products.length - 12}</span>
-              </div>
-            )}
+    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:border-primary-500/25 hover:shadow-md hover:shadow-primary-900/[0.04]">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-5">
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-900"><Package className="h-5 w-5" /></span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-bold text-slate-900">Order #{order.order_no}</p>
+            <p className="mt-1 text-xs text-slate-500">{formatIndianDateTime(order.created_at)}</p>
           </div>
-        </div> : null
-      }
-
-
-      {/* Order Details */}
-      <div className="px-6 py-4 space-y-3">
-        {/* Status */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-green-100">
-              <Check size={14} className="text-green-700" />
-            </span>
-            <span className="font-semibold text-foreground">{order.status}</span>
-          </div>
-          <button onClick={() => {
-            setOpen(true);
-            setOrderId(order?.id);
-          }} className='text-sm p-1 cursor-pointer' ><DownloadIcon className='size-4' /></button>
         </div>
-
-        {/* Date */}
-        <p className="text-sm text-gray-500">{formatIndianDateTime(order?.created_at)}</p>
-
-        {/* Rating */}
-        <div className="flex gap-1">
-          <div className="flex flex-col gap-0.5">
-            <div className='flex gap-0.5 items-center'>
-              {order.order_rating ? <span className="text-sm text-gray-600"> Your delivery experience rating:</span> :
-                <ReviewModal orderId={order?.id} refetch={refetch} />
-              }
-
-              {Array.from({ length: order.order_rating?.rating }).map((_, i) => (
-                // <span key={i} className="text-green-700">★</span>
-                <Star
-                  key={i}
-                  size={16}
-                  className={`cursor-pointer ${i <= order.order_rating?.rating
-                    ? "fill-green-700 text-green-700"
-                    : "text-gray-300"
-                    }`}
-                />
-              ))}
-            </div>
-            {
-              order?.order_rating?.review &&
-              <p className='text-sm text-green-600'>{order?.order_rating?.review}</p>
-            }
-          </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold capitalize text-emerald-800">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100"><Check className="h-3 w-3" /></span>
+            {status}
+          </span>
+          <Button type="button" variant="outline" size="sm" onClick={() => setInvoiceOpen(true)} className="h-8 gap-1.5 rounded-lg border-slate-200 px-2.5 text-xs text-slate-600 hover:border-primary-500/30 hover:text-primary-900">
+            <Download className="h-3.5 w-3.5" /> Invoice
+          </Button>
         </div>
       </div>
 
-      {/* Footer */}
-      <Link href={`/customer/orders/${encodeId(order?.id)}`} aria-label={`order-details-${order.id}`} >
-        <div className="px-6 py-2 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-          <div className='space-x-1.5'>
-            <span className="font-semibold text-lg text-green-700">{formatPrice(order?.final_amount, "INR")}</span>
-            <span className="text-sm text-slate-500 line-through">{formatPrice(order?.total_amount, "INR")}</span>
+      <div className="px-4 py-4 sm:px-5">
+        {products.length ? (
+          <div className="flex flex-wrap gap-2">
+            {products.slice(0, 3).map((product) => (
+              <span key={product.id} className="inline-flex max-w-full items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-medium text-slate-700">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white text-primary-500 shadow-sm"><Package className="h-3.5 w-3.5" /></span>
+                <span className="max-w-[180px] truncate">{product.name}</span>
+              </span>
+            ))}
+            {products.length > 3 && <span className="inline-flex items-center rounded-xl bg-primary-500/5 px-3 py-2 text-xs font-semibold text-primary-900">+{products.length - 3} more</span>}
           </div>
-          <ChevronRight size={20} className="text-green-700" />
+        ) : (
+          <p className="text-sm text-slate-500">Order items and details are available in the order view.</p>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-3 border-t border-slate-100 bg-slate-50/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex items-center gap-3">
+          <p className="text-lg font-bold text-slate-900">{formatPrice(order.final_amount, "INR")}</p>
+          {Number(order.total_amount) > Number(order.final_amount) && <p className="text-xs text-slate-400 line-through">{formatPrice(order.total_amount, "INR")}</p>}
         </div>
-      </Link>
-    </div>
-  )
+        <div className="flex flex-wrap items-center gap-2">
+          {order.order_rating?.rating ? (
+            <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-2 text-xs font-semibold text-amber-800"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" /> Rated {order.order_rating.rating}/5</span>
+          ) : <ReviewModal orderId={order.id} refetch={refetch} />}
+          <Link href={`/customer/orders/${encodeId(order.id)}`} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-primary-500 px-3 text-xs font-semibold text-white transition hover:brightness-95">
+            Order details <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+      {invoiceOpen && <InvoiceModal orderId={String(order.id)} isOpen={invoiceOpen} onClose={() => setInvoiceOpen(false)} />}
+    </article>
+  );
 }

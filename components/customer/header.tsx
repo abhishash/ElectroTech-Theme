@@ -1,79 +1,32 @@
 "use client";
 
-import { User } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import Cart from "../elements/cart";
-import { SearchBar } from "../layout/Search-bar";
 import Image from "next/image";
+import { UserRound } from "lucide-react";
+
+import Cart from "@/components/elements/cart";
+import { SearchBar } from "@/components/layout/Search-bar";
 
 export function Header() {
-  const [showSearch, setShowSearch] = useState(true);
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const shouldShow = currentScrollY <= 80 || currentScrollY < lastScrollY;
-          setShowSearch(shouldShow);
-          lastScrollY = currentScrollY;
-          ticking = false;
-        });
-
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <header className="border-b bg-white">
-      <div className="fixed left-0 right-0 top-0 z-50 bg-white shadow-md transition-all duration-300">
-        <div className="container mx-auto px-4 lg:px-12 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Link
-                href="/"
-                className="text-xl font-semibold text-primary-500 md:text-2xl"
-              >
-                <Image src={"/logo.jpeg"} alt="electroxtech-logo" width={180} height={100} />
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div
-                className={`hidden w-[400px] transition-all duration-300 ease-in-out md:block ${
-                  showSearch
-                    ? "max-h-12 translate-y-0 opacity-100"
-                    : "pointer-events-none max-h-0 -translate-y-2 opacity-0"
-                }`}
-              >
-                <SearchBar placeholder="Search products..." />
-              </div>
-              <Link href="/customer/profile">
-                <User className="h-5 w-5 text-gray-600 hover:text-black" />
-              </Link>
-              <Cart />
-            </div>
-          </div>
-
-          <div
-            className={`mt-3 overflow-hidden transition-all duration-300 ease-in-out md:hidden ${
-              showSearch
-                ? "max-h-12 translate-y-0 opacity-100"
-                : "pointer-events-none max-h-0 -translate-y-2 opacity-0"
-            }`}
-          >
+    <header className="relative z-30  shrink-0 border-b border-slate-200/80 bg-white shadow-sm">
+      <div className="mx-auto max-w-7xl px-4 py-3 lg:px-8">
+        <div className="flex items-center justify-between gap-4">
+          <Link href="/" aria-label="Go to home" className="shrink-0">
+            <Image src="/logo.jpeg" alt="Heaven Kart" width={150} height={56} priority className="h-10 w-auto object-contain sm:h-11" />
+          </Link>
+          <div className="hidden min-w-0 max-w-xl flex-1 md:block">
             <SearchBar placeholder="Search products..." />
           </div>
+          <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <Link href="/customer/profile" aria-label="Your profile" className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-primary-500/10 hover:text-primary-900">
+              <UserRound className="h-5 w-5" />
+            </Link>
+            <Cart />
+          </div>
+        </div>
+        <div className="mt-3 md:hidden">
+          <SearchBar placeholder="Search products..." />
         </div>
       </div>
     </header>

@@ -1,9 +1,27 @@
 'use client';
 
-import React from "react"
-import { useState } from 'react'
-import { Check, MapPin, CreditCard, Package, ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useSession } from "next-auth/react";
+import { useDispatch, useSelector } from "react-redux";
+import { ArrowLeft, Check, CreditCard, Loader2, MapPin, Package, ShoppingCart } from "lucide-react";
+import { toast } from "sonner";
+
+import { Button } from "@/components/ui/button";
+import RazorpayCheckout from "@/components/checkout/RazorpayCheckout";
+import { ShippingAddress } from "@/components/checkout/shipping-address";
+import { useUpdatePaymentStatusMutation } from "@/redux/services/order-api";
+import { clearCart } from "@/redux/slices/cartSlice";
+import { RootState } from "@/redux/store";
+import { imageBaseUrl } from "@/lib/constants";
+import { fetchHandler } from "@/lib/fetch-handler";
+import { isArray } from "@/lib/type-guards";
+import { encodeId, formatPrice } from "@/lib/utils";
+import { PaymentMethodsResponse } from "@/types/order";
+import PaymentMethodSelector from "./PaymentMethodSelector";
 
 interface Step {
     id: number
@@ -33,31 +51,20 @@ const steps: Step[] = [
     },
 ]
 
-import { ShippingAddress } from "@/components/checkout/shipping-address"
-import { PaymentMethod } from "@/lib/types"
-import { fetchHandler } from "@/lib/fetch-handler"
-import { useMutation, useQuery } from "@tanstack/react-query"
-import { useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
-import { encodeId, formatPrice } from "@/lib/utils"
-import Link from "next/link"
-import Image from "next/image"
-import { useSelector } from "react-redux"
-import { isArray } from "@/lib/type-guards"
-import { imageBaseUrl } from "@/lib/constants"
-import { PaymentMethodsResponse } from "@/types/order"
-import PaymentMethodSelector from "./PaymentMethodSelector"
-import { RootState } from "@/redux/store"
-import { toast } from "sonner"
-
 export function CheckoutStepper() {
     const [currentStep, setCurrentStep] = useState(1);
     const [completedSteps, setCompletedSteps] = useState<number[]>([]);
     const [paymentMethod, setPaymentMethod] = useState<string>("");
     const [isPlacingOrder, setIsPlacingOrder] = useState(false);
+    const dispatch = useDispatch();
 
-    const { items: cartItems = [],
-        totalPrice, delhiveryCharge, handlingFees
+    const {
+        items: cartItems,
+        totalPrice,
+        delhiveryCharge,
+        handlingFees,
+        loading: isCartLoading,
+        initialized: isCartInitialized,
     } = useSelector((state: RootState) => state.cart);
 
     const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -67,7 +74,7 @@ export function CheckoutStepper() {
 
     const { data: session } = useSession();
 
-    const { data, mutateAsync, isPending } = useMutation({
+    const { mutateAsync, isPending } = useMutation({
         mutationFn: (body: any) =>
             fetchHandler({
                 endpoint: "orders",
@@ -91,41 +98,136 @@ export function CheckoutStepper() {
 
     const paymentMethods = payments?.data || [];
 
+    /*
+  * =========================================
+  * PAYMENT METHOD
+  * =========================================
+  */
+
+    const normalizedMethod =
+        paymentMethod?.trim().toLowerCase() || "";
+
+    const isCOD = normalizedMethod === "cod" || normalizedMethod.includes("cash");
+
+
+    const isRazorpay = normalizedMethod !== "" && !isCOD
+    // console.log("--0--", isRazorpay)
+
+
+
+    /*
+* =========================================
+* RAZORPAY
+* =========================================
+*/
+
+    const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+
+    const handleRazorpaySuccess = async (data: {
+        payment_id: string;
+        razorpay_order_id: string;
+        order_id: string;
+        status: "success";
+    }) => {
+
+        try {
+            setIsPlacingOrder(true);
+
+            await updatePaymentStatus({
+                payment_id: data.payment_id,
+                order_id: data.order_id,
+                status: data.status,
+            }).unwrap();
+
+
+            router.push(`/success/${encodeId(Number(data.order_id))}`);
+        } catch (error) {
+            try {
+                await updatePaymentStatus({
+                    payment_id: data.payment_id,
+                    order_id: data.order_id,
+                    status: "failed",
+                }).unwrap();
+            } catch (statusError) {
+                console.error("Failed to save the failed payment status:", statusError);
+            }
+
+            router.push(`/failed/${encodeId(Number(data.order_id))}`);
+            const message =
+                error instanceof Error
+                    ? error.message
+                    : "Failed to update payment status";
+
+            toast.error(message);
+
+            setIsPlacingOrder(false);
+        } finally {
+            dispatch(clearCart());
+            setIsPlacingOrder(false);
+        }
+    };
+
+    const handleRazorpayError = (error: string, orderId?: string) => {
+        console.error("Razorpay error:", error);
+        toast.error(error);
+        if (orderId) {
+            dispatch(clearCart());
+            router.push(`/failed/${encodeId(Number(orderId))}`);
+        }
+    };
+
+    const placeOrder = async (
+        paymentMethodName: string,
+        details: {
+            cardNumber?: string;
+            paymentId?: string;
+        } = {}
+    ) => {
+        const response = await mutateAsync({
+            order_type: "delivery",
+            payment_method: paymentMethodName,
+            card_number: details.cardNumber,
+            payment_id: details.paymentId,
+        });
+
+        if (!response?.order_no) {
+            throw new Error(
+                response?.message || "Failed to place order"
+            );
+        }
+
+        return response.order_no as string;
+    };
 
 
     const router = useRouter();
 
-    const handleNext = (step: number) => {
-
-        if (currentStep < steps.length - 1) {
-            setCompletedSteps([...completedSteps, currentStep])
-            setCurrentStep(currentStep + 1)
+    const handleNext = () => {
+        if (currentStep === 2 && !paymentMethod) {
+            toast.error("Please select a payment method to continue.");
+            return;
         }
-        if (step === 2) {
-            setIsPlacingOrder(true);
-            mutateAsync({
-                order_type: "delivery",
-                payment_method: paymentMethod
-            })
-                .then((res) => {
-                    if (res?.status) {
-                        setTimeout(() => {
-                            router?.push(`/success/${encodeId(res?.order_no)}`);
-                        }, 100);
-                    } else {
-                        toast.error(res?.message || "Error placing order");
-                    }
-                })
-                .catch((error) => {
-                    const message =
-                        error instanceof Error ? error.message : "Error placing order";
-
-                    toast.error(message);
-                }).finally(() => {
-                    setIsPlacingOrder(false);
-                })
+        if (currentStep < steps.length) {
+            setCompletedSteps((previous) => [...new Set([...previous, currentStep])]);
+            setCurrentStep((step) => step + 1);
         }
+    };
 
+    const handlePlaceOrder = async () => {
+        if (!paymentMethod) {
+            toast.error("Please select a payment method.");
+            setCurrentStep(2);
+            return;
+        }
+        setIsPlacingOrder(true);
+        try {
+            const orderNo = await placeOrder(paymentMethod);
+            dispatch(clearCart());
+            router.push(`/success/${encodeId(Number(orderNo))}`);
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Error placing order");
+            setIsPlacingOrder(false);
+        }
     }
 
     const handlePrevious = () => {
@@ -146,6 +248,32 @@ export function CheckoutStepper() {
     const isStepAccessible = (stepId: number) =>
         isStepCompleted(stepId) || isStepCurrent(stepId) || stepId < currentStep
 
+    if (isCartLoading || !isCartInitialized) {
+        return (
+            <div className="min-h-[60vh] bg-gray-50 px-4 py-16">
+                <div className="mx-auto flex max-w-5xl flex-col gap-6 animate-pulse">
+                    <div className="h-7 w-44 rounded bg-gray-200" />
+                    <div className="grid gap-8 lg:grid-cols-5">
+                        <div className="space-y-5 rounded-xl border bg-white p-6 lg:col-span-3">
+                            <div className="h-8 w-2/3 rounded bg-gray-200" />
+                            <div className="h-24 rounded bg-gray-100" />
+                            <div className="h-24 rounded bg-gray-100" />
+                        </div>
+                        <div className="space-y-4 rounded-xl border bg-white p-6 lg:col-span-2">
+                            <div className="h-7 w-1/2 rounded bg-gray-200" />
+                            <div className="h-16 rounded bg-gray-100" />
+                            <div className="h-16 rounded bg-gray-100" />
+                        </div>
+                    </div>
+                </div>
+                <p className="mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Loading your checkout…
+                </p>
+            </div>
+        );
+    }
+
     if (isPlacingOrder) {
         return (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm">
@@ -159,9 +287,20 @@ export function CheckoutStepper() {
         );
     }
 
-    if (!isArray(cartItems)) {
-        return ("Empty KART"
-            // <EmptyCart /> 
+    if (!isArray(cartItems) || cartItems.length === 0) {
+        return (
+            <section className="flex min-h-[60vh] items-center justify-center bg-gray-50 px-4 py-12">
+                <div className="max-w-md rounded-2xl border bg-white p-8 text-center shadow-sm">
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
+                        <ShoppingCart className="h-7 w-7" />
+                    </div>
+                    <h1 className="text-xl font-semibold text-gray-900">Your cart is empty</h1>
+                    <p className="mt-2 text-sm text-gray-500">Add an item to your cart to continue to checkout.</p>
+                    <Link href="/" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-500 px-5 py-3 font-medium text-white hover:bg-primary-500/90">
+                        <ArrowLeft className="h-4 w-4" /> Continue shopping
+                    </Link>
+                </div>
+            </section>
         );
     }
 
@@ -259,7 +398,24 @@ export function CheckoutStepper() {
                                     </div>
                                 )}
 
-                                {/* Step 3 - Review */}
+                                {currentStep === 3 && isRazorpay && (
+                                    <RazorpayCheckout
+                                        amount={total}
+                                        customerEmail={session?.user?.email ?? "customer@example.com"}
+                                        customerName={session?.user?.name ?? "Customer"}
+                                        disabled={isPlacingOrder || isPending}
+                                        onSuccess={handleRazorpaySuccess}
+                                        onError={handleRazorpayError}
+                                        paymentMethod={paymentMethod}
+                                        placeOrder={placeOrder}
+                                    />
+                                )}
+
+                                {currentStep === 3 && isCOD && (
+                                    <p className="mt-6 text-sm text-muted-foreground">
+                                        Your order will be paid for on delivery.
+                                    </p>
+                                )}
 
                                 {/* Navigation Buttons */}
                                 <div className="flex justify-between mt-10 pt-6 border-t border-gray-200">
@@ -272,17 +428,25 @@ export function CheckoutStepper() {
                                         Previous
                                     </Button>
 
-                                    <Button
-                                        onClick={() => handleNext(currentStep)}
-                                        className="min-w-32 bg-primary-500 cursor-pointer hover:bg-primary-500/90 text-white"
-                                    >
-                                        {currentStep === steps.length - 1 ? 'Place Order' : 'Next'}
-                                    </Button>
+                                    {currentStep === 3 && isCOD ? (
+                                        <Button
+                                            onClick={handlePlaceOrder}
+                                            disabled={isPending || isPlacingOrder}
+                                            className="min-w-32 bg-primary-500 cursor-pointer hover:bg-primary-500/90 text-white"
+                                        >
+                                            {isPending || isPlacingOrder ? "Placing order..." : "Place Order"}
+                                        </Button>
+                                    ) : currentStep < 3 ? (
+                                        <Button
+                                            onClick={handleNext}
+                                            className="min-w-32 bg-primary-500 cursor-pointer hover:bg-primary-500/90 text-white"
+                                        >
+                                            Next
+                                        </Button>
+                                    ) : null}
                                 </div>
                             </div>
-
                         </div>
-
                     </div>
 
                     {/* Right Column - Cart Summary */}

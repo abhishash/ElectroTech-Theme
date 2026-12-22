@@ -34,6 +34,7 @@ import { isLocationValid } from './update-address-modal'
 interface AddAddressModalProps {
   refetch: () => void
   isCheckout?: boolean
+  triggerClassName?: string
 }
 
 type AddressFormValues = {
@@ -47,7 +48,7 @@ type AddressFormValues = {
   is_default?: boolean
 }
 
-export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModalProps) {
+export function AddAddressModal({ refetch, isCheckout = false, triggerClassName }: AddAddressModalProps) {
   const [open, setOpen] = useState(false)
   const { register, control, watch, handleSubmit, setValue } =
     useForm<AddressFormValues>({
@@ -123,11 +124,11 @@ export function AddAddressModal({ refetch, isCheckout = false }: AddAddressModal
         ) : (
           <DialogTrigger
             asChild
-            className="bg-primary-500 sticky top-0 px-2 rounded-none border-b border-primary-500 py-2 shadow-sm z-10"
+            className={triggerClassName ?? "bg-primary-500 sticky top-0 px-2 rounded-none border-b border-primary-500 py-2 shadow-sm z-10"}
           >
             <Button
               variant="default"
-              className="w-full py-6! text-white cursor-pointer  flex items-center justify-between font-semibold"
+              className={triggerClassName ?? "w-full py-6! text-white cursor-pointer flex items-center justify-between font-semibold"}
             >
               <span className="flex items-center gap-2">
                 <Plus size={20} />

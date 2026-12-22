@@ -82,6 +82,11 @@ const cartSlice = createSlice({
       state.loading = action.payload;
     },
 
+    initializeCart(state) {
+      state.initialized = true;
+      state.loading = false;
+    },
+
     addToCart: (state, action: PayloadAction<CartItemPayload>) => {
       const existIndex = state.items.findIndex(
         (item) =>
@@ -150,7 +155,7 @@ const cartSlice = createSlice({
       state.totalPrice = 0;
       state.totalOriginalPrice = 0;
       state.loading = false;
-      state.initialized = false;
+      state.initialized = true;
     },
   },
 
@@ -174,6 +179,7 @@ const cartSlice = createSlice({
       })
       .addCase(fetchCart.rejected, (state) => {
         state.loading = false;
+        state.initialized = true;
       });
   },
 });
@@ -185,6 +191,7 @@ export const {
   clearCart,
   setCart,
   setCartLoading,
+  initializeCart,
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

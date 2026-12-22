@@ -4,6 +4,18 @@ import { Order, OrderDetailsResponse } from "@/types/service/order.types";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { getSession } from "next-auth/react";
 
+interface UpdatePaymentStatusPayload {
+    payment_id: string;
+    order_id: string;
+    status: "success" | "failed";
+  }
+  
+  interface UpdatePaymentStatusResponse {
+    success: boolean;
+    message: string;
+    data?: any;
+  }
+  
 const APIENDPOINT = process.env.API_ENDPOINT;
 
 export const ordersApi = createApi({
@@ -33,6 +45,17 @@ export const ordersApi = createApi({
             transformResponse: (response: InvoiceResponse) => response.data,
         }),
 
+        updatePaymentStatus: builder.mutation<
+            UpdatePaymentStatusResponse,
+            UpdatePaymentStatusPayload
+        >({
+            query: (body) => ({
+                url: "orders/success",
+                method: "POST",
+                body,
+            }),
+        }),
+
 
     }),
 });
@@ -40,5 +63,6 @@ export const ordersApi = createApi({
 
 export const {
     useGetOrdersDetailsQuery,
-    useGetInvoiceDetailsQuery
+    useGetInvoiceDetailsQuery,
+    useUpdatePaymentStatusMutation
 } = ordersApi;

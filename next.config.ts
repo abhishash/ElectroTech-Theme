@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**", // Allows any pathname
       },
+      {
+        protocol: 'https',
+        hostname: 'kart.heavenkart.online',
+      },
     ],
   },
   env: {

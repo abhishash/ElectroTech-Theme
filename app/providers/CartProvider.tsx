@@ -1,34 +1,27 @@
 "use client";
 
 import { ReactNode, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useSession } from "next-auth/react";
-import { isObject } from "framer-motion";
-import { RootState } from "@/redux/store";
-import { fetchCart } from "@/redux/slices/cartSlice";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchCart, initializeCart } from "@/redux/slices/cartSlice";
+import { AppDispatch, RootState } from "@/redux/store";
 
-export default function CartProvider({ children, session }: { children: ReactNode, session: any }) {
-  const dispatch = useDispatch();
-  const initialized = useSelector(
-    (state: RootState) => state.cart.initialized
-  );
+export default function CartProvider({ children }: { children: ReactNode }) {
+  const dispatch = useDispatch<AppDispatch>();
+  const { data: session, status } = useSession();
+  const { initialized, loading } = useSelector((state: RootState) => state.cart);
 
   useEffect(() => {
-    if (!initialized) {
-      if (isObject(session?.user)) {
-        dispatch(fetchCart(session?.user?.accessToken) as any); // ✅ only once
-      } else {
-        dispatch({
-          items: [],
-          totalAmount: 0,
-          totalPrice: 0,
-          loading: false,
-          initialized: false,
-          type: ""
-        });
-      }
+    if (initialized || loading || status === "loading") return;
+
+    const accessToken = session?.user?.accessToken;
+    if (status === "authenticated" && accessToken) {
+      dispatch(fetchCart(accessToken));
+      return;
     }
-  }, [initialized, dispatch]);
+
+    dispatch(initializeCart());
+  }, [dispatch, initialized, loading, session?.user?.accessToken, status]);
 
   return children;
 }
