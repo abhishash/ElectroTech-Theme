@@ -19,7 +19,7 @@ import { RootState } from "@/redux/store";
 import { imageBaseUrl } from "@/lib/constants";
 import { fetchHandler } from "@/lib/fetch-handler";
 import { isArray } from "@/lib/type-guards";
-import { encodeId, formatPrice } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 import { PaymentMethodsResponse } from "@/types/order";
 import PaymentMethodSelector from "./PaymentMethodSelector";
 
@@ -74,8 +74,16 @@ export function CheckoutStepper() {
 
     const { data: session } = useSession();
 
-    const { mutateAsync, isPending } = useMutation({
-        mutationFn: (body: any) =>
+    type PlaceOrderPayload = {
+        order_type: "delivery";
+        payment_method: string;
+        card_number?: string;
+        payment_id?: string;
+    };
+    type PlaceOrderResponse = { order_no?: number | string; message?: string };
+
+    const { mutateAsync, isPending } = useMutation<PlaceOrderResponse, Error, PlaceOrderPayload>({
+        mutationFn: (body) =>
             fetchHandler({
                 endpoint: "orders",
                 method: "POST",
@@ -111,7 +119,6 @@ export function CheckoutStepper() {
 
 
     const isRazorpay = normalizedMethod !== "" && !isCOD
-    // console.log("--0--", isRazorpay)
 
 
 
@@ -122,6 +129,22 @@ export function CheckoutStepper() {
 */
 
     const [updatePaymentStatus] = useUpdatePaymentStatusMutation();
+
+
+    // Written code for clear cart;
+    const clearCustomerCart = async () => {
+        try {
+            await fetchHandler({
+                endpoint: "cart/clear",
+                method: "DELETE",
+                token: session?.user?.accessToken,
+            });
+        } catch (error) {
+            console.error("Failed to clear the saved cart after order completion:", error);
+        } finally {
+            dispatch(clearCart());
+        }
+    };
 
     const handleRazorpaySuccess = async (data: {
         payment_id: string;
@@ -138,9 +161,7 @@ export function CheckoutStepper() {
                 order_id: data.order_id,
                 status: data.status,
             }).unwrap();
-
-
-            router.push(`/success/${encodeId(Number(data.order_id))}`);
+            router.push(`/success/${data.order_id}`);
         } catch (error) {
             try {
                 await updatePaymentStatus({
@@ -152,18 +173,15 @@ export function CheckoutStepper() {
                 console.error("Failed to save the failed payment status:", statusError);
             }
 
-            router.push(`/failed/${encodeId(Number(data.order_id))}`);
+            router.push(`/success/${data.order_id}?payment=failed`);
             const message =
                 error instanceof Error
                     ? error.message
                     : "Failed to update payment status";
 
             toast.error(message);
-
-            setIsPlacingOrder(false);
         } finally {
-            dispatch(clearCart());
-            setIsPlacingOrder(false);
+            await clearCustomerCart();
         }
     };
 
@@ -171,8 +189,8 @@ export function CheckoutStepper() {
         console.error("Razorpay error:", error);
         toast.error(error);
         if (orderId) {
-            dispatch(clearCart());
-            router.push(`/failed/${encodeId(Number(orderId))}`);
+            setIsPlacingOrder(true);
+            router.push(`/success/${orderId}?payment=failed`);
         }
     };
 
@@ -196,7 +214,11 @@ export function CheckoutStepper() {
             );
         }
 
-        return response.order_no as string;
+        const orderNo = String(response.order_no ?? "").trim();
+        if (!orderNo) {
+            throw new Error("The server returned an invalid order ID.");
+        }
+        return orderNo;
     };
 
 
@@ -222,8 +244,8 @@ export function CheckoutStepper() {
         setIsPlacingOrder(true);
         try {
             const orderNo = await placeOrder(paymentMethod);
-            dispatch(clearCart());
-            router.push(`/success/${encodeId(Number(orderNo))}`);
+            await clearCustomerCart();
+            router.push(`/success/${orderNo}`);
         } catch (error) {
             toast.error(error instanceof Error ? error.message : "Error placing order");
             setIsPlacingOrder(false);
@@ -513,8 +535,6 @@ export function CheckoutStepper() {
                         </div>
                     </div>
                 </div>
-
-
             </div>
         </div >
     )

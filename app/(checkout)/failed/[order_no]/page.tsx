@@ -14,6 +14,7 @@ type Props = { params: Promise<{ order_no: string }> };
 export default async function PaymentFailedPage({ params }: Props) {
   const { order_no } = await params;
   let orderNumber = order_no;
+  console.log(orderNumber, "--0--");
   try {
     orderNumber = decodeId(decodeURIComponent(order_no));
   } catch {
@@ -56,7 +57,7 @@ export default async function PaymentFailedPage({ params }: Props) {
 
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <Button asChild className="h-11 rounded-xl bg-primary-500 font-semibold text-white hover:brightness-95">
-              <Link href={`/customer/orders/${encodeURIComponent(order_no)}`}><PackageSearch className="mr-2 h-4 w-4" /> Check order status</Link>
+              <Link href={`/customer/orders/${encodeURI(encodeURIComponent(order_no))}`}><PackageSearch className="mr-2 h-4 w-4" /> Check order status</Link>
             </Button>
             <Button asChild variant="outline" className="h-11 rounded-xl border-slate-200 font-semibold text-slate-700 hover:border-primary-500/30 hover:bg-primary-500/[0.035]">
               <Link href="/customer/support"><CircleHelp className="mr-2 h-4 w-4 text-primary-500" /> Get help</Link>

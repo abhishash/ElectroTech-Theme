@@ -18,7 +18,7 @@ interface RazorpayCheckoutProps {
   }) => void;
   onError: (error: string, orderId?: string) => void;
   paymentMethod: string;
-  placeOrder: any;
+  placeOrder: (paymentMethod: string) => Promise<string>;
 }
 
 export default function RazorpayCheckout({
@@ -36,7 +36,7 @@ export default function RazorpayCheckout({
   const [error, setError] = useState<string | null>(null);
   const scriptLoaded = useRef(false);
   const scriptPromise = useRef<Promise<void> | null>(null);
-  const preparePromise = useRef<Promise<{ instance: any; orderNo: string }> | null>(null);
+  const preparePromise = useRef<Promise<{ instance: any; orderId: string }> | null>(null);
   const razorpayRef = useRef<any>(null);
 
   const loadRazorpay = () => {
@@ -96,9 +96,9 @@ export default function RazorpayCheckout({
       await loadRazorpay();
       if (!window.Razorpay) throw new Error("Razorpay could not be loaded. Please refresh and try again.");
 
-      const orderNo = await placeOrder(paymentMethod);
+      const orderId = await placeOrder(paymentMethod);
 
-      const orderResponse = await createRazorpayOrder({ amount, orderId: orderNo, customerEmail, customerName });
+      const orderResponse = await createRazorpayOrder({ amount, orderId, customerEmail, customerName });
       if (!orderResponse.success) throw new Error(orderResponse.error || "Failed to create Razorpay order.");
       if (!orderResponse.keyId || !orderResponse.orderId) {
         throw new Error("Razorpay did not return a valid payment order. Please try again.");
@@ -110,7 +110,7 @@ export default function RazorpayCheckout({
         amount: orderResponse.amount,
         currency: orderResponse.currency,
         name: "ElectroXtech",
-        description: `Order #${orderNo}`,
+        description: `Order #${orderId}`,
         prefill: { name: customerName, email: customerEmail },
         handler: async (response: {
           razorpay_payment_id: string;
@@ -127,27 +127,32 @@ export default function RazorpayCheckout({
             onSuccess({
               payment_id: response.razorpay_payment_id,
               razorpay_order_id: response.razorpay_order_id,
-              order_id: orderNo,
+              order_id: orderId,
               status: "success",
             });
           } catch (verificationError) {
             const message = verificationError instanceof Error ? verificationError.message : "Payment verification failed.";
             setError(message);
-            onError(message, orderNo);
+            onError(message, orderId);
           } finally {
             setIsLoading(false);
           }
         },
-        modal: { ondismiss: () => setIsLoading(false) },
+        modal: {
+          ondismiss: () => {
+            setIsLoading(false);
+            onError("Payment was cancelled.", orderId);
+          },
+        },
       });
 
       instance.on("payment.failed", (failure: { error?: { description?: string } }) => {
         const message = failure.error?.description || "Payment failed. Please try again.";
         setError(message);
-        onError(message, orderNo);
+        onError(message, orderId);
         setIsLoading(false);
       });
-      return { instance, orderNo };
+      return { instance, orderId };
     };
 
     if (!preparePromise.current) preparePromise.current = prepareCheckout();
@@ -180,7 +185,13 @@ export default function RazorpayCheckout({
     setIsLoading(true);
     // Call open directly in the click event so browser user-activation rules
     // cannot block the Razorpay checkout after asynchronous setup work.
-    razorpayRef.current.open();
+    try {
+      razorpayRef.current.open();
+    } catch (openError) {
+      const message = openError instanceof Error ? openError.message : "Unable to open the payment window. Please try again.";
+      setError(message);
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -193,7 +204,7 @@ export default function RazorpayCheckout({
 
       <Button
         onClick={handlePayment}
-        // disabled={isLoading || isPreparing || disabled || !paymentMethod}
+        disabled={isLoading || disabled}
         size="lg"
         className="w-full bg-primary-900 text-white hover:opacity-90 font-semibold"
       >

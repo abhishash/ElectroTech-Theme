@@ -3,6 +3,7 @@
 import { ShoppingCart, RefreshCcw, Home } from "lucide-react";
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/constants";
+import Image from "next/image";
 
 export default function GlobalError({
   error,
@@ -24,14 +25,12 @@ export default function GlobalError({
             {/* Logo */}
             <div className="flex justify-center mb-8">
               <div className="flex items-center gap-2 text-3xl font-extrabold">
-                <div className="bg-green-600 text-white p-3 rounded-2xl shadow-lg">
-                  <ShoppingCart size={32} />
-                </div>
-
-                <span className="text-green-600">
-                  Electoxtech
-                </span>
-
+                <Link
+                  href="/"
+                  className="text-xl md:text-2xl font-semibold text-green-600"
+                >
+                  <Image src={"/logo.jpeg"} alt="electroxtech-logo" width={180} height={100} className="h-auto w-[130px] md:w-[180px]" />
+                </Link>
 
 
               </div>
@@ -79,12 +78,12 @@ export default function GlobalError({
                   className="
                     flex items-center justify-center gap-2
                     rounded-xl
-                    bg-green-600
+                    bg-primary-500
                     px-6
-                    py-3
+                    py-3 cursor-pointer
                     text-white
                     font-semibold
-                    hover:bg-green-700
+                    hover:bg-primary-500/90
                     transition
                     shadow-md
                   "
