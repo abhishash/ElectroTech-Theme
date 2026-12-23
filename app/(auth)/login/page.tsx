@@ -21,7 +21,12 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
-  const { register, handleSubmit, formState: { errors } } = useForm<FormValues>();
+  const { register, handleSubmit, formState: { errors } } = useForm<FormValues>({
+    defaultValues: {
+      email: process.env.DEMO_USER,
+      password: process.env.DEMO_PASSWORD,
+    }
+  });
 
   const onSubmit = async (data: FormValues) => {
     setLoading(true);

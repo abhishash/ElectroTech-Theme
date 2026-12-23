@@ -20,7 +20,9 @@ const nextConfig: NextConfig = {
   env: {
     API_ENDPOINT: process.env.API_ENDPOINT,
     ASSET_ENDPOINS: process.env.ASSET_ENDPOINS,
-    NEXTAUTH_URL: process.env.NEXTAUTH_URL
+    NEXTAUTH_URL: process.env.NEXTAUTH_URL,
+    DEMO_USER: process.env.DEMO_USER,
+    DEMO_PASSWORD: process.env.DEMO_PASSWORD
   }
 };
 

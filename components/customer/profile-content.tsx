@@ -139,18 +139,16 @@ export function ProfileContent() {
             <div className="h-[440px] rounded-[28px] bg-slate-200/70" />
           </div>
         ) : (
-          <div className="grid items-start gap-5 lg:grid-cols-[0.9fr_1.4fr]">
-            <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-primary-500 via-primary-500 to-primary-900 p-6 text-white shadow-xl shadow-primary-900/15 sm:p-7">
-              <div className="pointer-events-none absolute -right-16 -top-20 -z-10 h-56 w-56 rounded-full border-[30px] border-white/10" />
-              <div className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+          <div className=" space-y-4">
+            <section className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-primary-500 via-primary-500 to-primary-900 p-4 text-white shadow-xl shadow-primary-900/15 sm:px-7">
               <div className="flex items-center justify-between">
                 <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide backdrop-blur">MEMBER PROFILE</span>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15"><Sparkles className="h-4 w-4" /></span>
               </div>
 
-              <div className="mt-8 flex flex-col items-center text-center">
+              <div className="mt-2 flex flex-col items-center text-center">
                 <div className="relative">
-                  <div className="relative h-32 w-32 overflow-hidden rounded-full border-4 border-white/80 bg-white/20 shadow-xl ring-8 ring-white/10">
+                  <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-white/80 bg-white/20 shadow-xl ring-8 ring-white/10">
                     {profilePreviewUrl ? (
                       <Image src={profilePreviewUrl} alt={`${formData.name || "Your"} profile`} fill sizes="128px" unoptimized className="object-cover" />
                     ) : (

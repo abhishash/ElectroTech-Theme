@@ -11,7 +11,14 @@ import Image from "next/image";
 
 export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open: boolean; setOpen: (open: boolean) => void; onLogin: (data: FieldValues) => void; isLoading: boolean }) {
     const [showPassword, setShowPassword] = useState(false)
-    const { register, handleSubmit } = useForm();
+    const { register, handleSubmit } = useForm(
+        {
+            defaultValues: {
+                email: process.env.DEMO_USER,
+                password: process.env.DEMO_PASSWORD,
+            }
+        }
+    );
 
 
     const onSubmit = (data: FieldValues) => {
@@ -52,8 +59,10 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                                     id="email"
                                     type="email"
                                     placeholder="you@example.com"
+                                    autoFocus={false}
                                     {...register("email", { required: "Email is required" })}
-                                    className="pl-10 bg-background border-muted focus:border-primary h-10"
+                                     className="pl-10 pr-10 focus:placeholder:text-primary-900
+                                      bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! focus:border-primary-500 h-10 text-black!"
                                     required
                                 />
                             </div>
@@ -73,7 +82,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                                     {...register("password", {
                                         required: "Password is required",
                                     })}
-                                    className="pl-10 pr-10 bg-background border-muted focus:border-primary h-10"
+                                    className="pl-10 pr-10 bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! focus:border-primary-500 h-10"
                                     required
                                 />
                                 <button

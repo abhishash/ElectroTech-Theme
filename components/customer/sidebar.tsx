@@ -50,7 +50,6 @@ export function Sidebar() {
     <aside className="w-full">
       <div className="hidden overflow-hidden rounded-[28px] border max-h-[86dvh] border-slate-200 bg-white shadow-sm lg:block">
         <div className="relative isolate overflow-hidden bg-gradient-to-br from-primary-500 to-primary-900 px-5 pb-2 pt-4 text-white">
-          <div className="pointer-events-none absolute -right-12 -top-16 -z-10 h-40 w-40 rounded-full border-[24px] border-white/10" />
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Your account</span>
             <Sparkles className="h-4 w-4 text-white/80" />
