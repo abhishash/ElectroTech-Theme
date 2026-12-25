@@ -168,7 +168,7 @@ export default function RecentlyViewedProducts() {
     );
   }
 
-  if (!isArray(data) || data.length === 0) {
+  if (!isArray(data)) {
     return null;
   }
 
@@ -226,8 +226,7 @@ export default function RecentlyViewedProducts() {
                 onClick={() => scrollToPage(i)}
                 aria-label={`Go to product group ${i + 1}`}
                 aria-current={activePage === i ? "true" : undefined}
-                className={`h-2 rounded-full transition-all ${activePage === i ? "w-8 bg-primary-500" : "w-2 bg-slate-300 hover:bg-slate-400"
-                  }`}
+                className={`h-2 rounded-full transition-all ${activePage === i ? "w-8 bg-primary-500" : "w-2 bg-slate-300 hover:bg-slate-400"}`}
               />
             ))}
           </div>
