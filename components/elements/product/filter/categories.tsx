@@ -6,7 +6,6 @@ import Link from "next/link";
 import { Category } from "../types";
 import { SafeImage } from "../../categories-carousel";
 import { motion, AnimatePresence } from "framer-motion";
-import { isArray } from "@/lib/type-guards";
 
 type Props = {
   categories: Category[];
@@ -30,35 +29,53 @@ export default function Categories({ categories }: Props) {
 
       <div className="max-h-80 space-y-1 overflow-y-auto pr-1">
         {categories?.map((category) => {
-          const isOpen = openCategory === category.url;
+          const subcategories = Array.isArray(category.subcategories) ? category.subcategories : [];
+          const hasSubcategories = subcategories.length > 0;
+          const isOpen = hasSubcategories && openCategory === category.url;
+
+          const categoryContent = (
+            <>
+              <div className="flex min-w-0 items-center gap-3">
+                <SafeImage
+                  src={category.image}
+                  alt={category.name}
+                  width={32}
+                  height={32}
+                  className="h-8 max-w-8 rounded-md object-cover"
+                />
+                <span className="truncate text-sm font-medium">{category.name}</span>
+              </div>
+              {hasSubcategories && (
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                />
+              )}
+            </>
+          );
 
           return (
             <div key={category.url} className="overflow-hidden rounded-lg">
-              <button
-                type="button"
-                onClick={() => toggleCategory(category.url)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-primary-500/5"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <SafeImage
-                    src={category.image}
-                    alt={category.name}
-                    width={32}
-                    height={32}
-                    className="h-8 max-w-8 rounded-md object-cover"
-                  />
-                  <span className="truncate text-sm font-medium">{category.name}</span>
-                </div>
-                {isArray(category?.subcategories) && (
-                  <ChevronDown
-                    className={`size-4 shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
-                  />
-                )}
-              </button>
+              {hasSubcategories ? (
+                <button
+                  type="button"
+                  onClick={() => toggleCategory(category.url)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-primary-500/5"
+                >
+                  {categoryContent}
+                </button>
+              ) : (
+                <Link
+                  href={`/catalog/${category.url}`}
+                  className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-primary-500/5"
+                >
+                  {categoryContent}
+                </Link>
+              )}
 
               <AnimatePresence initial={false}>
-                {isOpen && (
+                {hasSubcategories && isOpen && (
                   <motion.div
                     key="content"
                     initial={{ height: 0, opacity: 0 }}
@@ -67,7 +84,7 @@ export default function Categories({ categories }: Props) {
                     transition={{ duration: 0.3, ease: "easeInOut" }}
                     className="overflow-hidden pl-10"
                   >
-                    {category?.subcategories?.map((sub) => (
+                    {subcategories.map((sub) => (
                       <Link
                         key={sub.url}
                         href={`/catalog/${sub.url}`}
