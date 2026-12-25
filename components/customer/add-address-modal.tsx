@@ -60,7 +60,7 @@ export function AddAddressModal({ refetch, isCheckout = false, triggerClassName 
         latitude: 0,
         longitude: 0,
         address_type: "Home",
-        is_default: false,
+        is_default: true,
       },
     });
 
@@ -297,10 +297,18 @@ export function AddAddressModal({ refetch, isCheckout = false, triggerClassName 
                 orientation="horizontal"
                 className="items-center"
               >
-                <Checkbox
-                  id="is-default"
-                  {...register("is_default")}
-                  className="
+                <Controller
+                  name="is_default"
+                  control={control}
+                  render={({ field }) => (
+                    <Checkbox
+                      id="is-default"
+                      name={field.name}
+                      ref={field.ref}
+                      checked={field.value}
+                      onBlur={field.onBlur}
+                      onCheckedChange={(checked) => field.onChange(checked === true)}
+                      className="
                   cursor-pointer
                   border-gray-300
                   data-[state=checked]:bg-primary-500
@@ -308,6 +316,8 @@ export function AddAddressModal({ refetch, isCheckout = false, triggerClassName 
                   data-[state=checked]:text-primary-500
                   data-[state=unchecked]:bg-white
                 "
+                    />
+                  )}
                 />
 
                 <FieldLabel
@@ -339,7 +349,7 @@ export function AddAddressModal({ refetch, isCheckout = false, triggerClassName 
             <Button
               onClick={handleSubmit(onSubmit)}
               disabled={isLoading}
-              className="cursor-pointer text-white bg-primary-500"
+              className="cursor-pointer text-white bg-primary-500 hover:bg-primary-500/90"
             >
               {isLoading ? "Saving..." : "Save Address"}
             </Button>
