@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   Headset,
+  Heart,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -24,6 +25,7 @@ const navItems = [
   { href: "/customer", label: "Overview", icon: LayoutDashboard },
   { href: "/customer/profile", label: "Profile", icon: Settings2 },
   { href: "/customer/orders", label: "My orders", icon: Package },
+  { href: "/customer/wishlist", label: "My Wishlist", icon: Heart },
   { href: "/customer/addresses", label: "Addresses", icon: MapPin },
   { href: "/customer/support", label: "Support", icon: Headset },
 ];

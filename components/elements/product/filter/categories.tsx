@@ -20,65 +20,70 @@ export default function Categories({ categories }: Props) {
   };
 
   return (
-    <div className="w-full border-r min-h-[70vh] border-border pr-2 space-y-4">
-      <h2 className="text-lg font-semibold px-3">Categories</h2>
+    <section
+      aria-labelledby="browse-categories-heading"
+      className="w-full rounded-lg border border-border bg-background p-3"
+    >
+      <h2 id="browse-categories-heading" className="mb-2 px-1 text-sm font-semibold text-foreground">
+        Browse categories
+      </h2>
 
-      {categories?.map((category) => {
-        const isOpen = openCategory === category.url;
+      <div className="max-h-80 space-y-1 overflow-y-auto pr-1">
+        {categories?.map((category) => {
+          const isOpen = openCategory === category.url;
 
-        return (
-          <div key={category.url} className=" rounded-lg  overflow-hidden">
-            {/* Category */}
-            <button
-              onClick={() => toggleCategory(category.url)}
-              className="flex items-center justify-between w-full px-3 py-1.5 hover:bg-gray-50"
-            >
-              <div className="flex items-center gap-3">
-                <SafeImage
-                  src={category.image}
-                  alt={category.name}
-                  width={32}
-                  height={32}
-                  className="rounded-md h-8 max-w-8 object-cover"
-                />
-                <span className="text-sm font-medium">{category.name}</span>
-              </div>
-              {
-                isArray(category?.subcategories) ? <ChevronDown
-                  className={`size-4 transition-transform text-gray-600 duration-300 ${isOpen ? "rotate-180" : ""
-                    }`}
-                /> : null
-              }
+          return (
+            <div key={category.url} className="overflow-hidden rounded-lg">
+              <button
+                type="button"
+                onClick={() => toggleCategory(category.url)}
+                aria-expanded={isOpen}
+                className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-2 text-left transition-colors hover:bg-primary-500/5"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <SafeImage
+                    src={category.image}
+                    alt={category.name}
+                    width={32}
+                    height={32}
+                    className="h-8 max-w-8 rounded-md object-cover"
+                  />
+                  <span className="truncate text-sm font-medium">{category.name}</span>
+                </div>
+                {isArray(category?.subcategories) && (
+                  <ChevronDown
+                    className={`size-4 shrink-0 text-muted-foreground transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                  />
+                )}
+              </button>
 
-            </button>
-
-            {/* Animated Subcategories */}
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  key="content"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className=" pl-10 overflow-hidden"
-                >
-                  {category?.subcategories?.map((sub) => (
-                    <Link
-                      key={sub.url}
-                      href={`/catalog/${sub.url}`}
-                      className="flex justify-between px-4 py-1 text-sm hover:bg-gray-50"
-                    >
-                      <span>{sub.name}</span>
-                      <span className="text-gray-500">({sub.products})</span>
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        );
-      })}
-    </div>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="overflow-hidden pl-10"
+                  >
+                    {category?.subcategories?.map((sub) => (
+                      <Link
+                        key={sub.url}
+                        href={`/catalog/${sub.url}`}
+                        className="flex justify-between gap-2 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-primary-500/5 hover:text-primary-900"
+                      >
+                        <span>{sub.name}</span>
+                        <span className="shrink-0 text-muted-foreground">({sub.products})</span>
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

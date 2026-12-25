@@ -61,8 +61,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                                     placeholder="you@example.com"
                                     autoFocus={false}
                                     {...register("email", { required: "Email is required" })}
-                                     className="pl-10 pr-10 focus:placeholder:text-primary-900
-                                      bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! focus:border-primary-500 h-10 text-black!"
+                                    className="pl-10 pr-10 bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! border border-primary-900 border-dashed focus:outline-none h-10 focus-visible:text-primary-900 outline-none focus-visible:border-primary-500"
                                     required
                                 />
                             </div>
@@ -82,7 +81,7 @@ export default function LoginModal({ open, setOpen, onLogin, isLoading }: { open
                                     {...register("password", {
                                         required: "Password is required",
                                     })}
-                                    className="pl-10 pr-10 bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! focus:border-primary-500 h-10"
+                                    className="pl-10 pr-10 bg-primary-500/10 placeholder:text-primary-900! focus:text-primary-900! border border-primary-900 border-dashed focus:outline-none h-10 outline-none focus-visible:border-primary-500"
                                     required
                                 />
                                 <button

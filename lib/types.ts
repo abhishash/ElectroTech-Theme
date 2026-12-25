@@ -117,6 +117,9 @@ export interface ProductDataTypesList {
   status: boolean;
   data: ProductTypes[];
   categories: Category[]
+  min_price?: string | number;
+  max_price?: string | number;
+  has_more?: boolean;
 }
 
 

@@ -1,78 +1,66 @@
-import { isArray } from '@/lib/type-guards'
-import { ProductCard } from '@/components/elements/product-card'
-import { fetchHandler, methods } from '@/lib/fetch-handler'
-import { CategoryResponse, ProductResponse, ProductTypes } from '@/lib/types'
-import { CATALOG_DETAIL, CATEGORIES, PRODUCTS_DETAIL } from '@/lib/constants'
-import Categories from '@/components/elements/product/filter/categories'
-import MobileFilter from '@/components/elements/product/filter/mobile-filter'
-import Link from "next/link";
-import { Sparkles, ShoppingBag } from "lucide-react";
-import { motion } from "framer-motion";
-import EmptyCategory from '@/components/elements/EmptyCategory'
-import { CatalogCarousel } from '@/components/elements/Catalog-carousel'
-import { HeaderMenus } from '@/components/layout/header-menus'
+import { CatalogProductGrid } from "@/components/elements/catalog-product-grid";
+import CatalogPriceFilter from "@/components/elements/product/filter/catalog-price-filter";
+import { CatalogPriceProvider } from "@/components/elements/product/filter/catalog-price-context";
+import Categories from "@/components/elements/product/filter/categories";
+import MobileFilter from "@/components/elements/product/filter/mobile-filter";
+import { BrandLogoInfinite } from "@/components/elements/brand-logo-infinite";
+import { HeaderMenus } from "@/components/layout/header-menus";
+import { CATALOG_DETAIL, CATEGORIES } from "@/lib/constants";
+import { fetchHandler, methods } from "@/lib/fetch-handler";
+import { CategoryResponse, ProductDataTypesList, ProductTypes } from "@/lib/types";
+import { Suspense } from "react";
 
-export type SortOption = 'featured' | 'price-low' | 'price-high' | 'newest' | 'rating';
+export type SortOption = "featured" | "price-low" | "price-high" | "newest" | "rating";
 
-export default async function CatalogPage({ params }: {
+export default async function CatalogPage({
+  params,
+}: {
   params: Promise<{ urlkey: string }>;
 }) {
-
   const { urlkey } = await params;
+  const endpoint = `${CATALOG_DETAIL.endpoint}/${urlkey}`;
 
-  const productResponse = await fetchHandler<ProductResponse>({
-    endpoint: `${CATALOG_DETAIL.endpoint}/${urlkey}`,
-    method: CATALOG_DETAIL?.method as methods,
-  });
-  const categoryHomeResponse = await fetchHandler<CategoryResponse>({
-    ...CATEGORIES as {
-      endpoint: string,
-      method: methods,
-    }
-  });
+  const [productResponse, categoryHomeResponse] = await Promise.all([
+    fetchHandler<ProductDataTypesList>({
+      endpoint,
+      method: CATALOG_DETAIL.method as methods,
+      params: { page: 1 },
+    }),
+    fetchHandler<CategoryResponse>({
+      ...CATEGORIES as { endpoint: string; method: methods },
+    }),
+  ]);
 
   const productList: ProductTypes[] = productResponse?.data ?? [];
-  const categoryResponse = productResponse?.categories;
+  const categoryResponse = productResponse?.categories ?? [];
+  const minPrice = Number(productResponse?.min_price ?? 0);
+  const maxPrice = Number(productResponse?.max_price ?? 10000);
 
-  return (!isArray(productList) ? <EmptyCategory /> :
+  return (
     <>
-      <HeaderMenus isProductPage={true} categories={categoryHomeResponse?.data ?? []} />
-      <div className="flex gap-8">
-        {/* Desktop Category Sidebar */}
-        <aside className="hidden lg:block w-64 shrink-0">
-          <div className="sticky top-16">
-            <Categories categories={categoryResponse} />
-          </div>
-        </aside>
-
-        {/* Products */}
-        <main className="flex-1 min-w-0">
-          {/* Product grid */}
-          {isArray(productList) ? (
-            <>
-              <p className="mb-6 text-sm text-muted-foreground">
-                Showing {productList.length} product
-                {productList.length !== 1 ? 's' : ''}
-              </p>
-
-              <div className="grid gap-4 grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
-                {productList.map((product, index) => (
-                  <ProductCard key={product.url + index} {...product} />
-                ))}
-              </div>
-            </>
-          ) : (
-            <div className="flex h-64 flex-col items-center justify-center rounded-lg border border-border bg-card">
-              <p className="text-lg font-medium">No products found</p>
-              <p className="text-sm text-muted-foreground">
-                Try adjusting your filters
-              </p>
+      <HeaderMenus isProductPage categories={categoryHomeResponse?.data ?? []} />
+      <CatalogPriceProvider minPrice={minPrice} maxPrice={maxPrice}>
+        <div className="mx-auto flex w-full max-w-[1600px] items-start gap-6 px-4 py-5 sm:px-6 lg:gap-8 lg:px-8">
+          <aside aria-label="Catalog filters" className="hidden w-64 shrink-0 lg:block xl:w-72">
+            <div className="sticky top-24 max-h-[calc(100vh-7rem)] space-y-4 overflow-y-auto rounded-xl border border-border bg-card p-3 shadow-sm">
+              <CatalogPriceFilter />
+              <Suspense fallback={<div className="animate-pulse rounded-lg border border-border p-4 text-sm text-muted-foreground">Loading categories...</div>}>
+                <Categories categories={categoryResponse} />
+              </Suspense>
+              <BrandLogoInfinite isCatelogPage />
             </div>
-          )}
-        </main>
-        {/* Mobile Category Sidebar */}
-        <MobileFilter />
-      </div>
+          </aside>
+
+          <main className="min-w-0 flex-1">
+            <CatalogProductGrid
+              endpoint={endpoint}
+              initialProducts={productList}
+              initialHasMore={productResponse?.has_more}
+            />
+          </main>
+          <MobileFilter />
+        </div>
+      </CatalogPriceProvider>
     </>
-  )
+  );
 }

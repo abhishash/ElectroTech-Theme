@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BrandCarousel } from "./brand-carousel";
 import { fetchHandler, methods } from "@/lib/fetch-handler";
 import { BRAND_LOGOS } from "@/lib/constants";
+import { ShopByBrand } from "./shop-by-brand";
 
 interface Brand {
   id: number;
@@ -12,7 +13,11 @@ interface Brand {
   url: string;
 }
 
-export function BrandLogoInfinite() {
+interface BrandLogoInfiniteProps {
+  isCatelogPage?: boolean;
+}
+
+export function BrandLogoInfinite({ isCatelogPage = false }: BrandLogoInfiniteProps) {
   const { data, isPending, isError } = useQuery<{ data: Brand[] }>({
     queryKey: ["brands"],
     queryFn: () =>
@@ -40,6 +45,8 @@ export function BrandLogoInfinite() {
   }
 
   if (isError || !data?.data?.length) return null;
+
+  if (isCatelogPage) return <ShopByBrand brands={data.data} />;
 
   return <BrandCarousel brands={data.data} />;
 }

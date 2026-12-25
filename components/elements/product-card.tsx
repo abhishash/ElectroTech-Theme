@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ProductTypes } from "@/lib/types";
 import { useSession } from "next-auth/react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { fetchHandler } from "@/lib/fetch-handler";
 import { useDispatch, useSelector } from "react-redux";
 import clsx from "clsx";
@@ -16,6 +16,17 @@ import LoginModal from "../customer/modal/LoginModal";
 import { signIn } from "next-auth/react";
 import { FieldValues } from "react-hook-form";
 import { toast } from "sonner";
+import { WISHLIST } from "@/lib/constants";
+
+interface WishlistEntry {
+  id?: number | string;
+  product_id?: number | string;
+  product?: { id?: number | string; product_id?: number | string };
+}
+
+interface WishlistResponse {
+  data?: WishlistEntry[];
+}
 
 export function ProductCard({
   url,
@@ -39,8 +50,8 @@ export function ProductCard({
   review_count,
   rating_users_count,
 }: ProductTypes) {
-  const [isWishlisted, setIsWishlisted] = useState(Boolean(is_in_wishlist));
   const [openLogin, setOpenLogin] = useState(false);
+  const [isWishlisted, setIsWishlisted] = useState(Boolean(is_in_wishlist));
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const discountPercent = Math.round(
     ((parseFloat(ac_price) - parseFloat(price)) / parseFloat(ac_price)) * 100,
@@ -48,12 +59,15 @@ export function ProductCard({
   const maxQuantity = stock == null ? Number.POSITIVE_INFINITY : Math.max(0, Number(stock));
   const isOutOfStock = in_stock ? Number(in_stock) === 0 || maxQuantity === 0 : true;
   const { data: session } = useSession();
+  const queryClient = useQueryClient();
+  const accessToken = session?.user?.accessToken;
   const dispatch = useDispatch();
   const cartQty = useSelector((state: RootState) => {
     const cartItem = state.cart.items.find((item) => Number(item.product_id) === id);
     if (cartItem) return Number(cartItem.qty);
     return state.cart.initialized ? 0 : is_in_cart ? Number(cart_qty ?? 0) : 0;
   });
+
   const { mutateAsync, isPending } = useMutation({
     mutationFn: (payload: {
       product_id: number;
@@ -66,6 +80,25 @@ export function ProductCard({
         data: payload,
         token: session?.user?.accessToken,
       }),
+  });
+
+  const { mutateAsync: wishlistMutation, isPending: isWishlistPending } = useMutation({
+    mutationFn: async (type: "add" | "remove") => {
+      const response = await fetchHandler({
+        endpoint: `${WISHLIST.endpoint}/${type}`,
+        method: "POST",
+        data: { product_id: id, type },
+        token: accessToken,
+        revalidate: 0,
+      });
+      if (response?.status === false) {
+        throw new Error(response?.message || "Could not update wishlist");
+      }
+      return response;
+    },
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["wishlist", accessToken] });
+    },
   });
   const handleAddToCart = async (product_id: number) => {
     if (cartQty >= maxQuantity) {
@@ -116,13 +149,19 @@ export function ProductCard({
     }
   };
 
-  const handleWishlistClick = () => {
+  const handleWishlistClick = async () => {
     if (!session?.user?.accessToken) {
       setOpenLogin(true);
       return;
     }
 
-    setIsWishlisted((current) => !current);
+    try {
+      await wishlistMutation(isWishlisted ? "remove" : "add");
+      setIsWishlisted(!isWishlisted);
+      toast.success(isWishlisted ? "Removed from wishlist" : "Added to wishlist");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not update wishlist");
+    }
   };
 
   const handleLogin = async (data: FieldValues) => {
@@ -173,9 +212,11 @@ export function ProductCard({
 
         {/* Wishlist Button */}
         <button
+          type="button"
           onClick={handleWishlistClick}
+          disabled={isWishlistPending}
           aria-label={isWishlisted ? `Remove ${name} from wishlist` : `Add ${name} to wishlist`}
-          className="absolute right-2 top-2 rounded-full bg-white p-1.5 shadow-sm transition-shadow hover:shadow-md"
+          className="absolute right-2 top-2 rounded-full bg-white p-1.5 shadow-sm transition-shadow hover:shadow-md disabled:cursor-wait disabled:opacity-60"
         >
           <Heart
             className={

@@ -6,16 +6,27 @@ export type FetchHandlerProps<T> = {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   data?: T;
   token?: string;
+  params?: Record<string, string | number | boolean | null | undefined>;
 };
 export const fetchHandler = async <T>({
   endpoint,
   method = "GET",
   data,
   token,
+  params,
   revalidate = 60,
 }: FetchHandlerProps<T> & { revalidate?: number }) => {
 
-  const res = await fetch(`${API_ENDPOINT}${endpoint}`, {
+  const query = new URLSearchParams();
+  Object.entries(params ?? {}).forEach(([key, value]) => {
+    if (value !== null && value !== undefined) query.set(key, String(value));
+  });
+  const queryString = query.toString();
+  const url = queryString
+    ? `${API_ENDPOINT}${endpoint}${endpoint.includes("?") ? "&" : "?"}${queryString}`
+    : `${API_ENDPOINT}${endpoint}`;
+
+  const res = await fetch(url, {
     method,
     headers: {
       "Content-Type": "application/json",

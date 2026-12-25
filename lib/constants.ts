@@ -73,6 +73,11 @@ export const CART_DETAILS = {
     method: "GET",
 }
 
+export const WISHLIST = {
+    endpoint: "wishlist",
+    method: "GET",
+}
+
 export const ADDRESSES = {
     endpoint: "user-address",
     method: "GET",

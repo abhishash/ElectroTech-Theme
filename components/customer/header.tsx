@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { UserRound } from "lucide-react";
+import { Heart, UserRound } from "lucide-react";
 
 import Cart from "@/components/elements/cart";
 import { SearchBar } from "@/components/layout/Search-bar";
@@ -19,6 +19,9 @@ export function Header() {
             <SearchBar placeholder="Search products..." />
           </div>
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+            <Link href="/customer/wishlist" aria-label="Your wishlist" className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-primary-500/10 hover:text-primary-900">
+              <Heart className="h-5 w-5" />
+            </Link>
             <Link href="/customer/profile" aria-label="Your profile" className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-primary-500/10 hover:text-primary-900">
               <UserRound className="h-5 w-5" />
             </Link>
