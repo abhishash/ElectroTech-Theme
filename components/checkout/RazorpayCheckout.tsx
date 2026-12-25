@@ -206,7 +206,7 @@ export default function RazorpayCheckout({
         onClick={handlePayment}
         disabled={isLoading || disabled}
         size="lg"
-        className="w-full bg-primary-900 text-white hover:opacity-90 font-semibold"
+        className="w-full bg-primary-900 hover:bg-primary-900/80 text-white hover:opacity-90 font-semibold"
       >
         {isPreparing ? (
           "Preparing secure checkout..."

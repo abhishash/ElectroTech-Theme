@@ -236,7 +236,7 @@ export function ProfileContent() {
 
               <div className="flex flex-col-reverse gap-3 border-t border-slate-100 bg-slate-50/70 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
                 <p className="flex items-center gap-2 text-xs text-slate-500"><ShieldCheck className="h-4 w-4 text-primary-500" /> Your personal details stay protected.</p>
-                <Button type="submit" disabled={isSubmitting || isLoading} className="h-11 w-full rounded-xl bg-primary-500 px-5 font-semibold text-white shadow-md shadow-primary-500/20 hover:brightness-95 sm:w-auto">
+                <Button type="submit" disabled={isSubmitting || isLoading} className="h-11 w-full rounded-xl bg-primary-500 px-5 font-semibold hover:bg-primary-900/80 text-white shadow-md shadow-primary-500/20 hover:brightness-95 sm:w-auto">
                   {isSubmitting ? "Saving changes…" : "Save changes"}
                   {!isSubmitting && <ChevronRight className="ml-1 h-4 w-4" />}
                 </Button>
