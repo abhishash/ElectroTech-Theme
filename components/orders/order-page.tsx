@@ -5,11 +5,7 @@ import { OrderItems } from "./order-items";
 import { OrderSummary } from "./order-summary";
 import { OrderTimeline } from "./order-timeline";
 import { ScrollArea } from "../ui/scroll-area";
-import { InvoiceData } from "./types";
-import InvoiceModal from "./pop-up/invoice-modal";
-import { useState } from "react";
 import { useGetOrdersDetailsQuery } from "@/redux/services/order-api";
-import { ReceiptText } from "lucide-react";
 import { Order } from "@/types/service/order.types";
 
 export default function OrderPage({ orderNumber }: { orderNumber: string }) {
@@ -17,7 +13,7 @@ export default function OrderPage({ orderNumber }: { orderNumber: string }) {
   const { data: order, isLoading, refetch } = useGetOrdersDetailsQuery(Number(orderNumber), { skip: !orderNumber });
 
   return (
-    <div className="w-full mx-auto">
+    <div className="w-full mx-auto p-4">
       {/* Header Section */}
       <div className="mb-3 flex items-center justify-between">
         <div>

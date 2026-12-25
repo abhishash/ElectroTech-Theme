@@ -33,7 +33,7 @@ export function OrderSummary({ order, orderId }: OrderSummaryProps) {
     <div className="sticky top-8 space-y-6">
       <Card className="overflow-hidden">
         {/* Header */}
-        <div className="bg-primary px-6 py-5 text-primary-foreground">
+        <div className="bg-primary-900 px-6 py-5 text-white">
           <div className="flex items-center gap-3">
             <Receipt className="h-6 w-6" />
             <div>

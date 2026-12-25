@@ -15,9 +15,9 @@ export default function OrderHeader({ order }: OrderHeaderProps) {
     switch (status?.toLowerCase()) {
       case 'confirm order':
         return {
-          icon: BadgeCheck ,
+          icon: BadgeCheck,
           label: 'Confirm Order',
-          className: 'bg-primary text-primary-foreground',
+          className: 'bg-primary-900 text-white',
         };
       case 'completed':
       case 'delivered':
@@ -63,13 +63,9 @@ export default function OrderHeader({ order }: OrderHeaderProps) {
   const statusConfig = getStatusConfig(order?.status as string);
   const StatusIcon = statusConfig.icon;
 
-
-
   return (
     <Card className="overflow-hidden border border-border/40 bg-card shadow-sm">
       {/* Top accent bar */}
-      <div className="h-1 bg-gradient-to-r from-primary via-secondary to-primary" />
-
       <div className="p-2 md:p-4">
         <div className="grid gap-8 md:grid-cols-2">
           {/* Left Column */}

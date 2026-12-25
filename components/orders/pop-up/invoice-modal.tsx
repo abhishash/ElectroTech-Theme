@@ -125,7 +125,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <DialogTitle className="flex items-center gap-3 text-2xl font-black tracking-tight text-slate-900">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-green-900 via-green-700 to-green-500 text-white shadow-lg shadow-green-900/20">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-900 via-primary-900/80 to-primary-500 text-white shadow-lg shadow-green-900/20">
                     <ReceiptText className="h-5 w-5" />
                   </span>
                   Invoice
@@ -140,7 +140,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
 
                 <Button
                   type="button"
-                  className="h-11 rounded-full bg-green-700 px-4 text-white hover:bg-slate-800"
+                  className="h-11 rounded-full cursor-pointer bg-primary-900 px-4 text-white hover:bg-primary-900/20"
                   onClick={downloadInvoice}
                   disabled={isLoading || !order}
                 >
@@ -205,7 +205,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
                           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-500">
                             Order Status
                           </p>
-                          <Badge className="mt-2 rounded-full bg-emerald-600 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
+                          <Badge className="mt-2 rounded-full bg-primary-900 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
                             {order.status}
                           </Badge>
                         </div>
@@ -287,7 +287,7 @@ export default function InvoiceModal({ isOpen, onClose, orderId }: Props) {
                         </div>
                       </div>
 
-                      <div className="rounded-[24px] bg-slate-200 p-5 text-white shadow-lg shadow-slate-900/15">
+                      <div className="rounded-[24px] bg-primary-900 p-5 text-white shadow-lg shadow-slate-900/15">
                         <div className="mb-3 flex items-center gap-2 text-white/80">
                           <Truck className="h-4 w-4" />
                           <h3 className="text-sm font-bold uppercase tracking-[0.25em]">

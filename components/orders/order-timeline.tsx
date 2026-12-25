@@ -80,7 +80,7 @@ export function OrderTimeline({ status }: OrderTimelineProps) {
               {!isLast && (
                 <div
                   className={`absolute left-5 top-12 h-12 w-0.5 transition-colors ${completed
-                    ? 'bg-gradient-to-b from-primary to-secondary'
+                    ? 'bg-gradient-to-b from-primary-500 to-secondary-900'
                     : 'bg-border'
                     }`}
                 />
@@ -91,7 +91,7 @@ export function OrderTimeline({ status }: OrderTimelineProps) {
                 {/* Icon Circle */}
                 <div
                   className={`relative z-10 mt-0.5 flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all ${completed
-                    ? 'border-primary bg-primary text-primary-foreground'
+                    ? 'border-primary-500 bg-primary-500 text-primary-foreground'
                     : 'border-border bg-muted text-muted-foreground'
                     }`}
                 >
