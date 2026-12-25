@@ -84,14 +84,14 @@ export function SearchBar({
   }, []);
 
   return (
-    <div className="sm:min-w-sm w-full relative" ref={dropdownRef}>
-      <div className="relative flex items-center">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+    <div className="relative w-full sm:min-w-sm" ref={dropdownRef}>
+      <div className={`relative flex items-center rounded-xl border bg-white transition-all ${isOpen ? "border-primary-500 ring-4 ring-primary-500/10" : "border-gray-200 hover:border-gray-300"}`}>
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-400" />
 
         <Input
           type="text"
           placeholder={placeholder}
-          className="pl-10 pr-10 !bg-white"
+          className="h-11 rounded-xl border-0 bg-transparent pl-11 pr-11 text-sm shadow-none placeholder:text-gray-400 focus-visible:ring-0"
           value={searchQuery}
           onChange={handleSearchChange}
           onFocus={() => setIsOpen(true)}
@@ -103,8 +103,10 @@ export function SearchBar({
 
         {searchQuery && !isPending && (
           <button
+            type="button"
+            aria-label="Clear search"
             onClick={handleClear}
-            className="absolute right-3 cursor-pointer"
+            className="absolute right-2.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -112,30 +114,32 @@ export function SearchBar({
       </div>
 
       {isOpen && searchQuery.length > 1 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-lg z-50 animate-in fade-in zoom-in-95 duration-150">
-          <ScrollArea className="h-80 py-4">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl shadow-gray-900/10 animate-in fade-in slide-in-from-top-2 duration-150">
+          {isPending && (
+            <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 text-xs font-medium text-gray-500">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-primary-500" /> Searching products
+            </div>
+          )}
+          <ScrollArea className="h-80">
             {results.length > 0 ? (
-              <div className="divide-y">
+              <div className="p-2">
                 {results.map((product) => (
                   <Link
                     href={`/product/${product?.url}`}
                     key={product.url}
                     onClick={handleClear}
                   >
-                    <div className="flex items-center gap-3 p-3 hover:bg-gray-100 cursor-pointer" >
+                    <div className="flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-gray-50" >
                       <Image
                         src={`${process.env.ASSET_ENDPOINS}${product?.image}` || "/placeholder.svg"}
                         alt={product.name}
                         width={40}
                         height={40}
-                        className="object-cover rounded"
+                        className="h-12 w-12 rounded-lg border border-gray-100 bg-gray-50 object-cover"
                       />
                       <div className="flex-1">
                         <p className="text-sm font-medium">{product.name}</p>
-                        <p className="text-xs text-gray-500 truncate">
-                          {product.name}
-                        </p>
-                        <p className="text-sm font-semibold">
+                        <p className="mt-0.5 text-sm font-semibold text-primary-700">
                           {formatPrice(parseInt(product.price), "INR")}
                         </p>
                       </div>
